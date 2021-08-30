@@ -1,0 +1,727 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>15.0</VCProjectVersion>
+    <ProjectGuid>{5FE28766-021C-4A66-9A3C-9255F4FB329C}</ProjectGuid>
+    <RootNamespace>Kerberos</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0.14393.0</WindowsTargetPlatformVersion>
+    <Keyword>MFCProj</Keyword>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v141</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseOfMfc>Dynamic</UseOfMfc>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v141</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseOfMfc>Dynamic</UseOfMfc>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v141</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseOfMfc>Dynamic</UseOfMfc>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v141</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseOfMfc>Dynamic</UseOfMfc>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>../../../Library/IBPP;../../../Library/DCMTK_x64/include</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <AdditionalLibraryDirectories>../../../Library\DCMTK_x64\lib;../../../Library\Xtreme ToolkitPro v16.4.0\Lib\vc120x64;../../../Library\UniCipher_x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>Crypt32.lib;Mpr.lib;WinInet.lib;UniCipher.lib;</AdditionalDependencies>
+    </Link>
+    <Midl>
+      <MkTypLibCompatible>false</MkTypLibCompatible>
+      <ValidateAllParameters>true</ValidateAllParameters>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </Midl>
+    <ResourceCompile>
+      <Culture>0x0412</Culture>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>_WINDOWS;_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>../../../Library\LGDXD\include_10;../../../Library\UniCipher_x64;../../../Library\OPENCV\include;../../../Library/DCMTK_x64/include;../../../Library\IBPP;../../../Library\Xtreme ToolkitPro v18.6.0\Source;../../../Library\libxl-3.9.2.4\include_cpp;</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <AdditionalDependencies>gdiplus.lib;Crypt32.lib;Mpr.lib;WinInet.lib;opencv_world400d.lib;UniCipher.lib;vic64.lib;LGDXD_API.lib;libxl.lib;</AdditionalDependencies>
+      <AdditionalLibraryDirectories>../../../Library\LGDXD\lib_10\x64_Release;../../../Library\OPENCV\x64\vc15\lib;../../../Library\DCMTK_x64\lib;../../../Library\Xtreme ToolkitPro v18.6.0\Lib\vc150x64;../../../Library\VICTOR64;../../../Library\UniCipher_x64;../../../Library\libxl-3.9.2.4\lib64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <DelayLoadDLLs>opencv_world400d.dll</DelayLoadDLLs>
+    </Link>
+    <Midl>
+      <MkTypLibCompatible>false</MkTypLibCompatible>
+      <ValidateAllParameters>true</ValidateAllParameters>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </Midl>
+    <ResourceCompile>
+      <Culture>0x0412</Culture>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Manifest>
+      <EnableDpiAwareness>false</EnableDpiAwareness>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+    <Midl>
+      <MkTypLibCompatible>false</MkTypLibCompatible>
+      <ValidateAllParameters>true</ValidateAllParameters>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </Midl>
+    <ResourceCompile>
+      <Culture>0x0412</Culture>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>_WINDOWS;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>../../../Library\LGDXD\include_10;../../../Library\UniCipher_x64;../../../Library\OPENCV\include;../../../Library/DCMTK_x64/include;../../../Library\IBPP;../../../Library\Xtreme ToolkitPro v18.6.0\Source;../../../Library\libxl-3.9.2.4\include_cpp;</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <AdditionalLibraryDirectories>../../../Library\LGDXD\lib_10\x64_Release;../../../Library\OPENCV\x64\vc15\lib;../../../Library\DCMTK_x64\lib;../../../Library\Xtreme ToolkitPro v18.6.0\Lib\vc150x64;../../../Library\VICTOR64;../../../Library\UniCipher_x64;../../../Library\libxl-3.9.2.4\lib64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>gdiplus.lib;Crypt32.lib;Mpr.lib;WinInet.lib;opencv_world400.lib;UniCipher.lib;vic64.lib;LGDXD_API.lib;libxl.lib;</AdditionalDependencies>
+      <DelayLoadDLLs>
+      </DelayLoadDLLs>
+      <UACExecutionLevel>AsInvoker</UACExecutionLevel>
+      <GenerateMapFile>true</GenerateMapFile>
+    </Link>
+    <Midl>
+      <MkTypLibCompatible>false</MkTypLibCompatible>
+      <ValidateAllParameters>true</ValidateAllParameters>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </Midl>
+    <ResourceCompile>
+      <Culture>0x0412</Culture>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Manifest>
+      <EnableDpiAwareness>false</EnableDpiAwareness>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <Text Include="ReadMe.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="AAngle.h" />
+    <ClInclude Include="AArrow.h" />
+    <ClInclude Include="ACalibration.h" />
+    <ClInclude Include="ACrop.h" />
+    <ClInclude Include="AddEnhancementDlg.h" />
+    <ClInclude Include="AddGridFilter.h" />
+    <ClInclude Include="AddProcDlg.h" />
+    <ClInclude Include="AddProcedureDlg.h" />
+    <ClInclude Include="AddUserDlg.h" />
+    <ClInclude Include="ADemographicInfo.h" />
+    <ClInclude Include="AdminLoginDlg.h" />
+    <ClInclude Include="AdminSettingDlg.h" />
+    <ClInclude Include="AEllipse.h" />
+    <ClInclude Include="AImagePos.h" />
+    <ClInclude Include="ALine.h" />
+    <ClInclude Include="AMarking.h" />
+    <ClInclude Include="AMeasure.h" />
+    <ClInclude Include="Annotation.h" />
+    <ClInclude Include="AnnotationManager.h" />
+    <ClInclude Include="APolygon.h" />
+    <ClInclude Include="APrintDynamicText.h" />
+    <ClInclude Include="APrintImageRect.h" />
+    <ClInclude Include="APrintInfoBar.h" />
+    <ClInclude Include="APrintLine.h" />
+    <ClInclude Include="APrintRectangle.h" />
+    <ClInclude Include="APrintStaticText.h" />
+    <ClInclude Include="ARectangle.h" />
+    <ClInclude Include="ARuler.h" />
+    <ClInclude Include="AssignImageProcessingDlg.h" />
+    <ClInclude Include="AText.h" />
+    <ClInclude Include="Brightness.h" />
+    <ClInclude Include="CaptureBaseWnd.h" />
+    <ClInclude Include="CaptureControlFrame.h" />
+    <ClInclude Include="CaptureControlView.h" />
+    <ClInclude Include="CaptureControlWnd.h" />
+    <ClInclude Include="CaptureDetectorStatusWnd.h" />
+    <ClInclude Include="CaptureImageProcessView.h" />
+    <ClInclude Include="CaptureParentWnd.h" />
+    <ClInclude Include="CaptureProcessFrame.h" />
+    <ClInclude Include="CaptureProcessView.h" />
+    <ClInclude Include="CaptureStatusWnd.h" />
+    <ClInclude Include="CaptureWnd.h" />
+    <ClInclude Include="ChangeSeriesLayoutDlg.h" />
+    <ClInclude Include="Cipher.h" />
+    <ClInclude Include="ConfigAnnotDlg.h" />
+    <ClInclude Include="ConfigBasicDlg.h" />
+    <ClInclude Include="ConfigDetectorDlg.h" />
+    <ClInclude Include="ConfigDlg.h" />
+    <ClInclude Include="ConfigImgProcessDlg.h" />
+    <ClInclude Include="ConfigNetworkDlg.h" />
+    <ClInclude Include="ConfigProcedure.h" />
+    <ClInclude Include="ConfigToolDlg.h" />
+    <ClInclude Include="ConfigViewerDlg.h" />
+    <ClInclude Include="ConfigWorklistDlg.h" />
+    <ClInclude Include="Contrast.h" />
+    <ClInclude Include="CropSizeSettingDlg.h" />
+    <ClInclude Include="CryptAPI.h" />
+    <ClInclude Include="DatePickerCombo.h" />
+    <ClInclude Include="DcmSendDlg.h" />
+    <ClInclude Include="definition.h" />
+    <ClInclude Include="DemographicManager.h" />
+    <ClInclude Include="Detector.h" />
+    <ClInclude Include="DetectorManager.h" />
+    <ClInclude Include="DetectorStatusTaskbarWnd.h" />
+    <ClInclude Include="DetectorStatusWnd.h" />
+    <ClInclude Include="DHAD.h" />
+    <ClInclude Include="DicomPrintDestDlg.h" />
+    <ClInclude Include="DicomPrintDlg.h" />
+    <ClInclude Include="DisplayRecord.h" />
+    <ClInclude Include="DLGDXD.h" />
+    <ClInclude Include="Dlib_Intf.h" />
+    <ClInclude Include="DropTarget.h" />
+    <ClInclude Include="DRYDXD.h" />
+    <ClInclude Include="EchoStatusWnd.h" />
+    <ClInclude Include="EditFrame.h" />
+    <ClInclude Include="EditPatientInfo.h" />
+    <ClInclude Include="EditWnd.h" />
+    <ClInclude Include="ExamBuilder.h" />
+    <ClInclude Include="ExamListView.h" />
+    <ClInclude Include="ExamListViewEdit.h" />
+    <ClInclude Include="ExamListViewMWL.h" />
+    <ClInclude Include="ExamLoader.h" />
+    <ClInclude Include="ExportDlg.h" />
+    <ClInclude Include="FavoriteToolbar.h" />
+    <ClInclude Include="FindQuery.h" />
+    <ClInclude Include="FixedSplitterWnd.h" />
+    <ClInclude Include="FreeLayoutWnd.h" />
+    <ClInclude Include="FreeRotateInputDlg.h" />
+    <ClInclude Include="GeneralProgress.h" />
+    <ClInclude Include="IAverageBlur.h" />
+    <ClInclude Include="IBilateral.h" />
+    <ClInclude Include="ICLAHE.h" />
+    <ClInclude Include="IDRC.h" />
+    <ClInclude Include="IEdgeEnhance.h" />
+    <ClInclude Include="IEnhanceConfigDlg.h" />
+    <ClInclude Include="IEnhanceFilter.h" />
+    <ClInclude Include="IFFT.h" />
+    <ClInclude Include="IGamma.h" />
+    <ClInclude Include="IGaussianBlur.h" />
+    <ClInclude Include="IGridFilter.h" />
+    <ClInclude Include="IGridRemove.h" />
+    <ClInclude Include="IHistogram.h" />
+    <ClInclude Include="ILatitude.h" />
+    <ClInclude Include="ILookupTable.h" />
+    <ClInclude Include="ImageInfo.h" />
+    <ClInclude Include="ImageObject.h" />
+    <ClInclude Include="ImageProcessing.h" />
+    <ClInclude Include="ImageProcessingManager.h" />
+    <ClInclude Include="ImageWnd.h" />
+    <ClInclude Include="IMedianBlur.h" />
+    <ClInclude Include="ImportDlg.h" />
+    <ClInclude Include="IMSE.h" />
+    <ClInclude Include="IPixelTune.h" />
+    <ClInclude Include="IRescale.h" />
+    <ClInclude Include="ISharpening.h" />
+    <ClInclude Include="IShiftLookup.h" />
+    <ClInclude Include="ISigmoidExpand.h" />
+    <ClInclude Include="Kerberos.h" />
+    <ClInclude Include="KeyPair.h" />
+    <ClInclude Include="LangCode.h" />
+    <ClInclude Include="LaplacianBlending.h" />
+    <ClInclude Include="LayoutCBManager.h" />
+    <ClInclude Include="LayoutComboBox.h" />
+    <ClInclude Include="LayoutManager.h" />
+    <ClInclude Include="LoginDlg.h" />
+    <ClInclude Include="LoginLicenseDlg.h" />
+    <ClInclude Include="MagWnd.h" />
+    <ClInclude Include="MainFrm.h" />
+    <ClInclude Include="MarkingDlg.h" />
+    <ClInclude Include="MasterWnd.h" />
+    <ClInclude Include="ModalityWorklist.h" />
+    <ClInclude Include="ModalityWorklistFrame.h" />
+    <ClInclude Include="MsgBox.h" />
+    <ClInclude Include="NewPatient.h" />
+    <ClInclude Include="NewPatientFrame.h" />
+    <ClInclude Include="NewPatientView.h" />
+    <ClInclude Include="NewPatientViewCmd.h" />
+    <ClInclude Include="ObjectContent.h" />
+    <ClInclude Include="OrderManager.h" />
+    <ClInclude Include="Patient.h" />
+    <ClInclude Include="PatientWnd.h" />
+    <ClInclude Include="PrintAnnotationManager.h" />
+    <ClInclude Include="PrintBarDlg.h" />
+    <ClInclude Include="PrintFrame.h" />
+    <ClInclude Include="PrintPreviewWnd.h" />
+    <ClInclude Include="PrintSeriesWnd.h" />
+    <ClInclude Include="PrintWnd.h" />
+    <ClInclude Include="Procedure.h" />
+    <ClInclude Include="ProcedureManager.h" />
+    <ClInclude Include="ProcessingFrame.h" />
+    <ClInclude Include="ProcessingWnd.h" />
+    <ClInclude Include="ProcessWnd.h" />
+    <ClInclude Include="RegisterIPDlg.h" />
+    <ClInclude Include="Resource.h" />
+    <ClInclude Include="Rockey.h" />
+    <ClInclude Include="SearchView.h" />
+    <ClInclude Include="SearchViewEdit.h" />
+    <ClInclude Include="SearchViewMWL.h" />
+    <ClInclude Include="SelectIPOptionDlg.h" />
+    <ClInclude Include="SelEnhanceDlg.h" />
+    <ClInclude Include="SelfDump.h" />
+    <ClInclude Include="Series.h" />
+    <ClInclude Include="SeriesContent.h" />
+    <ClInclude Include="SeriesWnd.h" />
+    <ClInclude Include="ServerInfoDlg.h" />
+    <ClInclude Include="StaticVisual2012Dark.h" />
+    <ClInclude Include="stdafx.h" />
+    <ClInclude Include="StitchingCtrlWnd.h" />
+    <ClInclude Include="StitchingManager.h" />
+    <ClInclude Include="StitchingObject.h" />
+    <ClInclude Include="StitchingOverviewWnd.h" />
+    <ClInclude Include="StitchingPreviewDlg.h" />
+    <ClInclude Include="StitchingToolFrame.h" />
+    <ClInclude Include="StitchingToolView.h" />
+    <ClInclude Include="StitchingToolWnd.h" />
+    <ClInclude Include="StitchingWnd.h" />
+    <ClInclude Include="Study.h" />
+    <ClInclude Include="StudyContent.h" />
+    <ClInclude Include="StudyData.h" />
+    <ClInclude Include="StudyManager.h" />
+    <ClInclude Include="StudyQueueSend.h" />
+    <ClInclude Include="StudyWnd.h" />
+    <ClInclude Include="targetver.h" />
+    <ClInclude Include="ThumbImgWnd.h" />
+    <ClInclude Include="ThumbView.h" />
+    <ClInclude Include="ThumbWnd.h" />
+    <ClInclude Include="tinyxml2.h" />
+    <ClInclude Include="ToolWnd.h" />
+    <ClInclude Include="UniAttManager.h" />
+    <ClInclude Include="UniAttribute.h" />
+    <ClInclude Include="UniButton.h" />
+    <ClInclude Include="UniCfgWrite.h" />
+    <ClInclude Include="UniCipherManager.h" />
+    <ClInclude Include="UniDataBox.h" />
+    <ClInclude Include="UniDcmEcho.h" />
+    <ClInclude Include="UniDcmHeader.h" />
+    <ClInclude Include="UniDcmPrSCU.h" />
+    <ClInclude Include="UniDcmPsPrt.h" />
+    <ClInclude Include="UniDcmStorageSCU.h" />
+    <ClInclude Include="UniEdit.h" />
+    <ClInclude Include="UniFBManager.h" />
+    <ClInclude Include="UniImage.h" />
+    <ClInclude Include="UniImageManager.h" />
+    <ClInclude Include="UniImgToDcm.h" />
+    <ClInclude Include="UniMasterTabTitle.h" />
+    <ClInclude Include="UniMasterTabWnd.h" />
+    <ClInclude Include="UniPatientTabControl.h" />
+    <ClInclude Include="UniStudyTabControl.h" />
+    <ClInclude Include="UniTabCtrl.h" />
+    <ClInclude Include="UniTabFactory.h" />
+    <ClInclude Include="UniTabTitle.h" />
+    <ClInclude Include="UniTabWnd.h" />
+    <ClInclude Include="UniWorklist.h" />
+    <ClInclude Include="UniWorklistFrame.h" />
+    <ClInclude Include="UniXTPButton.h" />
+    <ClInclude Include="UniXTPTabPaintManager.h" />
+    <ClInclude Include="UniXTPTabPaintManagerColorSet.h" />
+    <ClInclude Include="UniXTPTabPaintManagerTheme.h" />
+    <ClInclude Include="UpdateHardwareKeyDlg.h" />
+    <ClInclude Include="UserProfile.h" />
+    <ClInclude Include="UTF8Conv.h" />
+    <ClInclude Include="vic7defs.h" />
+    <ClInclude Include="WorklistBaseWnd.h" />
+    <ClInclude Include="WorklistFrame.h" />
+    <ClInclude Include="WorklistTabWnd.h" />
+    <ClInclude Include="WorklistTaskbarWnd.h" />
+    <ClInclude Include="XLAutomation.h" />
+    <ClInclude Include="XLEzAutomation.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="AAngle.cpp" />
+    <ClCompile Include="AArrow.cpp" />
+    <ClCompile Include="ACalibration.cpp" />
+    <ClCompile Include="ACrop.cpp" />
+    <ClCompile Include="AddEnhancementDlg.cpp" />
+    <ClCompile Include="AddGridFilter.cpp" />
+    <ClCompile Include="AddProcDlg.cpp" />
+    <ClCompile Include="AddProcedureDlg.cpp" />
+    <ClCompile Include="AddUserDlg.cpp" />
+    <ClCompile Include="ADemographicInfo.cpp" />
+    <ClCompile Include="AdminLoginDlg.cpp" />
+    <ClCompile Include="AdminSettingDlg.cpp" />
+    <ClCompile Include="AEllipse.cpp" />
+    <ClCompile Include="AImagePos.cpp" />
+    <ClCompile Include="ALine.cpp" />
+    <ClCompile Include="all_in_one.cpp" />
+    <ClCompile Include="AMarking.cpp" />
+    <ClCompile Include="AMeasure.cpp" />
+    <ClCompile Include="Annotation.cpp" />
+    <ClCompile Include="AnnotationManager.cpp" />
+    <ClCompile Include="APolygon.cpp" />
+    <ClCompile Include="APrintDynamicText.cpp" />
+    <ClCompile Include="APrintImageRect.cpp" />
+    <ClCompile Include="APrintInfoBar.cpp" />
+    <ClCompile Include="APrintLine.cpp" />
+    <ClCompile Include="APrintRectangle.cpp" />
+    <ClCompile Include="APrintStaticText.cpp" />
+    <ClCompile Include="ARectangle.cpp" />
+    <ClCompile Include="ARuler.cpp" />
+    <ClCompile Include="AssignImageProcessingDlg.cpp" />
+    <ClCompile Include="AText.cpp" />
+    <ClCompile Include="Brightness.cpp" />
+    <ClCompile Include="CaptureBaseWnd.cpp" />
+    <ClCompile Include="CaptureControlFrame.cpp" />
+    <ClCompile Include="CaptureControlView.cpp" />
+    <ClCompile Include="CaptureControlWnd.cpp" />
+    <ClCompile Include="CaptureDetectorStatusWnd.cpp" />
+    <ClCompile Include="CaptureImageProcessView.cpp" />
+    <ClCompile Include="CaptureParentWnd.cpp" />
+    <ClCompile Include="CaptureProcessFrame.cpp" />
+    <ClCompile Include="CaptureProcessView.cpp" />
+    <ClCompile Include="CaptureStatusWnd.cpp" />
+    <ClCompile Include="CaptureWnd.cpp" />
+    <ClCompile Include="ChangeSeriesLayoutDlg.cpp" />
+    <ClCompile Include="ConfigAnnotDlg.cpp" />
+    <ClCompile Include="ConfigBasicDlg.cpp" />
+    <ClCompile Include="ConfigDetectorDlg.cpp" />
+    <ClCompile Include="ConfigDlg.cpp" />
+    <ClCompile Include="ConfigImgProcessDlg.cpp" />
+    <ClCompile Include="ConfigNetworkDlg.cpp" />
+    <ClCompile Include="ConfigProcedure.cpp" />
+    <ClCompile Include="ConfigToolDlg.cpp" />
+    <ClCompile Include="ConfigViewerDlg.cpp" />
+    <ClCompile Include="ConfigWorklistDlg.cpp" />
+    <ClCompile Include="Contrast.cpp" />
+    <ClCompile Include="CropSizeSettingDlg.cpp" />
+    <ClCompile Include="DatePickerCombo.cpp" />
+    <ClCompile Include="DcmSendDlg.cpp" />
+    <ClCompile Include="DemographicManager.cpp" />
+    <ClCompile Include="Detector.cpp" />
+    <ClCompile Include="DetectorManager.cpp" />
+    <ClCompile Include="DetectorStatusTaskbarWnd.cpp" />
+    <ClCompile Include="DetectorStatusWnd.cpp" />
+    <ClCompile Include="DHAD.cpp" />
+    <ClCompile Include="DicomPrintDestDlg.cpp" />
+    <ClCompile Include="DicomPrintDlg.cpp" />
+    <ClCompile Include="DisplayRecord.cpp" />
+    <ClCompile Include="DLGDXD.cpp" />
+    <ClCompile Include="Dlib_Intf.cpp" />
+    <ClCompile Include="DropTarget.cpp" />
+    <ClCompile Include="DRYDXD.cpp" />
+    <ClCompile Include="EchoStatusWnd.cpp" />
+    <ClCompile Include="EditFrame.cpp" />
+    <ClCompile Include="EditPatientInfo.cpp" />
+    <ClCompile Include="EditWnd.cpp" />
+    <ClCompile Include="ExamBuilder.cpp" />
+    <ClCompile Include="ExamListView.cpp" />
+    <ClCompile Include="ExamListViewEdit.cpp" />
+    <ClCompile Include="ExamListViewMWL.cpp" />
+    <ClCompile Include="ExamLoader.cpp" />
+    <ClCompile Include="ExportDlg.cpp" />
+    <ClCompile Include="FavoriteToolbar.cpp" />
+    <ClCompile Include="FindQuery.cpp" />
+    <ClCompile Include="FixedSplitterWnd.cpp" />
+    <ClCompile Include="FreeLayoutWnd.cpp" />
+    <ClCompile Include="FreeRotateInputDlg.cpp" />
+    <ClCompile Include="GeneralProgress.cpp" />
+    <ClCompile Include="IAverageBlur.cpp" />
+    <ClCompile Include="IBilateral.cpp" />
+    <ClCompile Include="ICLAHE.cpp" />
+    <ClCompile Include="IDRC.cpp" />
+    <ClCompile Include="IEdgeEnhance.cpp" />
+    <ClCompile Include="IEnhanceConfigDlg.cpp" />
+    <ClCompile Include="IEnhanceFilter.cpp" />
+    <ClCompile Include="IFFT.cpp" />
+    <ClCompile Include="IGamma.cpp" />
+    <ClCompile Include="IGaussianBlur.cpp" />
+    <ClCompile Include="IGridFilter.cpp" />
+    <ClCompile Include="IGridRemove.cpp" />
+    <ClCompile Include="IHistogram.cpp" />
+    <ClCompile Include="ILatitude.cpp" />
+    <ClCompile Include="ILookupTable.cpp" />
+    <ClCompile Include="ImageInfo.cpp" />
+    <ClCompile Include="ImageObject.cpp" />
+    <ClCompile Include="ImageProcessing.cpp" />
+    <ClCompile Include="ImageProcessingManager.cpp" />
+    <ClCompile Include="ImageWnd.cpp" />
+    <ClCompile Include="IMedianBlur.cpp" />
+    <ClCompile Include="ImportDlg.cpp" />
+    <ClCompile Include="IMSE.cpp" />
+    <ClCompile Include="IPixelTune.cpp" />
+    <ClCompile Include="IRescale.cpp" />
+    <ClCompile Include="ISharpening.cpp" />
+    <ClCompile Include="IShiftLookup.cpp" />
+    <ClCompile Include="ISigmoidExpand.cpp" />
+    <ClCompile Include="Kerberos.cpp" />
+    <ClCompile Include="LangCode.cpp" />
+    <ClCompile Include="LaplacianBlending.cpp" />
+    <ClCompile Include="LayoutCBManager.cpp" />
+    <ClCompile Include="LayoutComboBox.cpp" />
+    <ClCompile Include="LayoutManager.cpp" />
+    <ClCompile Include="LoginDlg.cpp" />
+    <ClCompile Include="LoginLicenseDlg.cpp" />
+    <ClCompile Include="MagWnd.cpp" />
+    <ClCompile Include="MainFrm.cpp" />
+    <ClCompile Include="MarkingDlg.cpp" />
+    <ClCompile Include="MasterWnd.cpp" />
+    <ClCompile Include="ModalityWorklist.cpp" />
+    <ClCompile Include="ModalityWorklistFrame.cpp" />
+    <ClCompile Include="MsgBox.cpp" />
+    <ClCompile Include="NewPatient.cpp" />
+    <ClCompile Include="NewPatientFrame.cpp" />
+    <ClCompile Include="NewPatientView.cpp" />
+    <ClCompile Include="NewPatientViewCmd.cpp" />
+    <ClCompile Include="ObjectContent.cpp" />
+    <ClCompile Include="OrderManager.cpp" />
+    <ClCompile Include="Patient.cpp" />
+    <ClCompile Include="PatientWnd.cpp" />
+    <ClCompile Include="PrintAnnotationManager.cpp" />
+    <ClCompile Include="PrintBarDlg.cpp" />
+    <ClCompile Include="PrintFrame.cpp" />
+    <ClCompile Include="PrintPreviewWnd.cpp" />
+    <ClCompile Include="PrintSeriesWnd.cpp" />
+    <ClCompile Include="PrintWnd.cpp" />
+    <ClCompile Include="Procedure.cpp" />
+    <ClCompile Include="ProcedureManager.cpp" />
+    <ClCompile Include="ProcessingFrame.cpp" />
+    <ClCompile Include="ProcessingWnd.cpp" />
+    <ClCompile Include="ProcessWnd.cpp" />
+    <ClCompile Include="RegisterIPDlg.cpp" />
+    <ClCompile Include="SearchView.cpp" />
+    <ClCompile Include="SearchViewEdit.cpp" />
+    <ClCompile Include="SearchViewMWL.cpp" />
+    <ClCompile Include="SelectIPOptionDlg.cpp" />
+    <ClCompile Include="SelEnhanceDlg.cpp" />
+    <ClCompile Include="SelfDump.cpp" />
+    <ClCompile Include="Series.cpp" />
+    <ClCompile Include="SeriesContent.cpp" />
+    <ClCompile Include="SeriesWnd.cpp" />
+    <ClCompile Include="ServerInfoDlg.cpp" />
+    <ClCompile Include="StaticVisual2012Dark.cpp" />
+    <ClCompile Include="stdafx.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="StitchingCtrlWnd.cpp" />
+    <ClCompile Include="StitchingManager.cpp" />
+    <ClCompile Include="StitchingObject.cpp" />
+    <ClCompile Include="StitchingOverviewWnd.cpp" />
+    <ClCompile Include="StitchingPreviewDlg.cpp" />
+    <ClCompile Include="StitchingToolFrame.cpp" />
+    <ClCompile Include="StitchingToolView.cpp" />
+    <ClCompile Include="StitchingToolWnd.cpp" />
+    <ClCompile Include="StitchingWnd.cpp" />
+    <ClCompile Include="Study.cpp" />
+    <ClCompile Include="StudyContent.cpp" />
+    <ClCompile Include="StudyData.cpp" />
+    <ClCompile Include="StudyManager.cpp" />
+    <ClCompile Include="StudyQueueSend.cpp" />
+    <ClCompile Include="StudyWnd.cpp" />
+    <ClCompile Include="ThumbImgWnd.cpp" />
+    <ClCompile Include="ThumbView.cpp" />
+    <ClCompile Include="ThumbWnd.cpp" />
+    <ClCompile Include="tinyxml2.cpp" />
+    <ClCompile Include="ToolWnd.cpp" />
+    <ClCompile Include="UniAttManager.cpp" />
+    <ClCompile Include="UniAttribute.cpp" />
+    <ClCompile Include="UniButton.cpp" />
+    <ClCompile Include="UniCfgWrite.cpp" />
+    <ClCompile Include="UniCipherManager.cpp" />
+    <ClCompile Include="UniDataBox.cpp" />
+    <ClCompile Include="UniDcmEcho.cpp" />
+    <ClCompile Include="UniDcmHeader.cpp" />
+    <ClCompile Include="UniDcmPrSCU.cpp" />
+    <ClCompile Include="UniDcmPsPrt.cpp" />
+    <ClCompile Include="UniDcmStorageSCU.cpp" />
+    <ClCompile Include="UniEdit.cpp" />
+    <ClCompile Include="UniFBManager.cpp" />
+    <ClCompile Include="UniImage.cpp" />
+    <ClCompile Include="UniImageManager.cpp" />
+    <ClCompile Include="UniImgToDcm.cpp" />
+    <ClCompile Include="UniMasterTabTitle.cpp" />
+    <ClCompile Include="UniMasterTabWnd.cpp" />
+    <ClCompile Include="UniPatientTabControl.cpp" />
+    <ClCompile Include="UniStudyTabControl.cpp" />
+    <ClCompile Include="UniTabCtrl.cpp" />
+    <ClCompile Include="UniTabFactory.cpp" />
+    <ClCompile Include="UniTabTitle.cpp" />
+    <ClCompile Include="UniTabWnd.cpp" />
+    <ClCompile Include="UniWorklist.cpp" />
+    <ClCompile Include="UniWorklistFrame.cpp" />
+    <ClCompile Include="UniXTPButton.cpp" />
+    <ClCompile Include="UniXTPTabPaintManager.cpp" />
+    <ClCompile Include="UniXTPTabPaintManagerColorSet.cpp" />
+    <ClCompile Include="UniXTPTabPaintManagerTheme.cpp" />
+    <ClCompile Include="UpdateHardwareKeyDlg.cpp" />
+    <ClCompile Include="UserProfile.cpp" />
+    <ClCompile Include="WorklistBaseWnd.cpp" />
+    <ClCompile Include="WorklistFrame.cpp" />
+    <ClCompile Include="WorklistTabWnd.cpp" />
+    <ClCompile Include="WorklistTaskbarWnd.cpp" />
+    <ClCompile Include="XLAutomation.cpp" />
+    <ClCompile Include="XLEzAutomation.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Kerberos.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="res\cross_pointer.cur" />
+    <None Include="res\cur00001.cur" />
+    <None Include="res\cursor1.cur" />
+    <None Include="res\cursor2.cur" />
+    <None Include="res\fit.cur" />
+    <None Include="res\flip.cur" />
+    <None Include="res\info_square_white.cur" />
+    <None Include="res\info_square_white_shadow.cur" />
+    <None Include="res\inverse.cur" />
+    <None Include="res\Kerberos.rc2" />
+    <None Include="res\keyimage.cur" />
+    <None Include="res\mag.cur" />
+    <None Include="res\pan.cur" />
+    <None Include="res\reverse.cur" />
+    <None Include="res\rotate-90.cur" />
+    <None Include="res\rotate90.cur" />
+    <None Include="res\scroll.cur" />
+    <None Include="res\windowlevel.cur" />
+    <None Include="res\zoom.cur" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="res\battery1_bk.bmp" />
+    <Image Include="res\battery2_bk.bmp" />
+    <Image Include="res\battery3_bk.bmp" />
+    <Image Include="res\bitmap1.bmp" />
+    <Image Include="res\bitmap2.bmp" />
+    <Image Include="res\bitmap3.bmp" />
+    <Image Include="res\bitmap4.bmp" />
+    <Image Include="res\check_bk.bmp" />
+    <Image Include="res\Detector_ImageStrip.bmp" />
+    <Image Include="res\Detector_ImageStrip.png" />
+    <Image Include="res\Detector_ImageStrip_32.bmp" />
+    <Image Include="res\Detector_is.bmp" />
+    <Image Include="res\ethernet_bk.bmp" />
+    <Image Include="res\icon1.ico" />
+    <Image Include="res\Inviz200.bmp" />
+    <Image Include="res\Kerberos.ico" />
+    <Image Include="res\plug-green-64-blue-background.bmp" />
+    <Image Include="res\plug-green-64-blue-background2.bmp" />
+    <Image Include="res\plug-green-64.ico" />
+    <Image Include="res\plug-red-64-blue-background.bmp" />
+    <Image Include="res\plug-red-64-blue-background2.bmp" />
+    <Image Include="res\plug-red-64-gray-background.bmp" />
+    <Image Include="res\plug-red-64-gray-background.ico" />
+    <Image Include="res\plug-red-64-gray-background2.bmp" />
+    <Image Include="res\plug-red-64.ico" />
+    <Image Include="res\plugin_task_bar.bmp" />
+    <Image Include="res\problem_bk.bmp" />
+    <Image Include="res\prohibit_bk.bmp" />
+    <Image Include="res\PropertyIcons.bmp" />
+    <Image Include="res\toolbar_image_strip_v4_64.bmp" />
+    <Image Include="res\toolbar_image_strip_v5_32.bmp" />
+    <Image Include="res\UW.ico" />
+    <Image Include="res\VisionMaker.ico" />
+    <Image Include="res\VisionMakerBack.bmp" />
+    <Image Include="res\wireless1_bk.bmp" />
+    <Image Include="res\wireless2_bk.bmp" />
+    <Image Include="res\wireless3_bk.bmp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
