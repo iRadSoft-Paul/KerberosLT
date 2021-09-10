@@ -580,6 +580,8 @@ void CCaptureDetectorStatusWnd::OnLButtonDown(UINT nFlags, CPoint point)
 
 	Sleep(300);
 
+	//SetTimer(1001, 1000, NULL);
+
 	CWnd::OnLButtonDown(nFlags, point);
 }
 
@@ -738,6 +740,37 @@ void CCaptureDetectorStatusWnd::OnTimer(UINT_PTR nIDEvent)
 			}
 			Invalidate();
 		}
+	}
+	if (nIDEvent == 1001)
+	{
+		KillTimer(1001);
+
+		
+		//cv::VideoCapture cap(0, cv::CAP_DSHOW);
+		//
+		//if (!cap.isOpened())
+		//{
+		//	AfxMessageBox(L"Can't open the camera");
+		//	return;
+		//}
+		//
+		//Mat img, img2;
+		//while (1)
+		//{
+		//	//cap.read(img);
+		//	cap.set(cv::CAP_PROP_FRAME_WIDTH, 1280);
+		//	cap.set(cv::CAP_PROP_FRAME_HEIGHT, 720);
+		//	cap >> img;
+		//	/*auto sz = img.size();
+		//	sz.width = sz.width * 1.5;
+		//	sz.height = sz.height * 1.5;
+		//	cv::resize(img, img2, sz, 0, 0, cv::INTER_CUBIC);*/
+		//	
+		//	imshow("VisionMaker Camera", img);
+		//	
+		//	if (waitKey(1) == 27)
+		//		break;
+		//}
 	}
 	CWnd::OnTimer(nIDEvent);
 }

@@ -56,7 +56,8 @@ ipch/
 SettingFile/
 Setup/
 x64/
-
+.vs/
+My Advisor Results - Kerberos/
 # ignore all .a files
 # *.a
 
