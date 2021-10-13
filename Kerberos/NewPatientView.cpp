@@ -2730,8 +2730,16 @@ CStudy* CNewPatientView::BuildStudy(CPatient*  pPatient)
 	pStudy->m_StudyContent.m_strPatientSex = pPatient->m_strSex;
 	pStudy->m_StudyContent.m_strPatientBirthDate = pPatient->m_strBirthdate;
 	pStudy->m_StudyContent.m_strPatientAge = pPatient->m_strAge;
-	pStudy->m_StudyContent.m_strModality = pBox->m_strModality;
 	pStudy->m_StudyContent.m_strStudyInstanceUID = pBox->GenStudyInstanceUID();
+	//pStudy->m_StudyContent.m_strModality = pBox->m_strModality;
+
+	if (pBox->m_pUserProfile->m_BD.m_strModalityCode.GetLength() > 0)
+	{
+		pStudy->m_StudyContent.m_strModality = pBox->m_pUserProfile->m_BD.m_strModalityCode;
+	}
+	else
+		pStudy->m_StudyContent.m_strModality = pBox->m_strModality;
+
 	pStudy->m_StudyContent.m_strAccessNo = strAcn;
 	pStudy->m_StudyContent.m_strStudyDesc = GetSPCName(); // proc code
 	//pStudy->m_StudyContent.m_strBodyPart = GetCurBodyPart(); // body part
