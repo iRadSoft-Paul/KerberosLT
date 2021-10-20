@@ -2568,6 +2568,7 @@ BOOL CStudyWnd::SetMarkingL()
 
 			if (pUniImage != NULL)
 			{
+				pUniImage->MoveMarkingToInsideCrop();
 				pUniImage->m_AnnotManager.ClearSelection();
 			}
 			Invalidate(FALSE);
@@ -2606,6 +2607,7 @@ BOOL CStudyWnd::SetMarkingR()
 
 			if (pUniImage != NULL)
 			{
+				pUniImage->MoveMarkingToInsideCrop();
 				pUniImage->m_AnnotManager.ClearSelection();
 			}
 			Invalidate(FALSE);
