@@ -920,9 +920,26 @@ void CAnnotationManager::OnLButtonDownNew(UINT nFlags, CPoint point, CClientDC* 
 			pMarking->ApplyFont();
 			m_pAnnot->SetCoordinateMsg(m_CoordMsg);
 
+			if (pMarking->PopUpMarkingDlg() == FALSE)
+			{
+				delete pMarking;
+				m_pAnnot = NULL;
+				return;
+			}
+
 			CPoint pt1, pt2;
-			nTempX = pBox->m_pUserProfile->m_VD.m_nMarkingSizeX;
-			nTempY = pBox->m_pUserProfile->m_VD.m_nMarkingSizeY;
+			if (pMarking->m_strText.GetLength() > 1)
+			{
+				nTempX = pBox->m_pUserProfile->m_VD.m_nMarkingSizeX * pMarking->m_strText.GetLength() * 0.6;
+				nTempY = pBox->m_pUserProfile->m_VD.m_nMarkingSizeY;
+			}
+			else
+			{
+				nTempX = pBox->m_pUserProfile->m_VD.m_nMarkingSizeX;
+				nTempY = pBox->m_pUserProfile->m_VD.m_nMarkingSizeY;
+			}
+			//nTempX = pBox->m_pUserProfile->m_VD.m_nMarkingSizeX;
+			//nTempY = pBox->m_pUserProfile->m_VD.m_nMarkingSizeY;
 			pMarking->m_nMarkSizeX = nTempX;
 			pMarking->m_nMarkSizeY = nTempY;
 			pt1.SetPoint(point.x - pMarking->m_nMarkSizeX / 2, point.y - pMarking->m_nMarkSizeY / 2);
@@ -935,12 +952,12 @@ void CAnnotationManager::OnLButtonDownNew(UINT nFlags, CPoint point, CClientDC* 
 			pMarking->m_ptRealEnd = pMarking->RewindCoordinate(pt2);
 
 			pMarking->m_bSelect = TRUE; 
-			if (pMarking->PopUpMarkingDlg() == FALSE)
-			{
-				delete pMarking;
-				m_pAnnot = NULL;
-				return;
-			}
+			//if (pMarking->PopUpMarkingDlg() == FALSE)
+			//{
+			//	delete pMarking;
+			//	m_pAnnot = NULL;
+			//	return;
+			//}
 			m_Annotation.AddHead(pMarking);
 			pMarking->KeepOldPoint();
 			m_pParentWnd->Invalidate(FALSE);
@@ -2343,6 +2360,7 @@ void CAnnotationManager::OnLButtonUpSelectGrip(UINT nFlags, CPoint point, CClien
 						pCrop->KeepOldPoint();
 						pCrop->m_bSelectStartPT = FALSE;
 						pCrop->m_bSelectEndPT = FALSE;
+						pCrop->m_bCropSizeMove = TRUE;
 						//m_pLineTemp = NULL;
 					}
 				}
@@ -4869,4 +4887,24 @@ CADemographicInfo* CAnnotationManager::GetDemographicInfo()
 		}
 	}
 	return NULL;
+}
+
+BOOL CAnnotationManager::IsCropSizeMove()
+{
+	POSITION pos = NULL;
+	pos = m_Annotation.GetHeadPosition();
+	while (pos)
+	{
+		CAnnotation* pAnnot = (CAnnotation*)m_Annotation.GetNext(pos);
+		if (pAnnot->GetOBType() == IDT_CROP)
+		{
+			CACrop* pCrop = (CACrop*)pAnnot;
+			if (pCrop->m_bCropSizeMove == TRUE)
+			{
+				pCrop->m_bCropSizeMove = FALSE;
+				return TRUE;
+			}
+		}
+	}
+	return FALSE;
 }
