@@ -534,35 +534,34 @@ BOOL CompareAscED(CEnhanceDataSet* prev, CEnhanceDataSet* next)
 void CConfigImgProcessDlg::OnBtnDelete()
 {
 	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
-	//UpdateData(TRUE);
-	//CString strRadioSelect;
-	//strRadioSelect.Format(L"Selected number is : %d", m_nRadioCropSel);
-	//AfxMessageBox(strRadioSelect);
 	CUniDataBox* pBox = CUniDataBox::GetInstance();
-
-	POSITION pos = m_listEnhancement.GetFirstSelectedItemPosition();
-	if (pos)
+	CString str;
+	str.Format(L"Do you want to delete selected image processing parameter?");
+	if (AfxMessageBox(str, MB_OKCANCEL) == IDOK)
 	{
-		//POSITION oldpos = pos;
-		int nItem = m_listEnhancement.GetNextSelectedItem(pos);
-		CString strAlias = m_listEnhancement.GetItemText(nItem, 0);
-		CEnhanceDataSet* en = NULL;
-		int nSize = pBox->m_pUserProfile->m_ID.m_vIEnhance.size();
-		for (int i = 0; i < nSize; i++)
+		POSITION pos = m_listEnhancement.GetFirstSelectedItemPosition();
+		if (pos)
 		{
-			en = pBox->m_pUserProfile->m_ID.m_vIEnhance[i];
-			if (strAlias == en->strAlias)
+			//POSITION oldpos = pos;
+			int nItem = m_listEnhancement.GetNextSelectedItem(pos);
+			CString strAlias = m_listEnhancement.GetItemText(nItem, 0);
+			CEnhanceDataSet* en = NULL;
+			int nSize = pBox->m_pUserProfile->m_ID.m_vIEnhance.size();
+			for (int i = 0; i < nSize; i++)
 			{
-				pBox->m_pUserProfile->m_ID.m_vIEnhance.erase(pBox->m_pUserProfile->m_ID.m_vIEnhance.begin() + i);
-				if (en != NULL)
+				en = pBox->m_pUserProfile->m_ID.m_vIEnhance[i];
+				if (strAlias == en->strAlias)
 				{
-					delete en;		en = NULL;
+					pBox->m_pUserProfile->m_ID.m_vIEnhance.erase(pBox->m_pUserProfile->m_ID.m_vIEnhance.begin() + i);
+					if (en != NULL)
+					{
+						delete en;		en = NULL;
+					}
+					break;
 				}
-				break;
 			}
+			RefreshEnList();
 		}
-
-		RefreshEnList();
 	}
 }
 
