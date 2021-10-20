@@ -6654,8 +6654,16 @@ BOOL CUniImage::AddMarking(CString strText, int nPos, BOOL bSet)
 	{
 		CRect rect;
 		rect = GetMarkingPos(m_nAutoMarkingPos);
-		if(m_strMarkingText.GetLength() > 0)
+		int nTempX = 0;
+		if (m_strMarkingText.GetLength() > 0)
+		{
+			if (m_strMarkingText.GetLength() > 1)
+			{
+				nTempX = rect.Width() * m_strMarkingText.GetLength() * 0.6;
+				rect.right = rect.left + nTempX;
+			}
 			m_AnnotManager.AddMarking(m_strMarkingText, rect);
+		}
 	}
 	else
 	{
@@ -7196,6 +7204,7 @@ BOOL CUniImage::MoveMarkingToInsideCrop()
 			}
 		}
 	}
+	if (pCrop == nullptr) return false;
 	ptCrop1 = pCrop->m_ptStart;
 	ptCrop2 = pCrop->m_ptEnd;
 	ptCrop3.x = pCrop->m_ptEnd.x;
@@ -7216,7 +7225,8 @@ BOOL CUniImage::MoveMarkingToInsideCrop()
 				CPoint ptStart, ptEnd;
 				NormalizePointer(&pMarking->m_ptStart, &pMarking->m_ptEnd);
 				ptCenter.x = pMarking->m_ptStart.x + ((pMarking->m_ptEnd.x - pMarking->m_ptStart.x) / 2);
-				ptCenter.y = pMarking->m_ptStart.y + ((pMarking->m_ptEnd.x - pMarking->m_ptStart.x) / 2);
+				//ptCenter.y = pMarking->m_ptStart.y + ((pMarking->m_ptEnd.x - pMarking->m_ptStart.x) / 2);
+				ptCenter.y = pMarking->m_ptStart.y + ((pMarking->m_ptEnd.y - pMarking->m_ptStart.y) / 2);
 
 				fDist1 = GetLength(ptCenter, ptCrop1);
 				fDist2 = GetLength(ptCenter, ptCrop2);
@@ -7296,6 +7306,7 @@ BOOL CUniImage::MoveMarkingToInsideCrop()
 				
 				pMarking->KeepOldPoint();
 
+				pMarking->m_bLocationCorrect = FALSE;
 			}
 		}
 	}
