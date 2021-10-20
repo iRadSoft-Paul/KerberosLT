@@ -85,7 +85,7 @@ public: // event support func
 	void LoadAnnotation(CStringArray* pStrArr);
 	BOOL NormalizePointer(CPoint* pt1, CPoint* pt2);
 	void DrawAllDicomPrint(CPaintDC* pDC, CRect rtClient, CRect rtDisplay, BOOL bDrawAnnot, BOOL bDrawInfo);
-
+	BOOL IsCropSizeMove();
 public:	
 	void RotateAnnot(CPoint ptCenter);
 	void RotateCAnnot(CPoint ptCenter);

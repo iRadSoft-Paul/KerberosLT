@@ -1854,6 +1854,12 @@ void CImageWnd::OnToolsLButtonUp(UINT nFlag, CPoint point, CClientDC* pDC)
 		break;
 	case IDT_CROP:
 		OnCrop(nFlag, point, T_LBTN_UP, pDC);
+		if (m_pUniImage != nullptr)
+		{
+			if(m_pUniImage->m_AnnotManager.IsCropSizeMove() == TRUE)
+				m_pUniImage->MoveMarkingToInsideCrop();
+		}
+			
 		break;
 	case IDT_FREE_ROI:
 	case IDT_FREE_SHUTTER:
@@ -3660,7 +3666,7 @@ void CImageWnd::CalCropBtnLoc(CRect rtClient)
 	m_rtBtnCrop;
 	m_rtBtnCropCancel;
 	
-	int nCenterX = 0, nGapCenter = 20, nBtnWidth = 200, nBtnHeight = 70;
+	int nCenterX = 0, nGapCenter = 20, nBtnWidth = 150, nBtnHeight = 50;
 	nCenterX = rtClient.Width() / 2;
 
 	m_rtBtnCrop.SetRect(nCenterX - nBtnWidth - nGapCenter, rtClient.bottom - nGapCenter - nBtnHeight, nCenterX - nGapCenter, rtClient.bottom - nGapCenter);

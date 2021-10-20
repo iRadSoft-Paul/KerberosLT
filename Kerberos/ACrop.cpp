@@ -39,6 +39,7 @@ CACrop::CACrop()
 	m_bResize = FALSE;
 	m_nGripPos = 0;
 	m_bCropType = 0; // rectangle
+	m_bCropSizeMove = FALSE;
 }
 
 CACrop::~CACrop()

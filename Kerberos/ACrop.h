@@ -43,6 +43,7 @@ public:
 	BOOL m_bResize;
 	BOOL m_nGripPos;
 	BOOL m_bCropType;
+	BOOL m_bCropSizeMove;
 public:
 	void DrawRectMove(CClientDC* pDC);
 
