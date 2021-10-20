@@ -1118,35 +1118,37 @@ BOOL CCaptureToolWnd::OnSave()
 					return FALSE;
 				}
 			}
-			Sleep(300);
+			//Sleep(300);
 			if (pBox->m_pUserProfile->m_ND.m_bSendWhenSave == TRUE)
 			{
 				if (AfxMessageBox(L"Do you want to send images?", MB_OKCANCEL) == IDOK)
 				{
-					__int64 nStudyKey = -1;
-					if (pStudyWnd->m_pStudy != NULL)
-					{
-						strLog.Format(L"[OnSave] Run DICOM Send Thread\n");
-						UniTrace(strLog);
+					if (pStudyWnd != nullptr)
+						GeneralSend(pStudyWnd);
+					//__int64 nStudyKey = -1;
+					//if (pStudyWnd->m_pStudy != NULL)
+					//{
+					//	strLog.Format(L"[OnSave] Run DICOM Send Thread\n");
+					//	UniTrace(strLog);
 
-						CStudy* pCopyStudy;
-						pCopyStudy = new CStudy;
+					//	CStudy* pCopyStudy;
+					//	pCopyStudy = new CStudy;
 
-						pCopyStudy->Initialize();
-						(*pCopyStudy) = (*pStudyWnd->m_pStudy);
-						pCopyStudy->ResetToLoad(); // sort series & images
+					//	pCopyStudy->Initialize();
+					//	(*pCopyStudy) = (*pStudyWnd->m_pStudy);
+					//	pCopyStudy->ResetToLoad(); // sort series & images
 
-						UINT dwThreadID = 0;
-						HANDLE hThread = (HANDLE)_beginthreadex(NULL, 0, DcmSendStudy, (void*)pCopyStudy, 0, &dwThreadID);
-						if (hThread != NULL) {
-							CloseHandle(hThread);
-						}
-					}
+					//	UINT dwThreadID = 0;
+					//	HANDLE hThread = (HANDLE)_beginthreadex(NULL, 0, DcmSendStudy, (void*)pCopyStudy, 0, &dwThreadID);
+					//	if (hThread != NULL) {
+					//		CloseHandle(hThread);
+					//	}
+					//}
 				}
 			}
 		}
 	}
-	Sleep(300);
+	//Sleep(300);
 
 	EndWaitCursor();
 	
