@@ -80,9 +80,6 @@ void CAMarking::Draw(CPaintDC* pDC, CRect rtClient)
 	m_pOldPen = pDC->SelectObject(&pen);
 
 
-
-
-
 	//brush.CreateSolidBrush(RGB(0, 0, 0));
 	brush.CreateStockObject(NULL_BRUSH);
 	poldbrush = pDC->SelectObject(&brush);
@@ -104,7 +101,7 @@ void CAMarking::Draw(CPaintDC* pDC, CRect rtClient)
 		{
 			m_nMarkSizeX = m_nTextWidth;
 		}
-
+		//
 		CPoint pt3, pt4;
 		pt3.SetPoint(m_ptPoint.x - m_nMarkSizeX / 2, m_ptPoint.y - m_nMarkSizeY / 2);
 		pt4.SetPoint(m_ptPoint.x + m_nMarkSizeX / 2, m_ptPoint.y + m_nMarkSizeY / 2);
@@ -117,14 +114,9 @@ void CAMarking::Draw(CPaintDC* pDC, CRect rtClient)
 	{
 		if (m_bGripMove == TRUE)
 		{
-			//pDC->SelectObject(oldfont);
 			CalFontSize((CClientDC*)pDC, oldfont);
-			//oldfont = pDC->SelectObject(&m_Font);
 			m_bGripMove = FALSE;
-			//pDC->SelectObject(oldfont);
-			//oldfont = pDC->SelectObject(&m_Font);
 		}
-
 	}
 
 	NormalizePointer(&m_ptStart, &m_ptEnd);
@@ -523,14 +515,16 @@ CPoint CAMarking::ApplyCoordinateMsg(CPoint point, BOOL bCurrent)
 		//	if (m_nRotateAngle == 90 || m_nRotateAngle == 270)
 		//		ptReturn = Reverse(ptReturn, m_ptImageCenter);
 		//	else
-		ptReturn = Flip(ptReturn, m_ptImageCenter);
+		if (m_bIgnoreReverseFlip == FALSE)
+			ptReturn = Flip(ptReturn, m_ptImageCenter);
 	}
 	if (m_bReverse)
 	{
 		//	if (m_nRotateAngle == 90 || m_nRotateAngle == 270)
 		//		ptReturn = Flip(ptReturn, m_ptImageCenter);
 		//	else
-		ptReturn = Reverse(ptReturn, m_ptImageCenter);
+		if (m_bIgnoreReverseFlip == FALSE)
+			ptReturn = Reverse(ptReturn, m_ptImageCenter);
 	}
 	int nRotate = 0;
 	nRotate = m_nRotateAngle + m_nPermanentRotate;
@@ -928,6 +922,7 @@ void CAMarking::CalFontSize(CClientDC* pDC, CFont* oldfont)
 		m_nTextWidth = szText2.cx;
 		m_nTextHeight = szText2.cy;
 	}
+	m_nMarkSizeX = m_nTextWidth + 20;
 }
 
 void CAMarking::SetInitialRect()
