@@ -19,7 +19,7 @@
 #include <ATLComTime.h>
 
 // CSearchView
-
+extern CRITICAL_SECTION g_CritFBM;
 IMPLEMENT_DYNCREATE(CSearchView, CFormView)
 
 CSearchView::CSearchView()
@@ -314,7 +314,7 @@ void CSearchView::OnInitialUpdate()
 	CreateBtn();
 
 	OnBtnClear();
-	//m_cbSearchCondition1.SetFocus();
+
 
 	m_bInitialize = TRUE;
 
@@ -622,6 +622,7 @@ void CSearchView::Search(CString strQuery)
 	pExamList = pBox->GetExamList(EXAM);
 	pExamList->DeleteAllStudy();
 	// transaction 을 위한 함수를 공유하고 commit 및 rollback을 한번에 할 수 있도록. 추후 수정.
+	EnterCriticalSection(&g_CritFBM);
 	IBPP::Transaction tr = IBPP::TransactionFactory(pFBM->m_DB);
 
 	tr->Start();
@@ -634,10 +635,11 @@ void CSearchView::Search(CString strQuery)
 	{
 		nLimit *= 100;
 	}
+	
 	pFBM->SearchStudyList(strQuery, pExamList, &tr, nLimit);
 
 	tr->Commit();
-
+	LeaveCriticalSection(&g_CritFBM);
 	m_pWorklistFrame->CallbackFunc(SEARCH_VIEW, UPDATE_EXAMLIST_VIEW);
 	
 }
@@ -1285,7 +1287,11 @@ void CSearchView::OnBtnClear()
 	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
 	CUniDataBox* pBox = CUniDataBox::GetInstance();
 
-
+	//for (int i = 0; i < 10000; i++)
+	//{
+	//	OnBtnSearch();
+	//	Sleep(50);
+	//}
 	m_edSearchCondition1.SetWindowTextW(L"");
 	m_edSearchCondition1.Invalidate();
 	m_edSearchCondition2.SetWindowTextW(L"");
