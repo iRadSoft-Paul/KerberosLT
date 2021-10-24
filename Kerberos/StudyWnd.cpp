@@ -2316,6 +2316,7 @@ BOOL CStudyWnd::SetCurImgFlip()
 			//	AfxMessageBox(L"Please cancel CROP.");
 			//	return FALSE;
 			//}
+			pImageWnd->CancelCrop(pImageWnd->m_pUniImage);
 			pUniImage->FlipImage();
 			pUniImage->SetUserControl(1);
 			pUniImage->m_AnnotManager.NormalizeCrop();
@@ -2343,6 +2344,7 @@ BOOL CStudyWnd::SetCurImgReverse()
 			//	AfxMessageBox(L"Please cancel CROP.");
 			//	return FALSE;
 			//}
+			pImageWnd->CancelCrop(pImageWnd->m_pUniImage);
 			pUniImage->ReverseImage();
 			pUniImage->SetUserControl(1);
 			pUniImage->m_AnnotManager.NormalizeCrop();
@@ -2374,6 +2376,7 @@ BOOL CStudyWnd::SetCurImgRotateL()
 			//	AfxMessageBox(L"Please cancel CROP.");
 			//	return FALSE;
 			//}
+			pImageWnd->CancelCrop(pImageWnd->m_pUniImage);
 			pUniImage->Rotate90C();
 			pUniImage->SetUserControl(1);
 			pUniImage->m_AnnotManager.NormalizeCrop();
@@ -2405,6 +2408,7 @@ BOOL CStudyWnd::SetCurImgRotateR()
 			//	AfxMessageBox(L"Please cancel CROP.");
 			//	return FALSE;
 			//}
+			pImageWnd->CancelCrop(pImageWnd->m_pUniImage);
 			pUniImage->Rotate90();
 			pUniImage->SetUserControl(1);
 			pUniImage->m_AnnotManager.NormalizeCrop();
