@@ -38,7 +38,7 @@
 
 extern CRITICAL_SECTION g_CritSend;
 extern CRITICAL_SECTION g_CritMWL;
-
+extern CRITICAL_SECTION g_CritFBM;
 extern CString g_strSpoolDirectory;
 extern CString g_strErrorDirectory;
 extern CString g_strLogDirectory;
@@ -2261,6 +2261,22 @@ UINT WINAPI DcmSendStudy(void* pArgument)
 				break;
 		}
 		storageSCU.resetSentStatus();
+
+		// Local DB Test//////////////////////////////
+		//CUniFBManager* pFBM = CUniFBManager::GetInstance();
+		//CString strDestPrev = strPeerAETitle;
+		//for (int i = 0; i < 10000; i++)
+		//{
+		//	EnterCriticalSection(&g_CritFBM);
+		//	pFBM->UpdateStudyLevel(pStudy->m_StudyContent.m_nStudyKey, 300); // Sent Successful
+		//	LeaveCriticalSection(&g_CritFBM);
+		//	Sleep(50);
+		//	EnterCriticalSection(&g_CritFBM);
+		//	pFBM->UpdateSentDest(pStudy->m_StudyContent.m_strStudyInstanceUID, strDestPrev);
+		//	LeaveCriticalSection(&g_CritFBM);
+		//}
+		////////////////////////////////////
+
 		if (pStudy != NULL)
 		{
 			if (pBox->m_pUserProfile->m_ND.m_bSendAsASeries == TRUE)
