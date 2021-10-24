@@ -1272,6 +1272,11 @@ BOOL CUniFBManager::UpdateObject(CGeneralDcmInfo* pGenDcmInfo, IBPP::Transaction
 		UniTrace(strLog);
 		return FALSE;
 	}
+	catch (...)
+	{
+		strLog.Format(L"[START] Update Object Exception : %s", pGenDcmInfo->m_strSOPInstanceUID);
+		UniTrace(strLog);
+	}
 	strLog.Format(L"[START] Update Object Successful : %s", pGenDcmInfo->m_strSOPInstanceUID);
 	UniTrace(strLog);
 	return TRUE;
@@ -1497,7 +1502,7 @@ CString CUniFBManager::GetMoveDestination(CString strSOPInstanceUID)
 	CString strQuery, strResult;
 	CStringA strQueryA, strObjectFullPathA, strObjectFileNameA, strResultA;
 	char SOPInstanceUID[64];  ZeroMemory(SOPInstanceUID, 64);
-	char ObjectFullPath[64];  ZeroMemory(ObjectFullPath, 64);
+	char ObjectFullPath[92];  ZeroMemory(ObjectFullPath, 92);
 	char ObjectFileName[128]; ZeroMemory(ObjectFileName, 64);
 
 	strQuery.Format(_T("select object_fullpath, object_filename from object where sop_instance_uid = '%s'"), strSOPInstanceUID.GetBufferSetLength(64));
@@ -1537,7 +1542,7 @@ BOOL CUniFBManager::SearchStudyList(CString strQuery /* in */, CStudyManager* pS
 
 	try
 	{
-		EnterCriticalSection(&g_CritFBM);
+		//EnterCriticalSection(&g_CritFBM);
 		UTF8_CONVERSION_EX;
 		char Query[4095];			ZeroMemory(Query, 4095);
 		char PatientID[40];			ZeroMemory(PatientID, 40);
@@ -1780,12 +1785,12 @@ from study where %s and (user_deleted = 0 or user_deleted is null) order by stud
 	}
 	catch (IBPP::SQLException& e)
 	{
-		LeaveCriticalSection(&g_CritFBM);
+		//LeaveCriticalSection(&g_CritFBM);
 		ProcessException(e);
 		UniTraceA(e.ErrorMessage());
 		return FALSE;
 	}
-	LeaveCriticalSection(&g_CritFBM);
+	//LeaveCriticalSection(&g_CritFBM);
 	return TRUE;
 }
 
@@ -5293,7 +5298,7 @@ BOOL CUniFBManager::RegisterOrder(CStudy* pStudy)
 
 BOOL CUniFBManager::UpdateStudyLevel(__int64 nStudyKey, int nStatus)
 {
-	EnterCriticalSection(&g_CritFBM);
+	//EnterCriticalSection(&g_CritFBM);
 	int nReturn = 0;
 	CString strTemp;
 	strTemp = m_strUser;
@@ -5326,7 +5331,7 @@ BOOL CUniFBManager::UpdateStudyLevel(__int64 nStudyKey, int nStatus)
 
 		if (nReturn < 0)
 		{
-			LeaveCriticalSection(&g_CritFBM);
+			//LeaveCriticalSection(&g_CritFBM);
 			(tr)->Rollback();
 			return FALSE;
 		}
@@ -5337,10 +5342,10 @@ BOOL CUniFBManager::UpdateStudyLevel(__int64 nStudyKey, int nStatus)
 		(tr)->Rollback();
 		ProcessException(e);
 		UniTraceA(e.ErrorMessage());
-		LeaveCriticalSection(&g_CritFBM);
+		//LeaveCriticalSection(&g_CritFBM);
 		return FALSE;
 	}
-	LeaveCriticalSection(&g_CritFBM);
+	//LeaveCriticalSection(&g_CritFBM);
 	return TRUE;
 }
 
@@ -5965,7 +5970,7 @@ CString CUniFBManager::GetSentDest(__int64 nStudyKey)
 
 BOOL CUniFBManager::UpdateSentDest(CString strStudyInstanceUID, CString strDestination)
 {
-	EnterCriticalSection(&g_CritFBM);
+	//EnterCriticalSection(&g_CritFBM);
 	CString strQuery, strResult;
 	CStringA strQueryA, strResultA;
 
@@ -5981,20 +5986,20 @@ BOOL CUniFBManager::UpdateSentDest(CString strStudyInstanceUID, CString strDesti
 		tr->Start();
 		st->Execute(strQueryA.GetBuffer(0));
 		tr->Commit();
-		LeaveCriticalSection(&g_CritFBM);
+		//LeaveCriticalSection(&g_CritFBM);
 		return TRUE;
 	}
 	catch (IBPP::Exception& e)
 	{
 		CStringA str = e.ErrorMessage();
 		tr->Rollback();
-		LeaveCriticalSection(&g_CritFBM);
+		//LeaveCriticalSection(&g_CritFBM);
 		return FALSE;
 	}
 }
 BOOL CUniFBManager::UpdateSentDest(__int64 nStudyKey, CString strDestination)
 {
-	EnterCriticalSection(&g_CritFBM);
+	//EnterCriticalSection(&g_CritFBM);
 	CString strQuery, strResult;
 	CStringA strQueryA, strResultA;
 
@@ -6010,7 +6015,7 @@ BOOL CUniFBManager::UpdateSentDest(__int64 nStudyKey, CString strDestination)
 		tr->Start();
 		st->Execute(strQueryA.GetBuffer(0));
 		tr->Commit();
-		LeaveCriticalSection(&g_CritFBM);
+		//LeaveCriticalSection(&g_CritFBM);
 
 		return TRUE;
 	}
@@ -6018,7 +6023,7 @@ BOOL CUniFBManager::UpdateSentDest(__int64 nStudyKey, CString strDestination)
 	{
 		CStringA str = e.ErrorMessage();
 		tr->Rollback();
-		LeaveCriticalSection(&g_CritFBM);
+		//LeaveCriticalSection(&g_CritFBM);
 
 		return FALSE;
 	}
