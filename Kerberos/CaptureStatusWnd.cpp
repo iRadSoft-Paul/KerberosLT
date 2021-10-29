@@ -66,6 +66,7 @@ BEGIN_MESSAGE_MAP(CCaptureStatusWnd, CWnd)
 	ON_WM_SIZE()
 	ON_BN_CLICKED(16, &CCaptureStatusWnd::OnBtnGetImageMobile1)
 	ON_WM_DESTROY()
+	ON_WM_TIMER()
 END_MESSAGE_MAP()
 
 
@@ -461,7 +462,8 @@ void CCaptureStatusWnd::GetImageFromLocal()
 		CDetector *pDec = pBox->GetCurrentDetector();
 		pDec->m_strFilePath = pathName;
 
-		CSeries* pSeries = pStudyWnd->GetCurProcedure(); // Get Current Series has (m_bCurImageReceive == TRUE)
+		//CSeries* pSeries = pStudyWnd->GetCurProcedure(); // Get Current Series has (m_bCurImageReceive == TRUE)
+		CSeries* pSeries = pStudyWnd->GetCurProcedure(FALSE); // Get Current Series has (m_bCurImageReceive == TRUE)
 		if (pSeries == NULL)
 		{
 			pStudyWnd->ResetThumbImgSelection();
@@ -574,4 +576,11 @@ void CCaptureStatusWnd::ResetSelection(CString strAlias)
 			pDetWnd->Invalidate();
 		}
 	}
+}
+
+void CCaptureStatusWnd::OnTimer(UINT_PTR nIDEvent)
+{
+	// TODO: 여기에 메시지 처리기 코드를 추가 및/또는 기본값을 호출합니다.
+
+	CCaptureParentWnd::OnTimer(nIDEvent);
 }

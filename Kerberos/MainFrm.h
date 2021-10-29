@@ -25,6 +25,7 @@ public:
 	vector <CMonitorData> m_vMD;
 	BOOL m_bInitialized;
 	BOOL m_bForceDelete;
+	BOOL m_bLoadDAV;
 // 작업입니다.
 public:
 	BOOL WriteSettingXML();
@@ -32,6 +33,7 @@ public:
 
 	BOOL InitializeMonitor();
 	int GetMonitorNum();
+	int m_nDetType;
 	CMasterWnd* GetMasterWnd() {
 		return &m_wndView;
 	};
@@ -49,6 +51,7 @@ public:
 	void ChangeTheme();
 	void CreateSendObjectWatcherThread();
 	int DlibDllLoad(CString pBasePath);
+	int VADAVDllLoad(CString pBasePath);
 	BOOL DeleteRawFile();
 	void SetAutoCrop();
 // 재정의입니다.

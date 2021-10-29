@@ -1263,7 +1263,7 @@ CThumbImgWnd* CThumbWnd::GetLastImgWnd()
 	}
 }
 
-void CThumbWnd::SetSelection(CSeries* pSeries)
+void CThumbWnd::SetSelection(CSeries* pSeries, BOOL bSetSeries)
 {
 	POSITION pos = NULL;
 	pos = m_ImageWndList.GetHeadPosition();
@@ -1282,7 +1282,8 @@ void CThumbWnd::SetSelection(CSeries* pSeries)
 
 					pImageWnd->m_pUniImage->m_bSelected = TRUE;
 					pImageWnd->m_bWndSelected = TRUE;
-					((CStudyWnd*)GetParent())->SetSeries(0, pImageWnd->m_nThumbNo);
+					if(bSetSeries == TRUE)
+						((CStudyWnd*)GetParent())->SetSeries(0, pImageWnd->m_nThumbNo);
 					Invalidate(FALSE);
 				}
 				else
@@ -1291,7 +1292,8 @@ void CThumbWnd::SetSelection(CSeries* pSeries)
 					ResetImageSelection();
 					pImageWnd->m_pUniImage->m_bSelected = TRUE;
 					pImageWnd->m_bWndSelected = TRUE;
-					((CStudyWnd*)GetParent())->SetSeries(0, pImageWnd->m_nThumbNo);
+					if (bSetSeries == TRUE)
+						((CStudyWnd*)GetParent())->SetSeries(0, pImageWnd->m_nThumbNo);
 					Invalidate(FALSE);
 				}
 

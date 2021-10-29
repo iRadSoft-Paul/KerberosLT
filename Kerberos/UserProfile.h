@@ -573,7 +573,9 @@ public:
 	void Load(tinyxml2::XMLDocument* pDoc, tinyxml2::XMLNode* pRoot);
 	CDetectorManager* LoadAll(tinyxml2::XMLDocument* pDoc, tinyxml2::XMLNode* pRoot);
 	BOOL LoadDetector(CDetector* pDet, tinyxml2::XMLElement * pElementModel);
+	BOOL LoadDetectorRay(CDetector* pDet, tinyxml2::XMLElement * pElementModel);
 	BOOL LoadDetectorAll(CDetector* pDet, tinyxml2::XMLElement * pElementModel);
+	BOOL LoadDetectorAllRay(CDetector* pDet, tinyxml2::XMLElement * pElementModel);
 	BOOL SaveDetectorAll(tinyxml2::XMLDocument* pDoc, tinyxml2::XMLNode* pRoot, CDetectorManager* pDetectorManager);
 	void Clean();
 };

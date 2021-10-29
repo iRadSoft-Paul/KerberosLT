@@ -35,6 +35,18 @@
 #pragma comment(lib, "dcmtkR.lib")
 #endif
 
+// rayence detector integration
+#define PATH_ROOT					_T("")
+#define WM_COMPLETE_DAVINCI			WM_USER + 202
+#define WM_USER_DAVINCI_ACQ_ERROR		WM_USER + 203
+#define WM_USER_DAVINCI_ACQ_PROGRESS	WM_USER + 204
+#define WM_USER_DAVINCI_ACQ_COMPLETE	WM_USER + 205
+#define WM_USER_DAVINCI_CAL_ERROR		WM_USER + 206
+#define WM_USER_DAVINCI_CAL_COMPLETE	WM_USER + 207
+#define WM_USER_DAVINCI_ACQ_MODEL   	WM_USER + 208
+#define WM_USER_UPDATE_MSG				WM_USER + 209
+// rayence detector integration
+
 #include "dcmtk/config/osconfig.h"
 #include "dcmtk/dcmdata/dctk.h"
 #include "dcmtk/dcmimgle/dcmimage.h"

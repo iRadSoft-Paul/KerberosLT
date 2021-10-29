@@ -5,6 +5,7 @@
 #define MIX_DET			0
 #define LGDXD				1
 #define HAD					2
+#define RAY_DXD			3
 
 #define EXAM_LIST		100
 #define EXAM_HISTORY	101

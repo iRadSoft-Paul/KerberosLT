@@ -640,6 +640,8 @@ BOOL CExamListViewMWL::BuildExam(CStudy* pStudy)
 	{
 		SetCursor(LoadCursor(NULL, IDC_WAIT));
 		
+		unsigned int start = GetTickCount();
+
 		BuildStudy(pStudy);
 
 		pExamLoader->OpenExam(pStudy->GetStudyKey(), MWL);
@@ -647,6 +649,12 @@ BOOL CExamListViewMWL::BuildExam(CStudy* pStudy)
 		//Sleep(500);// give a little time to prepare fft filter.
 
 		SetCursor(LoadCursor(NULL, IDC_ARROW));
+
+		unsigned int end = GetTickCount();
+
+		CString strLog;
+		strLog.Format(L"CExamListViewMWL::BuildExam Spent Time : %d ms\n", end - start);
+		UniTrace(strLog);
 
 		if (pBox->m_pUserProfile->m_WD.m_bCloseWlsWhenOpen == TRUE) 
 		{

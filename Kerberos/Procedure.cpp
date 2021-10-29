@@ -152,6 +152,7 @@ void CProcedure::RunImageProcessing(CUniImage* pImage)
 		{
 			CMainFrame* pMainFrm = (CMainFrame*)AfxGetMainWnd();
 			prog.Create(IDD_GENERAL_PROG, pMainFrm->GetMasterWnd());
+			prog.SetWindowTextW(L"Image Processing is in progress.....");
 			CRect rtWindow, rtClient;
 			pMainFrm->GetWindowRect(rtWindow);
 			prog.SetRange(0, nSize);

@@ -55,6 +55,7 @@ public:
 	void DXDControl();
 	void DXDControl2();
 	void HADControl();
+	void RAYControl();
 protected:
 	DECLARE_MESSAGE_MAP()
 public:

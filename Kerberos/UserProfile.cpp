@@ -9,6 +9,7 @@
 #include "IGridFilter.h"
 #include "DRYDXD.h"
 #include "DHAD.h"
+#include "DRYDXD.h"
 
 CUserProfile::CUserProfile()
 {
@@ -186,7 +187,98 @@ BOOL CDetectorProfile::LoadDetector(CDetector* pDet, tinyxml2::XMLElement * pEle
 
 	return TRUE;
 }
+BOOL CDetectorProfile::LoadDetectorRay(CDetector* pDet, tinyxml2::XMLElement * pElementModel)
+{
+	UTF8_CONVERSION_EX;
 
+	char strValue[4095];		ZeroMemory(strValue, sizeof(strValue));
+	CString strTemp;
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("USE"));
+	strTemp = UTF82W_EX(strValue);
+	pDet->m_bUse = _tstoi(strTemp);
+
+	if (pDet->m_bUse == FALSE) return FALSE;
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("ALIAS"));
+	pDet->m_strAlias = UTF82W_EX(strValue);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("MODEL_NEME"));
+	pDet->m_strDetectorManufacturerModelName = UTF82W_EX(strValue);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("DAVINCI_LOC"));
+	pDet->m_strSDKLoc = UTF82W_EX(strValue);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("TYPE"));
+	pDet->m_strDetectorType = UTF82W_EX(strValue);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("MODE"));
+	pDet->m_strDetectorMode = UTF82W_EX(strValue);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("WIFI_ENABLE"));
+	pDet->m_strWifiEnable = UTF82W_EX(strValue);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("ETHERNET_IP"));
+	pDet->m_strEthernetIPAddress = UTF82W_EX(strValue);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("WIFI_IP"));
+	pDet->m_strWifiIPAddress = UTF82W_EX(strValue);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("WIFI_SSID"));
+	pDet->m_strWifiSSID = UTF82W_EX(strValue);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("WIFI_PWD"));
+	pDet->m_strWifiPassword = UTF82W_EX(strValue);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("SAMPLE_PER_PIXEL"));
+	pDet->m_strSamplesPerPixel = UTF82W_EX(strValue);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("ROW"));
+	pDet->m_strRow = UTF82W_EX(strValue);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("COL"));
+	pDet->m_strCol = UTF82W_EX(strValue);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("BITS_ALLOCATED"));
+	pDet->m_strBitsAllocated = UTF82W_EX(strValue);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("BITS_STORED"));
+	pDet->m_strBitsStored = UTF82W_EX(strValue);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("WINDOW_CENTER"));
+	pDet->m_strWindowCenter = UTF82W_EX(strValue);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("WINDOW_WIDTH"));
+	pDet->m_strWindowWidth = UTF82W_EX(strValue);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("PIXEL_SPACING_X"));
+	pDet->m_strPixelSpacingX = UTF82W_EX(strValue);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("PIXEL_SPACING_Y"));
+	pDet->m_strPixelSpacingY = UTF82W_EX(strValue);
+
+	return TRUE;
+}
 BOOL CDetectorProfile::LoadDetectorAll(CDetector* pDet, tinyxml2::XMLElement * pElementModel)
 {
 	UTF8_CONVERSION_EX;
@@ -273,7 +365,96 @@ BOOL CDetectorProfile::LoadDetectorAll(CDetector* pDet, tinyxml2::XMLElement * p
 
 	return TRUE;
 }
+BOOL CDetectorProfile::LoadDetectorAllRay(CDetector* pDet, tinyxml2::XMLElement * pElementModel)
+{
+	UTF8_CONVERSION_EX;
 
+	char strValue[4095];		ZeroMemory(strValue, sizeof(strValue));
+	CString strTemp;
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("USE"));
+	strTemp = UTF82W_EX(strValue);
+	pDet->m_bUse = _tstoi(strTemp);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("ALIAS"));
+	pDet->m_strAlias = UTF82W_EX(strValue);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("MODEL_NEME"));
+	pDet->m_strDetectorManufacturerModelName = UTF82W_EX(strValue);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("DAVINCI_LOC"));
+	pDet->m_strSDKLoc = UTF82W_EX(strValue);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("TYPE"));
+	pDet->m_strDetectorType = UTF82W_EX(strValue);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("MODE"));
+	pDet->m_strDetectorMode = UTF82W_EX(strValue);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("WIFI_ENABLE"));
+	pDet->m_strWifiEnable = UTF82W_EX(strValue);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("ETHERNET_IP"));
+	pDet->m_strEthernetIPAddress = UTF82W_EX(strValue);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("WIFI_IP"));
+	pDet->m_strWifiIPAddress = UTF82W_EX(strValue);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("WIFI_SSID"));
+	pDet->m_strWifiSSID = UTF82W_EX(strValue);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("WIFI_PWD"));
+	pDet->m_strWifiPassword = UTF82W_EX(strValue);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("SAMPLE_PER_PIXEL"));
+	pDet->m_strSamplesPerPixel = UTF82W_EX(strValue);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("ROW"));
+	pDet->m_strRow = UTF82W_EX(strValue);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("COL"));
+	pDet->m_strCol = UTF82W_EX(strValue);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("BITS_ALLOCATED"));
+	pDet->m_strBitsAllocated = UTF82W_EX(strValue);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("BITS_STORED"));
+	pDet->m_strBitsStored = UTF82W_EX(strValue);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("WINDOW_CENTER"));
+	pDet->m_strWindowCenter = UTF82W_EX(strValue);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("WINDOW_WIDTH"));
+	pDet->m_strWindowWidth = UTF82W_EX(strValue);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("PIXEL_SPACING_X"));
+	pDet->m_strPixelSpacingX = UTF82W_EX(strValue);
+
+	ZeroMemory(strValue, sizeof(strValue));
+	strcpy(strValue, pElementModel->Attribute("PIXEL_SPACING_Y"));
+	pDet->m_strPixelSpacingY = UTF82W_EX(strValue);
+
+	return TRUE;
+}
 //BOOL CDetectorProfile::SaveDetectorAll(CDetector* pDet, tinyxml2::XMLElement * pElementModel)
 BOOL CDetectorProfile::SaveDetectorAll(tinyxml2::XMLDocument* pDoc, tinyxml2::XMLNode* pRoot, CDetectorManager* pDetectorManager)
 {
@@ -441,6 +622,86 @@ BOOL CDetectorProfile::SaveDetectorAll(tinyxml2::XMLDocument* pDoc, tinyxml2::XM
 	pElementModel->SetAttribute("WINDOW_WIDTH", T2UTF8_EX(pHAD->m_strWindowWidth));
 	pElementModel->SetAttribute("PIXEL_SPACING_X", T2UTF8_EX(pHAD->m_strPixelSpacingX));
 	pElementModel->SetAttribute("PIXEL_SPACING_Y", T2UTF8_EX(pHAD->m_strPixelSpacingY));
+	pElementCompany->InsertEndChild(pElementModel);
+	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+	pElementCompany = pDoc->NewElement("RAY_DXD");
+	eleDetectorProfile->InsertEndChild(pElementCompany);
+
+	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+	pElementModel = pDoc->NewElement("DXD_1");
+	CDRYDXD* pRay = (CDRYDXD*)pDetectorManager->GetDetector(6);
+	strTemp.Format(L"%d", pRay->m_bUse);
+	pElementModel->SetAttribute("USE", T2UTF8_EX(strTemp.GetBuffer()));
+	pElementModel->SetAttribute("ALIAS", T2UTF8_EX(pRay->m_strAlias));
+	pElementModel->SetAttribute("MODEL_NEME", T2UTF8_EX(pRay->m_strDetectorManufacturerModelName));
+	pElementModel->SetAttribute("DAVINCI_LOC", T2UTF8_EX(pRay->m_strSDKLoc));
+	pElementModel->SetAttribute("TYPE", T2UTF8_EX(pRay->m_strDetectorType));
+	pElementModel->SetAttribute("MODE", T2UTF8_EX(pRay->m_strDetectorMode));
+	pElementModel->SetAttribute("WIFI_ENABLE", T2UTF8_EX(pRay->m_strWifiEnable));
+	pElementModel->SetAttribute("ETHERNET_IP", T2UTF8_EX(pRay->m_strEthernetIPAddress));
+	pElementModel->SetAttribute("WIFI_IP", T2UTF8_EX(pRay->m_strWifiIPAddress));
+	pElementModel->SetAttribute("WIFI_SSID", T2UTF8_EX(pRay->m_strWifiSSID));
+	pElementModel->SetAttribute("WIFI_PWD", T2UTF8_EX(pRay->m_strWifiPassword));
+	pElementModel->SetAttribute("SAMPLE_PER_PIXEL", T2UTF8_EX(pRay->m_strSamplesPerPixel));
+	pElementModel->SetAttribute("ROW", T2UTF8_EX(pRay->m_strRow));
+	pElementModel->SetAttribute("COL", T2UTF8_EX(pRay->m_strCol));
+	pElementModel->SetAttribute("BITS_ALLOCATED", T2UTF8_EX(pRay->m_strBitsAllocated));
+	pElementModel->SetAttribute("BITS_STORED", T2UTF8_EX(pRay->m_strBitsStored));
+	pElementModel->SetAttribute("WINDOW_CENTER", T2UTF8_EX(pRay->m_strWindowCenter));
+	pElementModel->SetAttribute("WINDOW_WIDTH", T2UTF8_EX(pRay->m_strWindowWidth));
+	pElementModel->SetAttribute("PIXEL_SPACING_X", T2UTF8_EX(pRay->m_strPixelSpacingX));
+	pElementModel->SetAttribute("PIXEL_SPACING_Y", T2UTF8_EX(pRay->m_strPixelSpacingY));
+	pElementCompany->InsertEndChild(pElementModel);
+	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+	pElementModel = pDoc->NewElement("DXD_2");
+	pRay = (CDRYDXD*)pDetectorManager->GetDetector(7);
+	strTemp.Format(L"%d", pRay->m_bUse);
+	pElementModel->SetAttribute("USE", T2UTF8_EX(strTemp.GetBuffer()));
+	pElementModel->SetAttribute("ALIAS", T2UTF8_EX(pRay->m_strAlias));
+	pElementModel->SetAttribute("MODEL_NEME", T2UTF8_EX(pRay->m_strDetectorManufacturerModelName));
+	pElementModel->SetAttribute("DAVINCI_LOC", T2UTF8_EX(pRay->m_strSDKLoc));
+	pElementModel->SetAttribute("TYPE", T2UTF8_EX(pRay->m_strDetectorType));
+	pElementModel->SetAttribute("MODE", T2UTF8_EX(pRay->m_strDetectorMode));
+	pElementModel->SetAttribute("WIFI_ENABLE", T2UTF8_EX(pRay->m_strWifiEnable));
+	pElementModel->SetAttribute("ETHERNET_IP", T2UTF8_EX(pRay->m_strEthernetIPAddress));
+	pElementModel->SetAttribute("WIFI_IP", T2UTF8_EX(pRay->m_strWifiIPAddress));
+	pElementModel->SetAttribute("WIFI_SSID", T2UTF8_EX(pRay->m_strWifiSSID));
+	pElementModel->SetAttribute("WIFI_PWD", T2UTF8_EX(pRay->m_strWifiPassword));
+	pElementModel->SetAttribute("SAMPLE_PER_PIXEL", T2UTF8_EX(pRay->m_strSamplesPerPixel));
+	pElementModel->SetAttribute("ROW", T2UTF8_EX(pRay->m_strRow));
+	pElementModel->SetAttribute("COL", T2UTF8_EX(pRay->m_strCol));
+	pElementModel->SetAttribute("BITS_ALLOCATED", T2UTF8_EX(pRay->m_strBitsAllocated));
+	pElementModel->SetAttribute("BITS_STORED", T2UTF8_EX(pRay->m_strBitsStored));
+	pElementModel->SetAttribute("WINDOW_CENTER", T2UTF8_EX(pRay->m_strWindowCenter));
+	pElementModel->SetAttribute("WINDOW_WIDTH", T2UTF8_EX(pRay->m_strWindowWidth));
+	pElementModel->SetAttribute("PIXEL_SPACING_X", T2UTF8_EX(pRay->m_strPixelSpacingX));
+	pElementModel->SetAttribute("PIXEL_SPACING_Y", T2UTF8_EX(pRay->m_strPixelSpacingY));
+	pElementCompany->InsertEndChild(pElementModel);
+	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+	pElementModel = pDoc->NewElement("DXD_3");
+	pRay = (CDRYDXD*)pDetectorManager->GetDetector(8);
+	strTemp.Format(L"%d", pRay->m_bUse);
+	pElementModel->SetAttribute("USE", T2UTF8_EX(strTemp.GetBuffer()));
+	pElementModel->SetAttribute("ALIAS", T2UTF8_EX(pRay->m_strAlias));
+	pElementModel->SetAttribute("MODEL_NEME", T2UTF8_EX(pRay->m_strDetectorManufacturerModelName));
+	pElementModel->SetAttribute("DAVINCI_LOC", T2UTF8_EX(pRay->m_strSDKLoc));
+	pElementModel->SetAttribute("TYPE", T2UTF8_EX(pRay->m_strDetectorType));
+	pElementModel->SetAttribute("MODE", T2UTF8_EX(pRay->m_strDetectorMode));
+	pElementModel->SetAttribute("WIFI_ENABLE", T2UTF8_EX(pRay->m_strWifiEnable));
+	pElementModel->SetAttribute("ETHERNET_IP", T2UTF8_EX(pRay->m_strEthernetIPAddress));
+	pElementModel->SetAttribute("WIFI_IP", T2UTF8_EX(pRay->m_strWifiIPAddress));
+	pElementModel->SetAttribute("WIFI_SSID", T2UTF8_EX(pRay->m_strWifiSSID));
+	pElementModel->SetAttribute("WIFI_PWD", T2UTF8_EX(pRay->m_strWifiPassword));
+	pElementModel->SetAttribute("SAMPLE_PER_PIXEL", T2UTF8_EX(pRay->m_strSamplesPerPixel));
+	pElementModel->SetAttribute("ROW", T2UTF8_EX(pRay->m_strRow));
+	pElementModel->SetAttribute("COL", T2UTF8_EX(pRay->m_strCol));
+	pElementModel->SetAttribute("BITS_ALLOCATED", T2UTF8_EX(pRay->m_strBitsAllocated));
+	pElementModel->SetAttribute("BITS_STORED", T2UTF8_EX(pRay->m_strBitsStored));
+	pElementModel->SetAttribute("WINDOW_CENTER", T2UTF8_EX(pRay->m_strWindowCenter));
+	pElementModel->SetAttribute("WINDOW_WIDTH", T2UTF8_EX(pRay->m_strWindowWidth));
+	pElementModel->SetAttribute("PIXEL_SPACING_X", T2UTF8_EX(pRay->m_strPixelSpacingX));
+	pElementModel->SetAttribute("PIXEL_SPACING_Y", T2UTF8_EX(pRay->m_strPixelSpacingY));
 	pElementCompany->InsertEndChild(pElementModel);
 
 	return TRUE;
@@ -618,17 +879,64 @@ void CDetectorProfile::Load(tinyxml2::XMLDocument* pDoc, tinyxml2::XMLNode* pRoo
 
 			pDet->m_nDetIndex = 0;
 
-			if (LoadDetector(pDet, pElementModel) == FALSE)
+			if (LoadDetectorRay(pDet, pElementModel) == FALSE)
 			{
 				pDet->Clear();
-				delete pDet;
+				CDRYDXD* pTemp = (CDRYDXD*)pDet;
+				delete pTemp;
 			}
 			else
+			{
 				pBox->m_pDetectorManager->AddDetector(pDet);
+				pBox->m_pRyManager->AddRAY((CDRYDXD*)pDet);
+			}
+		}
+	}
+	pElementModel = pElementCompany->FirstChildElement("DXD_2");
+	if (pElementModel != NULL)
+	{
+		CDetector* pDet = new CDRYDXD;
+
+		pDet->m_strDetectorManufacturerName = L"RAYENCE";
+
+		pDet->m_nDetIndex = 1;
+
+		if (LoadDetectorRay(pDet, pElementModel) == FALSE)
+		{
+			pDet->Clear();
+			CDRYDXD* pTemp = (CDRYDXD*)pDet;
+			delete pTemp;
+		}
+		else
+		{
+			pBox->m_pDetectorManager->AddDetector(pDet);
+			pBox->m_pRyManager->AddRAY((CDRYDXD*)pDet);
+		}
+	}
+	pElementModel = pElementCompany->FirstChildElement("DXD_3");
+	if (pElementModel != NULL)
+	{
+		CDetector* pDet = new CDRYDXD;
+
+		pDet->m_strDetectorManufacturerName = L"RAYENCE";
+
+		pDet->m_nDetIndex = 2;
+
+		if (LoadDetectorRay(pDet, pElementModel) == FALSE)
+		{
+			pDet->Clear();
+			CDRYDXD* pTemp = (CDRYDXD*)pDet;
+			delete pTemp;
+		}
+		else
+		{
+			pBox->m_pDetectorManager->AddDetector(pDet);
+			pBox->m_pRyManager->AddRAY((CDRYDXD*)pDet);
 		}
 	}
 	pBox->m_pDetectorManager->m_bLoadSetting = TRUE;
 }
+
 CDetectorManager* CDetectorProfile::LoadAll(tinyxml2::XMLDocument* pDoc, tinyxml2::XMLNode* pRoot)
 {
 	UTF8_CONVERSION_EX;
@@ -733,7 +1041,6 @@ CDetectorManager* CDetectorProfile::LoadAll(tinyxml2::XMLDocument* pDoc, tinyxml
 			else
 			{
 				pDetectorManager->AddDetector(pDet);
-				//pBox->m_pHADManager->AddHAD((CDHAD*)pDet);
 			}
 		}
 		pElementModel = pElementCompany->FirstChildElement("DXD_2");
@@ -754,7 +1061,6 @@ CDetectorManager* CDetectorProfile::LoadAll(tinyxml2::XMLDocument* pDoc, tinyxml
 			else
 			{
 				pDetectorManager->AddDetector(pDet);
-				//pBox->m_pHADManager->AddHAD((CDHAD*)pDet);
 			}
 		}
 		pElementModel = pElementCompany->FirstChildElement("DXD_3");
@@ -775,35 +1081,76 @@ CDetectorManager* CDetectorProfile::LoadAll(tinyxml2::XMLDocument* pDoc, tinyxml
 			else
 			{
 				pDetectorManager->AddDetector(pDet);
-				//pBox->m_pHADManager->AddHAD((CDHAD*)pDet);
 			}
 		}
 	}
 	////////////////////////////////////////////////////////////////////////////////
+	pElementCompany = eleDetProfile->FirstChildElement("RAY_DXD");
 
+	if (pElementCompany != NULL)
+	{
+		pElementModel = pElementCompany->FirstChildElement("DXD_1");
+		if (pElementModel != NULL)
+		{
+			CDetector* pDet = new CDRYDXD;
+
+			pDet->m_strDetectorManufacturerName = L"RAYENCE";
+
+			pDet->m_nDetIndex = 0;
+
+			if (LoadDetectorAllRay(pDet, pElementModel) == FALSE)
+			{
+				pDet->Clear();
+				CDRYDXD* pTemp = (CDRYDXD*)pDet;
+				delete pTemp;
+			}
+			else
+			{
+				pDetectorManager->AddDetector(pDet);
+			}
+		}
+		pElementModel = pElementCompany->FirstChildElement("DXD_2");
+		if (pElementModel != NULL)
+		{
+			CDetector* pDet = new CDRYDXD;
+
+			pDet->m_strDetectorManufacturerName = L"RAYENCE";
+
+			pDet->m_nDetIndex = 1;
+
+			if (LoadDetectorAllRay(pDet, pElementModel) == FALSE)
+			{
+				pDet->Clear();
+				CDRYDXD* pTemp = (CDRYDXD*)pDet;
+				delete pTemp;
+			}
+			else
+			{
+				pDetectorManager->AddDetector(pDet);
+			}
+		}
+		pElementModel = pElementCompany->FirstChildElement("DXD_3");
+		if (pElementModel != NULL)
+		{
+			CDetector* pDet = new CDRYDXD;
+
+			pDet->m_strDetectorManufacturerName = L"RAYENCE";
+
+			pDet->m_nDetIndex = 2;
+
+			if (LoadDetectorAllRay(pDet, pElementModel) == FALSE)
+			{
+				pDet->Clear();
+				CDRYDXD* pTemp = (CDRYDXD*)pDet;
+				delete pTemp;
+			}
+			else
+			{
+				pDetectorManager->AddDetector(pDet);
+			}
+		}
+	}
 	return pDetectorManager;
-	//pElementCompany = eleDetProfile->FirstChildElement("RAY_DXD");
-
-	//if (pElementCompany != NULL)
-	//{
-	//	pElementModel = pElementCompany->FirstChildElement("DXD_1");
-	//	if (pElementModel != NULL)
-	//	{
-	//		CDetector* pDet = new CDRYDXD;
-
-	//		pDet->m_strDetectorManufacturerName = L"RAYENCE";
-
-	//		pDet->m_nDetIndex = 0;
-
-	//		if (LoadDetector(pDet, pElementModel) == FALSE)
-	//		{
-	//			pDet->Clear();
-	//			delete pDet;
-	//		}
-	//		else
-	//			pBox->m_pDetectorManager->AddDetector(pDet);
-	//	}
-	//}
 }
 void CDetectorProfile::Clean()
 {

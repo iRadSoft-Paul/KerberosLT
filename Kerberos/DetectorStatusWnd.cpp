@@ -201,10 +201,12 @@ void CDetectorStatusWnd::OnPaint()
 			{
 				if (m_nWifiSignal == 3)
 					pOldBmp = MemDC.SelectObject(&m_bmpWifi3);  // 메모리 DC에 비트맵 선택
-				if (m_nWifiSignal == 2)
+				else if (m_nWifiSignal == 2)
 					pOldBmp = MemDC.SelectObject(&m_bmpWifi2);  // 메모리 DC에 비트맵 선택
-				if (m_nWifiSignal == 1)
+				else if (m_nWifiSignal == 1)
 					pOldBmp = MemDC.SelectObject(&m_bmpWifi1);  // 메모리 DC에 비트맵 선택
+				else
+					pOldBmp = MemDC.SelectObject(&m_bmpDisconnect);  // 메모리 DC에 비트맵 선택
 			}
 			else
 			{
@@ -233,10 +235,12 @@ void CDetectorStatusWnd::OnPaint()
 	{
 		if(m_nBatteryCharge == 3)
 			pOldBmp = MemDC.SelectObject(&m_bmpBattery3);  // 메모리 DC에 비트맵 선택
-		if (m_nBatteryCharge == 2)
+		else if (m_nBatteryCharge == 2)
 			pOldBmp = MemDC.SelectObject(&m_bmpBattery2);  // 메모리 DC에 비트맵 선택
-		if (m_nBatteryCharge == 1)
+		else if (m_nBatteryCharge == 1)
 			pOldBmp = MemDC.SelectObject(&m_bmpBattery1);  // 메모리 DC에 비트맵 선택
+		else
+			pOldBmp = MemDC.SelectObject(&m_bmpDisconnect);  // 메모리 DC에 비트맵 선택
 	}
 
 	SetStretchBltMode(dc.GetSafeHdc(), HALFTONE);
@@ -402,7 +406,7 @@ void CDetectorStatusWnd::OnTimer(UINT_PTR nIDEvent)
 			{
 				CCaptureImageProcessView* pIPView = pCapWnd->m_pProcessWnd->m_pCaptureProcessFrame->m_pImageProcessView;
 				pIPView->OnBtnApply();
-				SetTimer(300, 500, NULL);
+				SetTimer(300, 50, NULL);
 			}
 		}
 	}
@@ -410,6 +414,15 @@ void CDetectorStatusWnd::OnTimer(UINT_PTR nIDEvent)
 	{
 		KillTimer(300);
 		SetAutoCrop();
+
+		SetTimer(400, 50, NULL);
+	}
+	if (nIDEvent == 400)
+	{
+		KillTimer(400);
+		CCaptureWnd* pCapWnd = static_cast<CCaptureWnd*>(((CMainFrame*)AfxGetMainWnd())->GetMasterWnd()->GetMasterTabWnd(MASTER_WND::M_CAP));
+		CStudyWnd* pStudyWnd = pCapWnd->m_pCaptureBaseWnd->GetCurStudyWnd();
+		pStudyWnd->FindandSetCurImgRecv(FALSE);
 	}
 	CWnd::OnTimer(nIDEvent);
 }

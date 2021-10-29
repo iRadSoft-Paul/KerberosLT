@@ -93,7 +93,7 @@ public:
 	BOOL ExpandSeriesWnd(int nSeriesWndNo);
 
 	CSeries* CheckCurProcedure();
-	CSeries* GetCurProcedure();
+	CSeries* GetCurProcedure(BOOL bSetDetector = TRUE);
 	BOOL SetActiveProcedure(int nIndex);
 	BOOL CheckImageTaken(int nIndex);
 	//CSeries* GetFirstProcedure();
@@ -106,7 +106,7 @@ public:
 	BOOL DeleteSeries(CString strSeriesInstanceUID);
 	void ResetCurImgRecv();
 	void SetCurImgRecv(CSeries* pSeries);
-	void FindandSetCurImgRecv();
+	void FindandSetCurImgRecv(BOOL bSetSeries = TRUE);
 	void ResetThumbImgSelection();
 
 	BOOL SaveStudy();

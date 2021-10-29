@@ -1170,7 +1170,7 @@ void CStudyWnd::SetCurProcedure()
 }
 
 // Get current series pointer to receive. Change the curImageReceive status as False before return.
-CSeries* CStudyWnd::GetCurProcedure()
+CSeries* CStudyWnd::GetCurProcedure(BOOL bSetDetector)
 {
 	CSeries* pSeriesReturn = NULL;
 	if (m_pStudy != NULL)
@@ -1192,32 +1192,35 @@ CSeries* CStudyWnd::GetCurProcedure()
 			}
 			nIndex += 1;
 		}
-		// Reset Cur Img Receive.
-		ResetCurImgRecv();
-
-		// Find series has no imgdes (null) and set it as imageRecv TRUE.
-		for (int i = 0; i < nCount; i++)
+		if (bSetDetector == TRUE)
 		{
-			if (i != nIndex)
-			{
-				CSeries* pSeries = m_pStudy->GetSeries(i);
-				if (pSeries != NULL)
-				{
-					CImageObject* pIO = pSeries->GetImageObject(0);
+			// Reset Cur Img Receive.
+			ResetCurImgRecv();
 
-					if (pIO != NULL)
+			// Find series has no imgdes (null) and set it as imageRecv TRUE.
+			for (int i = 0; i < nCount; i++)
+			{
+				if (i != nIndex)
+				{
+					CSeries* pSeries = m_pStudy->GetSeries(i);
+					if (pSeries != NULL)
 					{
-						if (pIO->m_pUniImage != NULL)
+						CImageObject* pIO = pSeries->GetImageObject(0);
+
+						if (pIO != NULL)
 						{
-							if (pIO->m_pUniImage->m_pImageDes == NULL)
+							if (pIO->m_pUniImage != NULL)
 							{
-								pSeries->SetCurImageReceive(TRUE);
-								m_pThumbWnd->SetSelection(pSeries);
-								CString strLog;
-								strLog.Format(L"CStudyWnd::GetCurProcedure() - Call SetDetector");
-								UniTrace(strLog);
-								SetDetector(pSeries);
-								break;
+								if (pIO->m_pUniImage->m_pImageDes == NULL)
+								{
+									pSeries->SetCurImageReceive(TRUE);
+									m_pThumbWnd->SetSelection(pSeries);
+									CString strLog;
+									strLog.Format(L"CStudyWnd::GetCurProcedure() - Call SetDetector");
+									UniTrace(strLog);
+									SetDetector(pSeries);
+									break;
+								}
 							}
 						}
 					}
@@ -1455,7 +1458,7 @@ void CStudyWnd::SetCurImgRecv(CSeries* pSeries)
 	}
 }
 
-void CStudyWnd::FindandSetCurImgRecv()
+void CStudyWnd::FindandSetCurImgRecv(BOOL bSetSeries)
 {
 	CUniDataBox* pBox = CUniDataBox::GetInstance();
 	// Reset Cur Img Receive.
@@ -1479,7 +1482,8 @@ void CStudyWnd::FindandSetCurImgRecv()
 						if (pIO->m_pUniImage->m_pImageDes == NULL)
 						{
 							pSeries->SetCurImageReceive(TRUE);
-							m_pThumbWnd->SetSelection(pSeries);
+							
+							m_pThumbWnd->SetSelection(pSeries, bSetSeries);
 							
 							if (pBox->m_bMultiOpenMWL == FALSE)
 							{

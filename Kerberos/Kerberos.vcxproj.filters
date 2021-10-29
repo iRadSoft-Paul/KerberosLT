@@ -702,6 +702,9 @@
     <ClInclude Include="StitchingPreviewDlg.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
+    <ClInclude Include="VADAVIntf.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Kerberos.cpp">
@@ -1362,6 +1365,9 @@
       <Filter>소스 파일</Filter>
     </ClCompile>
     <ClCompile Include="StitchingPreviewDlg.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="VADAVIntf.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
   </ItemGroup>

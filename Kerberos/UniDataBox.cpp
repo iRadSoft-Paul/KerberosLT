@@ -15,7 +15,7 @@
 #include "IGridFilter.h"
 #include "DHAD.h"
 #include "StitchingManager.h"
-
+#include "DRYDXD.h"
 CUniDataBox* CUniDataBox::m_pInstance = NULL;
 UINT WINAPI InitializeTimeConsuming(void* pArgument);
 
@@ -58,6 +58,7 @@ CUniDataBox::CUniDataBox()
 	m_pHADManager = NULL;
 	m_bLGDXDStart = FALSE;
 	m_pStMan = NULL;
+	m_pRyManager = NULL;
 	//m_pEnhanceFilter = NULL;
 }
 
@@ -87,6 +88,7 @@ void CUniDataBox::Initialize()
 	m_pGridUnitManager = new CIGridUnitManager;
 	m_pHADManager = new CDHADManager;
 	m_pStMan = new CStitchingManager;
+	m_pRyManager = new CDRYManager;
 	//m_pEnhanceFilter = new CIEnhanceFilter;
 
 	m_pExamList->Initialize();
@@ -233,6 +235,11 @@ void CUniDataBox::Clean()
 		m_pStMan->Clean();
 		delete m_pStMan;
 	}
+	if (m_pRyManager)
+	{
+		//m_pHADManager->
+		delete m_pRyManager;
+	}
 	//if (m_pEnhanceFilter)
 	//{
 	//	m_pEnhanceFilter->Clean();
@@ -336,9 +343,9 @@ CString CUniDataBox::GenStudyInstanceUID()
 
 CString CUniDataBox::GenSeriesInstanceUID(CString strStudyInstanceUID)
 {
-	CString strSeriesInstanceUID, strPrefix, strPostfix;
+	CString strSeriesInstanceUID, strPrefix, strPostfix, strLog;
 	
-	Sleep(200);
+	Sleep(10);
 
 	COleDateTime dateTime;
 	dateTime = COleDateTime::GetCurrentTime();
@@ -347,6 +354,8 @@ CString CUniDataBox::GenSeriesInstanceUID(CString strStudyInstanceUID)
 	//strPrefix = strStudyInstanceUID + L".";
 	strPrefix = GenStudyInstanceUID() + L".";
 	strPostfix.Format(L"%d", rand());
+	strLog.Format(L"[GenSeriesInstanceUID] strPostFix : %s\n", strPostfix);
+	UniTrace(strLog);
 	///strPostfix = L"9";
 	//strPostfix.Format(L"%d", 9);
 
@@ -364,12 +373,12 @@ CString CUniDataBox::GenSeriesInstanceUID(CString strStudyInstanceUID)
 
 CString CUniDataBox::GenSOPInstanceUID(CString strSeriesInstanceUID, int nIndex)
 {
-	CString strSOPInstanceUID, strPrefix, strPostfix;
+	CString strSOPInstanceUID, strPrefix, strPostfix, strLog;
 
 	COleDateTime dateTime;
 	dateTime = COleDateTime::GetCurrentTime();
 	
-	Sleep(200);
+	Sleep(10);
 	srand(GetTickCount());
 
 	strPrefix = strSeriesInstanceUID + L".";
@@ -381,6 +390,9 @@ CString CUniDataBox::GenSOPInstanceUID(CString strSeriesInstanceUID, int nIndex)
 	{
 		strPostfix.Format(L"%d.%d", rand(), 1);
 	}
+
+	strLog.Format(L"[GenSOPInstanceUID] strPostFix : %s", strPostfix);
+	UniTrace(strLog);
 
 	strSOPInstanceUID = strPrefix + strPostfix;
 

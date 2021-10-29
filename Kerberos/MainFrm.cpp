@@ -39,6 +39,7 @@
 #include "libxl.h"
 #include "Dlib_Intf.h"
 #include "CaptureImageProcessView.h"
+#include "DRYDXD.h"
 using namespace libxl;
 
 #ifdef _DEBUG
@@ -63,6 +64,8 @@ CString g_strLGDXDMapFile;
 CString g_strRawFileLoc;
 CString g_strIPMapFolder;
 CString g_strHAD;
+CString g_strRAY;
+CString g_strDavinci;
 
 int g_nScanInterval = 4;
 int g_nCompressionType = 0; // 0 no comp, 1 lossless, 2 lossy ...
@@ -252,7 +255,8 @@ CMainFrame::CMainFrame()
 	DcmRLEDecoderRegistration::registerCodecs();
 	DJLSDecoderRegistration::registerCodecs();
 	m_bForceDelete = FALSE;
-
+	m_bLoadDAV = FALSE;
+	m_nDetType = LGDXD;
 }
 
 CMainFrame::~CMainFrame()
@@ -336,7 +340,7 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	g_strIPMapFolder		= g_strCurDirectory + L"IPMap\\";
 	g_strImageSpool = g_strCurDirectory + L"TEMP\\ImageSpool\\";
 	g_strHAD = g_strCurDirectory + L"HAD\\";
-
+	g_strRAY = g_strCurDirectory + L"RAY\\";
 	if (pBox->m_pUserProfile->m_BD.m_strImageFolder.GetLength() > 0)
 		g_strImage = (pBox->m_pUserProfile->m_BD.m_strImageFolder + L"\\");
 
@@ -360,6 +364,7 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	CreateDirectory(g_strRawFileLoc.GetBuffer(0), NULL);
 	CreateDirectory(g_strIPMapFolder.GetBuffer(0), NULL);
 	CreateDirectory(g_strImageSpool.GetBuffer(0), NULL);
+	CreateDirectory(g_strRAY.GetBuffer(0), NULL);
 	CreateDirectory(g_strHAD.GetBuffer(0), NULL);
 
 	//UniTrace(L"4");
@@ -385,49 +390,25 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 
 	BOOL bDLL = DlibDllLoad(g_strCurDirectory);
 
+	int nDet = pBox->GetDetectorNum();
+	for (int i = 0; i < nDet; i++)
+	{
+		CDetector* pDet = pBox->GetDetectorInstance(i);
+		if (pDet->m_strDetectorManufacturerName == L"RAYENCE" && pDet->m_strSDKLoc.GetLength() > 0)
+		{
+			CString strVADAV;
+			strVADAV = pDet->m_strSDKLoc + L"\\";
+			m_bLoadDAV = VADAVDllLoad(strVADAV);
+			break;
+		}
+	}
 
 	OnApplicationLook(ID_VIEW_APPLOOK_WIN_2000);
+
 	SetWindowTheme(this->GetSafeHwnd(),NULL, NULL);
-	//UniTrace(L"6");
-	
-	//// Move Initialization to Check Detector Thread
-	//int nDetNum = pBox->GetUseDetectorNum(), nInitialized = 0;
-	//UniTrace(L"7");
-	//for (int i = 0; i < nDetNum; i++)
-	//{
-	//	CDetector* pDet = pBox->GetDetectorInstance(i);
-
-	//	if (pDet->Initialize() == TRUE)
-	//	{
-	//		pDet->RunAcquisition(this, pDet);
-	//		CDetector* pCur = pBox->GetCurrentDetector();
-	//		if(pCur == NULL)
-	//			pBox->SetCurrentDetector(pDet); // not initialized but it is designated by ini file to use.
-	//		nInitialized++;
-	//		break;
-	//	}
-
-	//	//if (i == 0)
-	//	//{
-	//	//	pBox->SetCurrentDetector(pDet); // not initialized but it is designated by ini file to use.
-	//	//}
-	//	//break; // Run only first detector. Becasue only 1 connection is available at a time.
-	//}
-	//UniTrace(L"8");
-	//if (nInitialized == 0)
-	//{
-	//	UniTrace(L"Fail to Initialize DETECTOR. Get in to the virtual mode");
-	//	pBox->m_bStandAlone = TRUE;
-	//	CDetector* pDet = pBox->GetDetectorInstance(0);
-	//	pDet->m_bInitialized = TRUE;
-	//	pBox->SetCurrentDetector(pDet); // not initialized but it is designated by ini file to use.
-	//}
-	//UniTrace(L"7");
-
-
-//	CUniFBManager* pFBM = CUniFBManager::GetInstance();
 
 	ChangeTheme();
+
 	if (pBox->GetLicenseType() == L"DEMO")
 	{
 		SetTimer(10000, 900000, NULL); // License Keep, check per 15min
@@ -438,7 +419,7 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 		SetTimer(10001, 900000, NULL); // License Keep, check per 30min
 		//SetTimer(10001, 15000, NULL); // License Keep
 	}
-	//UniTrace(L"8");
+
 	dwThreadID = 0;
 	hThread = NULL;
 	hThread = (HANDLE)_beginthreadex(NULL, 0, CheckDetectorStatus, (void*)this, 0, &dwThreadID);
@@ -456,6 +437,16 @@ int CMainFrame::DlibDllLoad(CString pBasePath)
 	BOOL res = FALSE;
 	m_DllPath.Format(_T("%sDlib.dll"), pBasePath);
 	res = DLib_MapDLL(m_DllPath, &pBox->Dlib_InterfaceRec);	//DLL Load
+	return res;
+}
+
+int CMainFrame::VADAVDllLoad(CString pBasePath)
+{
+	CUniDataBox* pBox = CUniDataBox::GetInstance();
+	CString m_DllPath;
+	BOOL res = FALSE;
+	m_DllPath.Format(_T("%sVADAV.dll"), pBasePath);
+	res = pBox->GetRyMan()->VADAV_MapDLL(m_DllPath, pBox->GetDavInterface());
 	return res;
 }
 
@@ -854,6 +845,11 @@ void CMainFrame::OnClose()
 		{
 			pDet->Finalize();;
 		}
+	}
+
+	if (m_bLoadDAV == true)
+	{
+		pBox->GetRyMan()->VADAV_ReleaseDLL(pBox->GetDavInterface());
 	}
 
 	RemoveAllDirectoryWrap(g_strTempImage);
@@ -2202,7 +2198,7 @@ void CMainFrame::OnTimer(UINT_PTR nIDEvent)
 		SetAcqRawImage();
 		
 		// Preview Function
-		SetTimer(10011, 500, NULL);
+		SetTimer(10011, 50, NULL);
 		// End
 	}
 	if (nIDEvent == 10011)
@@ -2217,7 +2213,7 @@ void CMainFrame::OnTimer(UINT_PTR nIDEvent)
 				CCaptureImageProcessView* pIPView = pCapWnd->m_pProcessWnd->m_pCaptureProcessFrame->m_pImageProcessView;
 				pIPView->OnBtnApply();
 				// For Auto Crop
-				SetTimer(20001, 500, NULL);
+				SetTimer(20001, 50, NULL);
 
 			}
 		}
@@ -2226,6 +2222,21 @@ void CMainFrame::OnTimer(UINT_PTR nIDEvent)
 	{
 		KillTimer(20001);
 		SetAutoCrop();
+
+		if (m_nDetType == RAY_DXD)
+		{
+			SetTimer(300, 50, NULL);
+		}
+	}
+	if (nIDEvent == 300)
+	{
+		KillTimer(300);
+		CString strLog;
+		CCaptureWnd* pCapWnd = static_cast<CCaptureWnd*>(((CMainFrame*)AfxGetMainWnd())->GetMasterWnd()->GetMasterTabWnd(MASTER_WND::M_CAP));
+		CStudyWnd* pStudyWnd = pCapWnd->m_pCaptureBaseWnd->GetCurStudyWnd();
+		strLog.Format(L"CMainFrame::OnTimer - SetAcqRawImage() call set detector because of Rayence Detector.");
+		UniTrace(strLog);
+		pStudyWnd->FindandSetCurImgRecv(FALSE);
 	}
 	if (nIDEvent == 1002)
 	{
@@ -2394,6 +2405,7 @@ void CMainFrame::OnTimer(UINT_PTR nIDEvent)
 		//	}
 		//}
 	}
+
 	CFrameWnd::OnTimer(nIDEvent);
 }
 
@@ -2582,8 +2594,17 @@ void CMainFrame::SetAcqRawImage()
 		//pDec->m_strFilePath = pathName;
 		strLog.Format(L"CMainFrame::SetAcqRawImage() Get Cur Detector: %s", pDec->m_strAlias);
 		UniTrace(strLog);
-
-		CSeries* pSeries = pStudyWnd->GetCurProcedure(); // Get Current Series has (m_bCurImageReceive == TRUE)
+		CSeries* pSeries = NULL;
+		if (pDec->GetDetType() == RAY_DXD)
+		{
+			strLog.Format(L"CMainFrame::SetAcqRawImage() - GetCurProcedure(FALSE) called");
+			UniTrace(strLog);
+			pSeries = pStudyWnd->GetCurProcedure(FALSE); // Get Current Series has (m_bCurImageReceive == TRUE)
+		}
+		else
+		{
+			pSeries = pStudyWnd->GetCurProcedure(); // Get Current Series has (m_bCurImageReceive == TRUE)
+		}
 		if (pSeries == NULL)
 		{
 			strLog.Format(L"CMainFrame::SetAcqRawImage() - Error to find current procedure set");
@@ -2645,6 +2666,9 @@ void CMainFrame::SetAcqRawImage()
 				}
 			}
 		}
+		
+		m_nDetType = pDec->GetDetType(); // to call FindandSetCurImgRecv in OnTimer just for raydxd now.
+
 	}
 	else
 	{
@@ -3321,7 +3345,7 @@ UINT WINAPI CheckDetectorStatus(void* pArgument)
 	CMainFrame* pWnd = NULL;
 	pWnd = (CMainFrame*)pArgument;
 	CUniDataBox* pBox = CUniDataBox::GetInstance();
-
+	CString strLog;
 	int nDetNum = pBox->GetUseDetectorNum(), nInitialized = 0;
 	UniTrace(L"CheckDetectorStatus::Initialize Start");
 	for (int i = 0; i < nDetNum; i++)
@@ -3345,7 +3369,27 @@ UINT WINAPI CheckDetectorStatus(void* pArgument)
 				}
 			}
 
-			CString strLog;
+			if (pDet->m_nDetType == RAY_DXD)
+			{
+				int nSize = pBox->GetDetectorNum();
+				for (int i = 0; i < nSize; i++)
+				{
+					CDetector* pDet = pBox->GetDetectorInstance(i);
+					// Check Connection.
+					if (pDet->IsConnected() == TRUE)
+					{
+						pDet->m_bInitialized = TRUE;
+						strLog.Format(L"[CheckDetectorStatus] Successful to check connection is available : %s, %s", pDet->m_strAlias, pDet->m_strEthernetIPAddress);
+						UniTrace(strLog);
+					}
+					else
+					{
+						//pDet->m_bInitialized = FALSE;
+						strLog.Format(L"[CheckDetectorStatus] Fail to check connection is available : %s, %s", pDet->m_strAlias, pDet->m_strEthernetIPAddress);
+						UniTrace(strLog);
+					}
+				}
+			}
 			strLog.Format(L"[CheckDetectorStatus] Initialized Det : %s, %d, Pointer [%lld]", pDet->m_strAlias, pDet->m_bInitialized, pDet);
 			UniTrace(strLog);
 
@@ -3417,6 +3461,7 @@ UINT WINAPI CheckDetectorStatus(void* pArgument)
 				return 0;
 
 			Sleep(6000);
+			//Sleep(1000);
 		}
 	}
 	return 0;

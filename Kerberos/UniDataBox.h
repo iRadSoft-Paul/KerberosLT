@@ -7,6 +7,7 @@
 #include "ProcedureManager.h"
 #include "StudyQueueSend.h"
 #include "Dlib_Intf.h"
+#include "VADAVIntf.h"
 
 class CUserProfile;
 class CSystemProfile;
@@ -75,6 +76,7 @@ class CIGridFilterManager;
 class CIGridUnit;
 class CIGridUnitManager;
 class CDHADManager;
+class CDRYManager;
 class CUniDataBox
 {
 public:
@@ -161,6 +163,11 @@ public:
 	tDlib_InterfaceRec* GetDlibInterface() {
 		return &Dlib_InterfaceRec;
 	}
+	// Rayence Interface
+	CDRYManager* m_pRyManager;
+	CDRYManager* GetRyMan() { return m_pRyManager; };
+	tVADAV_InterfaceRec VADAV_InterfaceRec;
+	tVADAV_InterfaceRec* GetDavInterface() { return &VADAV_InterfaceRec; };
 public:
 	CUserProfile* GetUserProfile() {	if(m_pUserProfile != NULL)	return m_pUserProfile; };
 	CSystemProfile* GetSystemProfile() { if (m_pSystemProfile != NULL) return m_pSystemProfile;  };

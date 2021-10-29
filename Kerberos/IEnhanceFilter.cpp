@@ -166,17 +166,17 @@ UINT WINAPI InitialBuildFilter(void* pArgument)
 {
 	CIEnhanceFilter* pEn = (CIEnhanceFilter*)pArgument;
 	BOOL bUseFFT = pEn->m_pParent->bUse[CEnhanceDataSet::FFT];
-	Sleep(200);
+	//Sleep(200);
 	if (bUseFFT == TRUE)
 	{
-		//int nWaitCount = 0;
-		//while (pEn->m_bFilterCreating == TRUE)
-		//{
-		//	if (nWaitCount > 50) break;
+		int nWaitCount = 0;
+		while (pEn->m_bFilterCreating == TRUE)
+		{
+			if (nWaitCount > 10) break;
 
-		//	Sleep(200);
-		//	nWaitCount++;
-		//}
+			Sleep(300);
+			nWaitCount++;
+		}
 		if (pEn->m_matEnFilter.empty())
 		{
 			pEn->SetEnhanceFilter(*pEn->m_pParent);
@@ -228,7 +228,7 @@ Mat CIEnhanceFilter::SetEnhanceFilter(CEnhanceDataSet& en, BOOL bSave)
 
 	try
 	{
-		EnterCriticalSection(&g_CritSetFilter);
+		//EnterCriticalSection(&g_CritSetFilter);
 
 		m_bFilterCreating = TRUE;
 		CUniDataBox* pBox = CUniDataBox::GetInstance();
@@ -258,7 +258,7 @@ Mat CIEnhanceFilter::SetEnhanceFilter(CEnhanceDataSet& en, BOOL bSave)
 				strLog.Format(L"[Image Processing : SetEnhanceFilter] Same Parameter - Pre built. Just return");
 				UniTrace(strLog);
 				m_bFilterCreating = FALSE;
-				LeaveCriticalSection(&g_CritSetFilter);
+				//LeaveCriticalSection(&g_CritSetFilter);
 				return m_matEnFilter;
 			}
 		}
@@ -279,15 +279,13 @@ Mat CIEnhanceFilter::SetEnhanceFilter(CEnhanceDataSet& en, BOOL bSave)
 
 			m_matEnFilter = filter;
 
-			m_bFilterCreating = FALSE;
-
 			if (m_matEnFilter.empty() == TRUE)
 			{
 				filter = CreateHighPassFilter(size, dFreqStart, dGradient, dStrength);
 				m_matEnFilter = filter;
 			}
-
-			LeaveCriticalSection(&g_CritSetFilter);
+			m_bFilterCreating = FALSE;
+			//LeaveCriticalSection(&g_CritSetFilter);
 			return m_matEnFilter;
 		}
 		else
@@ -295,13 +293,13 @@ Mat CIEnhanceFilter::SetEnhanceFilter(CEnhanceDataSet& en, BOOL bSave)
 			strLog.Format(L"[Image Processing : SetEnhanceFilter] Not Save. Just Return");
 			UniTrace(strLog);
 			m_bFilterCreating = FALSE;
-			LeaveCriticalSection(&g_CritSetFilter);
+			//LeaveCriticalSection(&g_CritSetFilter);
 			return filter;
 		}
 	}
 	catch (...)
 	{
-		LeaveCriticalSection(&g_CritSetFilter);
+		//LeaveCriticalSection(&g_CritSetFilter);
 		return m_matEnFilter;
 	}
 }

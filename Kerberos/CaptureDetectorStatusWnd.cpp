@@ -14,6 +14,8 @@
 #include "DLGDXD.h"
 #include "DHAD.h"
 #include "UniCipherManager.h"
+#include "DRYDXD.h"
+#include "GeneralProgress.h"
 // CCaptureDetectorStatusWnd
 
 extern BOOL g_bStopAcq;
@@ -545,7 +547,155 @@ void CCaptureDetectorStatusWnd::HADControl()
 	}
 	SetCursor(LoadCursor(NULL, IDC_ARROW));
 }
+void CCaptureDetectorStatusWnd::RAYControl()
+{
+	((CCaptureStatusWnd*)m_pParent)->SetActive(m_nCreateIndex);
 
+	CUniDataBox* pBox = CUniDataBox::GetInstance();
+	CDetector* pDec = pBox->GetDetectorAlias(m_strText), *pCurDec = NULL;
+
+	CMainFrame* pMainFrm = NULL;
+	pMainFrm = ((CMainFrame*)AfxGetMainWnd());
+
+	((CCaptureStatusWnd*)GetParent())->ResetSelection(m_strText);
+
+	CString strLog;
+	strLog.Format(L"CCaptureDetectorStatusWnd::Select Detector Start by LButtonDown, Det Index : %d", m_nCreateIndex);
+	UniTrace(strLog);
+
+	CDRYManager* pRYM = NULL;
+	pRYM = pBox->GetRyMan();
+
+	CGeneralProgress prog;
+	if (pBox->m_bStandAlone == FALSE)
+	{
+		if (pDec != NULL)
+		{
+			SetCursor(LoadCursor(NULL, IDC_WAIT));
+
+			CMainFrame* pMainFrm = (CMainFrame*)AfxGetMainWnd();
+			prog.Create(IDD_GENERAL_PROG, pMainFrm->GetMasterWnd());
+			prog.SetWindowTextW(L"Set Detector...");
+			CRect rtWindow, rtClient;
+			pMainFrm->GetWindowRect(rtWindow);
+			prog.SetRange(0, 3);
+			prog.SetPos(0);
+			prog.GetClientRect(rtClient);
+			prog.MoveWindow(rtWindow.left + (rtWindow.Width() / 2) - (rtClient.Width() / 2), rtWindow.top + (rtWindow.Height() / 2) - (rtClient.Height() / 2), rtClient.Width() + 10, rtClient.Height() + 20);
+			prog.ShowWindow(SW_SHOW);
+
+			pCurDec = pBox->GetCurrentDetector();
+			if (pDec == pCurDec)
+			{
+				//if (pDec->IsConnected() == FALSE) // IsConnected is true..?
+				{
+					///////////////////////////////////////
+					if (pCurDec->StopAcquisition() == FALSE)
+					{
+						Invalidate();
+					}
+					prog.OnPaint();
+					prog.SetPos(1);
+					prog.Invalidate(TRUE);
+					//Sleep(900);
+					/////////////////////////////////////////
+					//Invalidate();
+					if (pDec->Initialize() == TRUE)
+					{
+						pBox->SetCurrentDetector(pDec);
+
+						strLog.Format(L"CCaptureDetectorStatusWnd::Initialize Successful [%s]", pDec->m_strAlias);
+						UniTrace(strLog);
+
+						// Run Acquisition with current detector
+
+						strLog.Format(L"CCaptureDetectorStatusWnd::Run Acquisition");
+						UniTrace(strLog);
+
+						prog.OnPaint();
+						prog.SetPos(2);
+						prog.Invalidate(TRUE);
+						//Sleep(900);
+
+						pDec->RunAcquisition(pMainFrm, pDec);
+
+						prog.OnPaint();
+						prog.SetPos(3);
+						prog.Invalidate(TRUE);
+					}
+					else
+					{
+						CString str;
+						str.Format(L"Please Check The Connection/Status of Detector(%s).", pCurDec->m_strAlias);
+						AfxMessageBox(str);
+					}
+				}
+				//else
+				//{
+
+				//	strLog.Format(L"CCaptureDetectorStatusWnd::Selected Detector is same as current Detector.");
+				//	UniTrace(strLog);
+				//}
+				//Sleep(900);
+				SetCursor(LoadCursor(NULL, IDC_ARROW));
+			}
+			else
+			{
+				SetCursor(LoadCursor(NULL, IDC_WAIT));
+
+				strLog.Format(L"CCaptureDetectorStatusWnd::Stop Acquisition");
+				UniTrace(strLog);
+				// Stop Acquision
+
+				pCurDec->StopAcquisition();
+
+				m_bConnect = TRUE;
+				Invalidate();
+
+				strLog.Format(L"CCaptureDetectorStatusWnd::Initialize");
+				UniTrace(strLog);
+				// Connect current detector
+				prog.OnPaint();
+				prog.SetPos(1);
+				prog.Invalidate(TRUE);
+				//Sleep(900);
+				if (pDec->Initialize() == TRUE)
+				{
+					pBox->SetCurrentDetector(pDec);
+
+					strLog.Format(L"CCaptureDetectorStatusWnd::Initialize Successful [%s]", pDec->m_strAlias);
+					UniTrace(strLog);
+
+					// Run Acquisition with current detector
+
+					strLog.Format(L"CCaptureDetectorStatusWnd::Run Acquisition");
+					UniTrace(strLog);
+					prog.OnPaint();
+					prog.SetPos(2);
+					prog.Invalidate(TRUE);
+					//Sleep(900);
+					pDec->RunAcquisition(pMainFrm, pDec);
+
+					prog.OnPaint();
+					prog.SetPos(3);
+					prog.Invalidate(TRUE);
+				}
+				else
+				{
+					Invalidate();
+
+					CString str;
+					str.Format(L"Please Check The Connection/Status of Detector(%s).", pDec->m_strAlias);
+					AfxMessageBox(str);
+				}
+				//Sleep(900);
+				SetCursor(LoadCursor(NULL, IDC_ARROW));
+			}
+			prog.DestroyWindow();
+		}
+	}
+	SetCursor(LoadCursor(NULL, IDC_ARROW));
+}
 void CCaptureDetectorStatusWnd::OnLButtonDown(UINT nFlags, CPoint point)
 {
 	// TODO: 여기에 메시지 처리기 코드를 추가 및/또는 기본값을 호출합니다.
@@ -554,15 +704,15 @@ void CCaptureDetectorStatusWnd::OnLButtonDown(UINT nFlags, CPoint point)
 	CDetector* pDec = pBox->GetDetectorAlias(m_strText), *pCurDec = NULL;
 	CUniCipherManager* pCipher = CUniCipherManager::GetInstance();
 
+	// 2 is All, 0 is LGDXD, 1 is HAD, 3 is RAYDXD
 	if (pDec->GetDetType() == LGDXD)
 	{
-		if (pCipher->m_strLicenseType == L"0" || pCipher->m_strLicenseType == L"2")
+		if (pCipher->m_strLicenseType == L"0" || pCipher->m_strLicenseType == L"2") 
 		{
 			DXDControl2();
 		}
 		else
 			AfxMessageBox(L"Fail to connect detector because of license for detector is wrong");
-		//DXDControl();
 	}
 	else if (pDec->GetDetType() == HAD)
 	{
@@ -573,7 +723,15 @@ void CCaptureDetectorStatusWnd::OnLButtonDown(UINT nFlags, CPoint point)
 		else
 			AfxMessageBox(L"Fail to connect detector because of license for detector is wrong");
 	}
-
+	else if (pDec->GetDetType() == RAY_DXD)
+	{
+		if (pCipher->m_strLicenseType == L"3" || pCipher->m_strLicenseType == L"2")
+		{
+			RAYControl();
+		}
+		else
+			AfxMessageBox(L"Fail to connect detector because of license for detector is wrong");
+	}
 	CMainFrame* pMainFrm = (CMainFrame*)AfxGetMainWnd();
 	CMasterWnd* pMasterWnd = pMainFrm->GetMasterWnd();
 	pMasterWnd->m_pWorklistTaskbarWnd->RefreshDetStatusWnd();
@@ -725,6 +883,7 @@ void CCaptureDetectorStatusWnd::OnTimer(UINT_PTR nIDEvent)
 {
 	// TODO: 여기에 메시지 처리기 코드를 추가 및/또는 기본값을 호출합니다.
 	CUniDataBox* pBox = CUniDataBox::GetInstance();
+	CString strLog;
 	if (nIDEvent == 100)
 	{
 		//CDetector* pDet = pBox->GetCurrentDetector();
@@ -732,10 +891,16 @@ void CCaptureDetectorStatusWnd::OnTimer(UINT_PTR nIDEvent)
 		{
 			if (m_pDet->GetCurStatus() == _DET_WAITING_IMAGE_)// || m_pDet->GetCurStatus() == _DET_CONNECTED_ONLY_)
 			{
+				strLog.Format(L"[CCaptureDetectorStatusWnd] Connected\n");
+				UniTrace(strLog);
+
 				m_bConnect = TRUE;
 			}
 			else
 			{
+				strLog.Format(L"[CCaptureDetectorStatusWnd] Disconnected\n");
+				UniTrace(strLog);
+
 				m_bConnect = FALSE;
 			}
 			Invalidate();

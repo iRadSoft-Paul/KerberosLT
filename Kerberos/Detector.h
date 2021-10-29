@@ -57,7 +57,7 @@ public:
 	CString m_strPixelSpacingX, m_strPixelSpacingY;
 
 	CString m_strFilePath;
-
+	CString m_strSDKLoc;
 	int m_nBatteryCharge;
 	int m_nBatteryPercent;
 	BOOL m_bBatteryUse;

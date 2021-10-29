@@ -84,7 +84,7 @@ public:
 	CSeries* AddProcedure(CStudy* pStudy, CString strProcedure);
 	CSeries* CopyProcedure(CStudy* pStudy, CSeries* pSeriesO, CString strProcedure);
 	CThumbImgWnd* GetLastImgWnd();
-	void SetSelection(CSeries* pSeries);
+	void SetSelection(CSeries* pSeries, BOOL bSetSeries = TRUE);
 	void UpdateWorklistThumbnailStatus();
 	void ResetThumbImage();
 	BOOL DeleteSeries(CString strSeriesInstanceUID);
