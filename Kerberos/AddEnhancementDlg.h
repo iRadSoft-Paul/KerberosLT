@@ -203,4 +203,5 @@ public:
 	afx_msg void OnSpSetMask(NMHDR *pNMHDR, LRESULT *pResult);
 	CComboBox m_cbAutoCropSize;
 	afx_msg void OnCbnSelchangeCbAutoCropSize();
+	afx_msg void OnSelchangeCbDetectorIp();
 };

@@ -220,6 +220,7 @@ BEGIN_MESSAGE_MAP(CAddEnhancementDlg, CDialogEx)
 	ON_NOTIFY(UDN_DELTAPOS, IDC_SP_SET_CLAHE_BOX, &CAddEnhancementDlg::OnSpSetClaheBox)
 	ON_NOTIFY(UDN_DELTAPOS, IDC_SP_SET_MASK, &CAddEnhancementDlg::OnSpSetMask)
 	ON_CBN_SELCHANGE(IDC_CB_AUTO_CROP_SIZE, &CAddEnhancementDlg::OnCbnSelchangeCbAutoCropSize)
+	ON_CBN_SELCHANGE(IDC_CB_DETECTOR_IP, &CAddEnhancementDlg::OnSelchangeCbDetectorIp)
 END_MESSAGE_MAP()
 
 
@@ -1407,4 +1408,26 @@ void CAddEnhancementDlg::SplitCropSize(CStringArray& arrTemp)
 void CAddEnhancementDlg::OnCbnSelchangeCbAutoCropSize()
 {
 	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+}
+
+
+void CAddEnhancementDlg::OnSelchangeCbDetectorIp()
+{
+	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	CUniDataBox* pBox = CUniDataBox::GetInstance();
+	CString strAlias;
+	int nCurSel = m_cbDetectorIP.GetCurSel();
+	m_cbDetectorIP.GetLBText(nCurSel, strAlias);
+
+	int nSize = pBox->GetDetectorNum();
+	for (int i = 0; i < nSize; i++)
+	{
+		auto pDec = pBox->GetDetectorInstance(i);
+		if (pDec->m_strAlias == strAlias)
+		{
+			m_edWidth.SetWindowTextW(pDec->m_strCol);
+			m_edHeight.SetWindowTextW(pDec->m_strRow);
+			break;
+		}
+	}
 }
