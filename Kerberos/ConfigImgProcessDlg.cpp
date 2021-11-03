@@ -76,6 +76,7 @@ void CConfigImgProcessDlg::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_CB_GRID_FILTER_LIST, m_cbGridFilterList);
 	DDX_Control(pDX, IDC_CB_BIT_DEPTH_RESCALE, m_cbBitDepthRescale);
 	DDX_Control(pDX, IDC_CK_USE_ROUGH_85LINE_GRID_FILTER, m_ckUseRough85LineGridFilter);
+	DDX_Control(pDX, IDC_CB_BOOST_FILTER_CREATION, m_cbBoostFilterCreation);
 }
 
 
@@ -112,6 +113,9 @@ void CConfigImgProcessDlg::Set()
 	{
 		pBox->m_pUserProfile->m_ID.m_bUseRough85LineGridFilter = FALSE;
 	}
+
+	pBox->m_pUserProfile->m_ID.m_nBoostFilterCreation = m_cbBoostFilterCreation.GetCurSel(); // 0 is Low, 1 is Middle, 2 is High
+
 }
 
 void CConfigImgProcessDlg::OnPaint()
@@ -289,7 +293,11 @@ BOOL CConfigImgProcessDlg::OnInitDialog()
 	{
 		m_ckUseRough85LineGridFilter.SetCheck(BST_UNCHECKED);
 	}
-
+	m_cbBoostFilterCreation.AddString(L"Disable");
+	m_cbBoostFilterCreation.AddString(L"Enable : Keep Shortly");
+	m_cbBoostFilterCreation.AddString(L"Enable : Keep Normal");
+	m_cbBoostFilterCreation.AddString(L"Enable : Keep Long");
+	m_cbBoostFilterCreation.SetCurSel(pBox->m_pUserProfile->m_ID.m_nBoostFilterCreation);
 	return TRUE;  // return TRUE unless you set the focus to a control
 				  // 예외: OCX 속성 페이지는 FALSE를 반환해야 합니다.
 }

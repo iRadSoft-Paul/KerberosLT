@@ -539,6 +539,7 @@
 #define IDC_CB_SEL_3RD                  1118
 #define IDC_CB_GRID_ALIAS_ADD           1118
 #define IDC_CB_ST_TRANSPARENCY          1118
+#define IDC_CB_BOOST_FILTER_CREATION    1118
 #define IDC_CB_PRIORITY                 1119
 #define IDC_CFG_EDIT_VGRID              1119
 #define IDC_CB_LOOKUP_TABLE             1119

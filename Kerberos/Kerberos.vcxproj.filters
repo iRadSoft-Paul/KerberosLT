@@ -1547,5 +1547,8 @@
     <Image Include="res\PropertyIcons.bmp">
       <Filter>리소스 파일</Filter>
     </Image>
+    <Image Include="..\..\..\Src\Kerberos\Kerberos\res\plug-green-64.ico">
+      <Filter>리소스 파일</Filter>
+    </Image>
   </ItemGroup>
 </Project>

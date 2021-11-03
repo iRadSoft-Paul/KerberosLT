@@ -269,6 +269,7 @@ public:
 		m_nCropWidth = 16, m_nCropHeight = 16;
 		m_nBitDepthRescale = 1;
 		m_bUseRough85LineGridFilter = TRUE;
+		m_nBoostFilterCreation = 0;
 	};
 	~CConfigImageProcessData() {
 		int nSize = m_vIEnhance.size();
@@ -284,6 +285,7 @@ public:
 	int m_nCrop;
 	int m_nCropWidth, m_nCropHeight;
 	int m_nBitDepthRescale;
+	int m_nBoostFilterCreation;
 	vector <CEnhanceDataSet*> m_vIEnhance;
 	CEnhanceDataSet* GetEnhanceDataSet(CString strAlias);
 	CEnhanceDataSet* GetEnhanceDataSet(int nIndex);

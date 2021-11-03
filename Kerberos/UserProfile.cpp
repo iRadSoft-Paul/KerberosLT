@@ -1676,6 +1676,10 @@ void CUserProfile::SaveID(tinyxml2::XMLDocument* pDoc, tinyxml2::XMLNode* pRoot)
 	element->SetAttribute("VALUE", T2UTF8_EX(strTemp.GetBuffer()));
 	eleImageProcessing->InsertEndChild(element);
 
+	element = pDoc->NewElement("BOOST_FILTER_CREATION");
+	strNum.Format(L"%d", m_ID.m_nBoostFilterCreation);
+	element->SetAttribute("VALUE", T2UTF8_EX(strNum.GetBuffer()));
+	eleImageProcessing->InsertEndChild(element);
 }
 
 void CUserProfile::SaveND(tinyxml2::XMLDocument* pDoc, tinyxml2::XMLNode* pRoot)
@@ -2877,7 +2881,15 @@ void CUserProfile::LoadID(tinyxml2::XMLDocument* pDoc, tinyxml2::XMLNode* pRoot)
 		if (strTemp == L"T") m_ID.m_bUseRough85LineGridFilter = TRUE;
 		else m_ID.m_bUseRough85LineGridFilter = FALSE;
 	}
+	pElementSub = pElement->FirstChildElement("BOOST_FILTER_CREATION");
+	if (pElementSub != NULL)
+	{
+		ZeroMemory(strValue, sizeof(strValue));
+		strcpy(strValue, pElementSub->Attribute("VALUE"));
+		strTemp = UTF82W_EX(strValue);
 
+		m_ID.m_nBoostFilterCreation = _tstoi(strTemp);
+	}
 }
 
 void CUserProfile::LoadND(tinyxml2::XMLDocument* pDoc, tinyxml2::XMLNode* pRoot)

@@ -63,4 +63,5 @@ public:
 	afx_msg void OnBtnGridFilterEdit();
 	CComboBox m_cbBitDepthRescale;
 	CButton m_ckUseRough85LineGridFilter;
+	CComboBox m_cbBoostFilterCreation;
 };

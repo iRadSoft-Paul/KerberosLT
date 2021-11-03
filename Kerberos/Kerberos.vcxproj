@@ -685,6 +685,7 @@
     <None Include="res\zoom.cur" />
   </ItemGroup>
   <ItemGroup>
+    <Image Include="..\..\..\Src\Kerberos\Kerberos\res\plug-green-64.ico" />
     <Image Include="res\battery1_bk.bmp" />
     <Image Include="res\battery2_bk.bmp" />
     <Image Include="res\battery3_bk.bmp" />
