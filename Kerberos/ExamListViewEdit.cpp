@@ -1730,7 +1730,7 @@ CSeries* CExamListViewEdit::BuildSeries(CStudy* pStudy)
 		pSeries->m_SeriesContent.m_strSeriesDesc = pPS->at(i).second;
 		pSeries->m_SeriesContent.m_strModality = pStudy->m_StudyContent.m_strModality;
 		*(pSeries->m_pProc) = *(pBox->GetProcM()->GetProc(pSeries->m_SeriesContent.m_strSeriesDesc));
-		pSeries->SetImageProcessingParameters();
+		pSeries->SetImageProcessingParameters(TRUE);
 		if (i == 0)
 		{
 			pSeries->m_bCurImageReceive = TRUE;
@@ -2107,7 +2107,7 @@ CSeries* CExamListViewEdit::BuildSeriesMWL(CStudy* pStudy, vector<pair<__int64, 
 		pSeries->m_SeriesContent.m_strSeriesDesc = proc[i].second;
 		pSeries->m_SeriesContent.m_strModality = pStudy->m_StudyContent.m_strModality;
 		*(pSeries->m_pProc) = *(pBox->GetProcM()->GetProc(pSeries->m_SeriesContent.m_strSeriesDesc));
-		pSeries->SetImageProcessingParameters();
+		pSeries->SetImageProcessingParameters(TRUE);
 		if (i == 0)
 		{
 			pSeries->m_bCurImageReceive = TRUE;

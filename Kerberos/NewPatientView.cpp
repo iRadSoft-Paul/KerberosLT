@@ -2792,7 +2792,7 @@ CSeries* CNewPatientView::BuildSeries(CStudy* pStudy)
 		pSeries->m_SeriesContent.m_strSeriesDesc = GetPS(i);
 		pSeries->m_SeriesContent.m_strModality = pStudy->m_StudyContent.m_strModality;
 		*(pSeries->m_pProc) = *(pBox->GetProcM()->GetProc(pSeries->m_SeriesContent.m_strSeriesDesc));
-		pSeries->SetImageProcessingParameters();
+		pSeries->SetImageProcessingParameters(TRUE);
 		if (i == 0)
 		{
 			pSeries->m_bCurImageReceive = TRUE;

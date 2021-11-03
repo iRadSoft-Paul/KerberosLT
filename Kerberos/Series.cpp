@@ -58,7 +58,8 @@ void CSeries::Clean()
 	{
 		if (pBox->CheckEnAliasExist(m_strEnAlias) == FALSE) // Don't exist
 		{
-			CleanEnhanceDataSet(m_strEnAlias);
+			if(pBox->m_pUserProfile->m_ID.m_nBoostFilterCreation < 1)
+				CleanEnhanceDataSet(m_strEnAlias);
 		}
 	}
 	if (m_pProc != NULL)
@@ -118,6 +119,7 @@ CSeries& CSeries::operator = (CSeries& se)
 	m_bInitialImageProcessing = se.m_bInitialImageProcessing;
 	m_bDeleted = se.m_bDeleted; // added to mark deleted.
 	m_bCopied = se.m_bCopied;
+	m_strEnAlias = se.m_strEnAlias;
 	//////////////////////////////////////////////
 
 	DeleteAllImageObject();
@@ -557,7 +559,7 @@ CEnhanceDataSet* CSeries::GetEnhanceDataSet()
 	}
 	return NULL;
 }
-BOOL CSeries::SetImageProcessingParameters()
+BOOL CSeries::SetImageProcessingParameters(BOOL bBuildFilter)
 {
 	CUniDataBox* pBox = CUniDataBox::GetInstance();
 	CString strProc = m_pProc->m_strProcName;
@@ -616,8 +618,10 @@ BOOL CSeries::SetImageProcessingParameters()
 				msg = BuildMsg(IP_BRIGHTNESS, en);
 				ip->SetVariable(msg);
 
-				//en->ef->BuildRegisteredFilter();
-
+				if (pBox->m_pUserProfile->m_ID.m_nBoostFilterCreation > 0 && bBuildFilter == TRUE)
+				{
+					en->ef->BuildRegisteredFilter();
+				}
 				m_strEnAlias = en->strAlias;
 				if(m_strEnAlias.GetLength() > 0)
 					pBox->AddEnAlias(m_strEnAlias);
@@ -669,8 +673,10 @@ BOOL CSeries::SetImageProcessingParameters()
 				msg = BuildMsg(IP_LOOKUP_TABLE, en);
 				ip->SetVariable(msg);
 
-				//en->ef->BuildRegisteredFilter();
-
+				if (pBox->m_pUserProfile->m_ID.m_nBoostFilterCreation > 0 && bBuildFilter == TRUE)
+				{
+					en->ef->BuildRegisteredFilter();
+				}
 				return FALSE;
 			}
 		}

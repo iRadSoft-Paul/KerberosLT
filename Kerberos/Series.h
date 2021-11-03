@@ -68,7 +68,7 @@ public:
 	BOOL RunFirstImageProcessing(CUniImage* pImage);
 	void SetIPMsg(int nType, CIPMsg msg);
 	CImageProcessing* GetIP(int nType);
-	BOOL SetImageProcessingParameters();
+	BOOL SetImageProcessingParameters(BOOL bBuildFilter = FALSE);
 	CEnhanceDataSet* GetEnhanceDataSet();
 	CIPMsg BuildMsg(int nType, CEnhanceDataSet* en);
 	BOOL CleanEnhanceDataSet(CString strEnAlias);
