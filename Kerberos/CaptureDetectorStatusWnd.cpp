@@ -288,6 +288,9 @@ void CCaptureDetectorStatusWnd::DXDControl2()
 		{
 			SetCursor(LoadCursor(NULL, IDC_WAIT));
 			pCurDec = pBox->GetCurrentDetector();
+
+			if (pCurDec == NULL) return;
+
 			if (pDec == pCurDec)
 			{
 				strLog.Format(L"CCaptureDetectorStatusWnd::Same Detector [%s]", pDec->m_strAlias);
@@ -575,7 +578,7 @@ void CCaptureDetectorStatusWnd::RAYControl()
 
 			CMainFrame* pMainFrm = (CMainFrame*)AfxGetMainWnd();
 			prog.Create(IDD_GENERAL_PROG, pMainFrm->GetMasterWnd());
-			prog.SetWindowTextW(L"Set Detector...");
+			prog.SetWindowTextW(L"Connecting Detector...");
 			CRect rtWindow, rtClient;
 			pMainFrm->GetWindowRect(rtWindow);
 			prog.SetRange(0, 3);
@@ -891,16 +894,14 @@ void CCaptureDetectorStatusWnd::OnTimer(UINT_PTR nIDEvent)
 		{
 			if (m_pDet->GetCurStatus() == _DET_WAITING_IMAGE_)// || m_pDet->GetCurStatus() == _DET_CONNECTED_ONLY_)
 			{
-				strLog.Format(L"[CCaptureDetectorStatusWnd] Connected\n");
-				UniTrace(strLog);
-
+				//strLog.Format(L"[CCaptureDetectorStatusWnd] Connected\n");
+				//UniTrace(strLog);
 				m_bConnect = TRUE;
 			}
 			else
 			{
-				strLog.Format(L"[CCaptureDetectorStatusWnd] Disconnected\n");
-				UniTrace(strLog);
-
+				//strLog.Format(L"[CCaptureDetectorStatusWnd] Disconnected\n");
+			    //UniTrace(strLog);
 				m_bConnect = FALSE;
 			}
 			Invalidate();
