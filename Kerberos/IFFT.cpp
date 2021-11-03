@@ -453,6 +453,19 @@ void CIFFT::HighPassEnhance(CUniImage* pImage)
 	CIEnhanceFilter* ef = pBox->GetEnFilter(&m_en);	
 	if (ef != NULL)
 	{
+		int nWaitCount = 0;
+		while (ef->m_bFilterCreating == TRUE) // prevent confliction between buildregister filter and this.
+		{
+			if (nWaitCount > 15)
+			{
+				break;
+			}
+			Sleep(100);
+			nWaitCount++;
+			strLog.Format(L"[Image Processing : Waiting Filter Creation for %s]", ef->m_strAlias);
+			UniTrace(strLog);
+		} // prevent confliction between buildregister filter and this.
+
 		strLog.Format(L"[Image Processing : Find filter has same condition made previously]");
 		UniTrace(strLog);
 		if (nIndex < pBox->m_pUserProfile->m_ID.m_vIEnhance.size())
@@ -475,7 +488,6 @@ void CIFFT::HighPassEnhance(CUniImage* pImage)
 		{
 			filter = ef->SetEnhanceFilter(m_en, FALSE);
 		}
-			
 	}
 	else
 	{

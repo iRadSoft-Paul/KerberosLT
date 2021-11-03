@@ -5,13 +5,16 @@
 
 extern CRITICAL_SECTION g_CritSetFilter;
 extern CString g_strIPMapFolder;
-
+extern int g_nBuildFilterRefCount;
 UINT WINAPI InitialBuildFilter(void* pArgument);
 
 CIEnhanceFilter::CIEnhanceFilter()
 {
 	m_bFilterCreated = FALSE;
 	m_bFilterCreating = FALSE;
+	m_nLifeInitial = 100;
+	m_nDiff = 10;
+	m_nLife = m_nLifeInitial;	
 }
 
 
@@ -27,6 +30,9 @@ CIEnhanceFilter::CIEnhanceFilter(CEnhanceDataSet* pParent)
 	m_bFilterCreated = FALSE;
 	m_bFilterCreating = FALSE;
 	m_pParent = pParent;
+	m_nLifeInitial = 100;
+	m_nDiff = 10;
+	m_nLife = m_nLifeInitial;
 }
 
 void CIEnhanceFilter::Initialize()
@@ -41,7 +47,19 @@ void CIEnhanceFilter::Clean()
 		m_matEnFilter.release();
 	m_bFilterCreating = FALSE;
 }
-
+BOOL CIEnhanceFilter::CleanRegistered()
+{
+	m_bFilterCreating = FALSE;
+	if (g_nBuildFilterRefCount < 1)
+	{
+		if (m_matEnFilter.empty() == FALSE)
+		{
+			m_matEnFilter.release();
+			return TRUE;
+		}
+	}
+	return FALSE;
+}
 // Pass more than diameter.
 Mat CIEnhanceFilter::CreateHighPassFilter(cv::Size size, double dDistance, double dGradient, double dStrength)
 {
@@ -158,6 +176,20 @@ void CIEnhanceFilter::BuildRegisteredFilter()
 {
 	UINT dwThreadID;
 	HANDLE hThread = NULL;
+	CUniDataBox* pBox = CUniDataBox::GetInstance();
+	if (pBox->m_pUserProfile->m_ID.m_nBoostFilterCreation == 1)
+	{
+		m_nLifeInitial = 10;
+	}
+	else if (pBox->m_pUserProfile->m_ID.m_nBoostFilterCreation == 2)
+	{
+		m_nLifeInitial = 100;
+	}
+	else if (pBox->m_pUserProfile->m_ID.m_nBoostFilterCreation == 3)
+	{
+		m_nLifeInitial = 200;
+	}
+
 	hThread = (HANDLE)_beginthreadex(NULL, 0, InitialBuildFilter, (void*)this, 0, &dwThreadID);
 	CloseHandle(hThread);	
 }
@@ -177,10 +209,24 @@ UINT WINAPI InitialBuildFilter(void* pArgument)
 			Sleep(300);
 			nWaitCount++;
 		}
+		CString strLog;
+		EnterCriticalSection(&g_CritSetFilter);
+		g_nBuildFilterRefCount += 1;
+		LeaveCriticalSection(&g_CritSetFilter);
+		
+		strLog.Format(L"InitialBuildFilter [%s] Start, Ref Count is [%d]\n", pEn->m_pParent->strAlias, g_nBuildFilterRefCount);
+		UniTrace(strLog);
+
 		if (pEn->m_matEnFilter.empty())
 		{
 			pEn->SetEnhanceFilter(*pEn->m_pParent);
+			pEn->m_nLife = pEn->m_nLifeInitial;
 		}
+		EnterCriticalSection(&g_CritSetFilter);
+		g_nBuildFilterRefCount -= 1;
+		LeaveCriticalSection(&g_CritSetFilter);
+		strLog.Format(L"InitialBuildFilter [%s] End , Ref Count is [%d]\n", pEn->m_pParent->strAlias, g_nBuildFilterRefCount);
+		UniTrace(strLog);
 	}
 	return 0;
 }
@@ -205,6 +251,9 @@ Mat CIEnhanceFilter::GetEnhanceFilter(CEnhanceDataSet& en)
 	//	Sleep(200);
 	//	nWaitCount++;
 	//}
+	if(m_nLife < 300) // 1 and half hour.
+		m_nLife += m_nDiff;
+
 	if (m_matEnFilter.empty() == TRUE)
 	{
 		strTrace.Format(L"En Filter is empty. So need to build.");
@@ -271,7 +320,7 @@ Mat CIEnhanceFilter::SetEnhanceFilter(CEnhanceDataSet& en, BOOL bSave)
 
 		if (bSave == TRUE)
 		{
-			strLog.Format(L"[Image Processing : SetEnhanceFilter] Save Filter");
+			strLog.Format(L"[Image Processing : SetEnhanceFilter] Save Filter\n");
 			UniTrace(strLog);
 
 			if (m_matEnFilter.empty() == FALSE)

@@ -651,12 +651,15 @@ BOOL CDRYDXD::GetDetectorInfo()
 	
 			if (pCBRAcq != NULL)
 			{
-				pBox->GetDavInterface()->rVDACQ_GetDetectorInfo(3); // wifi
-				pBox->GetDavInterface()->rVDACQ_GetDetectorInfo(4); // wifi
-				pBox->GetDavInterface()->rVDACQ_GetDetectorInfo(5); // wifi
-				pBox->GetDavInterface()->rVDACQ_GetDetectorInfo(6); // battery
-				pBox->GetDavInterface()->rVDACQ_GetDetectorInfo(7); // det status
-				pBox->GetDavInterface()->rVDACQ_GetDetectorInfo(8); // thermal
+				pBox->GetDavInterface()->rVDACQ_Close(pCBRAcq);
+				strLog.Format(L"[GetDetectorInfo] Successful to Connect (rVDACQ_Connect())\n");
+				UniTrace(strLog);
+				//pBox->GetDavInterface()->rVDACQ_GetDetectorInfo(3); // wifi
+				//pBox->GetDavInterface()->rVDACQ_GetDetectorInfo(4); // wifi
+				//pBox->GetDavInterface()->rVDACQ_GetDetectorInfo(5); // wifi
+				//pBox->GetDavInterface()->rVDACQ_GetDetectorInfo(6); // battery
+				//pBox->GetDavInterface()->rVDACQ_GetDetectorInfo(7); // det status
+				//pBox->GetDavInterface()->rVDACQ_GetDetectorInfo(8); // thermal
 
 				return TRUE;
 			}

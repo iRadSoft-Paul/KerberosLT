@@ -637,7 +637,7 @@ BOOL CDLGDXD::GetSystemInfo()
 		else
 		{
 			m_strSerialNo = systemInfo.serialNo;
-			strLog.Format(L"[GetSystemInfo] GET SYSTEM INFO OK..");
+			strLog.Format(L"[GetSystemInfo] GET SYSTEM INFO OK..\n");
 			UniTrace(strLog);
 
 			TraceSystemInfo();
@@ -721,7 +721,7 @@ BOOL CDLGDXD::GetDetectorInfo()
 					if (pBox->m_bBatteryAlarm == TRUE  && m_bBatteryUse == TRUE)
 					{
 						CString str;
-						str.Format(L"[%s] Low Battery (%d %%). Please Check The Battery Power.", m_strAlias, dxdMonitoring.batteryPower);
+						str.Format(L"[%s] Low Battery (%d %%). Please Check The Battery Power.\n", m_strAlias, dxdMonitoring.batteryPower);
 						AfxMessageBox(str);
 						pBox->m_bBatteryAlarm = FALSE;
 					}
@@ -739,7 +739,7 @@ BOOL CDLGDXD::GetDetectorInfo()
 
 			m_bEthernet = dxdMonitoring.ethernetStatus;
 			
-			strLogA.Format("[GetDetectorInfo] - Battery Charte (%d), BatteryUse(%s), Wifi Signal (%d), Use Wifi(%s), Use Ethernet(%s)", 
+			strLogA.Format("[GetDetectorInfo] - Battery Charte (%d), BatteryUse(%s), Wifi Signal (%d), Use Wifi(%s), Use Ethernet(%s)\n", 
 				dxdMonitoring.batteryPower, m_bBatteryUse ? "T":"F", dxdMonitoring.wifiSignalLevel, dxdMonitoring.wifiStatus ? "T":"F", dxdMonitoring.ethernetStatus ? "T" : "F");
 			
 			m_nBatteryPercent = dxdMonitoring.batteryPower;
@@ -754,7 +754,7 @@ BOOL CDLGDXD::GetDetectorInfo()
 			m_bUseWifi = FALSE; // connected or disconnected.
 			m_bEthernet = FALSE;
 			m_nBatteryPercent = 0;
-			strLogA.Format("[GetDetectorInfo] - Battery Charte (%d), BatteryUse(%s), Wifi Signal (%d), Use Wifi(%s), Use Ethernet(%s)",
+			strLogA.Format("[GetDetectorInfo] - Battery Charte (%d), BatteryUse(%s), Wifi Signal (%d), Use Wifi(%s), Use Ethernet(%s)\n",
 				dxdMonitoring.batteryPower, m_bBatteryUse ? "T" : "F", dxdMonitoring.wifiSignalLevel, dxdMonitoring.wifiStatus ? "T" : "F", dxdMonitoring.ethernetStatus ? "T" : "F");
 			UniTraceA(strLogA);
 		}
@@ -778,13 +778,13 @@ int CDLGDXD::GetCurStatus()
 void CDLGDXD::TraceSystemInfo()
 {
 	CStringA strLogA;
-	strLogA.Format("[GetSystemInfo] DXD Production Date: %s, Model Type: %s, Serial No: %s, Install Date: %s", systemInfo.productData, systemInfo.model, systemInfo.serialNo, systemInfo.installDate);
+	strLogA.Format("[GetSystemInfo] DXD Production Date: %s, Model Type: %s, Serial No: %s, Install Date: %s\n", systemInfo.productData, systemInfo.model, systemInfo.serialNo, systemInfo.installDate);
 	UniTraceA(strLogA);
 
-	strLogA.Format("[GetSystemInfo] Wifi Enable: %d, Time Format: %d, Auto Sleep: %d, Auto Power off: %d", systemInfo.wifiEnable, systemInfo.timeFormat, systemInfo.autoSleep, systemInfo.autoPowerOff);
+	strLogA.Format("[GetSystemInfo] Wifi Enable: %d, Time Format: %d, Auto Sleep: %d, Auto Power off: %d\n", systemInfo.wifiEnable, systemInfo.timeFormat, systemInfo.autoSleep, systemInfo.autoPowerOff);
 	UniTraceA(strLogA);
 	
-	strLogA.Format("[GetSystemInfo] Firmware major version (%d) / minor version (%d) / release version (%d)", systemInfo.fwMajorVersion, systemInfo.fwMinorVersion, systemInfo.fwReleaseVersion);
+	strLogA.Format("[GetSystemInfo] Firmware major version (%d) / minor version (%d) / release version (%d)\n", systemInfo.fwMajorVersion, systemInfo.fwMinorVersion, systemInfo.fwReleaseVersion);
 	UniTraceA(strLogA);
 }
 

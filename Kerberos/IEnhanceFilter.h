@@ -18,7 +18,7 @@ public:
 	BOOL m_bFilterCreating;
 	int m_nWidth, m_nHeight;
 	int m_nFreqStart, m_nFreqEnd, m_nGradient;
-
+	int m_nLife, m_nLifeInitial, m_nDiff;
 
 	void BuildRegisteredFilter();
 
@@ -29,6 +29,7 @@ public:
 
 	void Initialize();
 	void Clean();
+	BOOL CleanRegistered();
 
 	//Mat GetEnhanceFilter(CString strAlias);
 	Mat GetEnhanceFilter(CEnhanceDataSet& en);
@@ -38,6 +39,5 @@ public:
 	BOOL LoadFilterFromFile(CEnhanceDataSet& en);
 	void displayDFT(Mat& src, cv::String strDisp);
 	BOOL IsSameParamenters(CIEnhanceFilter* ef);
-
 };
 

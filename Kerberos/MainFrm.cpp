@@ -39,6 +39,9 @@
 #include "libxl.h"
 #include "Dlib_Intf.h"
 #include "CaptureImageProcessView.h"
+#include "CaptureStatusWnd.h"
+#include "CaptureDetectorStatusWnd.h"
+#include "CaptureWnd.h"
 #include "DRYDXD.h"
 using namespace libxl;
 
@@ -79,6 +82,7 @@ BOOL g_bMakeThumbnail = TRUE;
 
 int g_nDemoStudyNo = 1000;
 int g_nDelayCheckStorageSizeDuration = 0;
+int g_nBuildFilterRefCount = 0;
 
 BOOL g_bStopAcq = FALSE;
 BOOL g_bEnterGetRawImage = FALSE;
@@ -97,6 +101,7 @@ extern void ResizeImageByInterpToDest(imgdes *image, imgdes*timage);
 
 extern CRITICAL_SECTION g_CritSend;
 extern CRITICAL_SECTION g_CritMWL;
+extern CRITICAL_SECTION g_CritSetFilter;
 
 BOOL CALLBACK MonitorEnumProcMainFrame(HMONITOR hMonitor, HDC hdcMonitor, LPRECT lprcMonitor, LPARAM dwData);
 int  CALLBACK BrowseCallbackProc(HWND hwnd, UINT uMsg, LPARAM lParam, LPARAM lpData)
@@ -193,6 +198,7 @@ CString CheckLastDoubleBackSlash(CString strPath, BOOL bExist = TRUE);
 BOOL CheckStorageAvailable();
 
 BOOL RemoveEmptyDirectory(CString strPath, CString strOriginPath);
+BOOL CleanMemoryFilter(int nDiff = 10);
 //void Clean();
 
 // CMainFrame
@@ -3388,6 +3394,19 @@ UINT WINAPI CheckDetectorStatus(void* pArgument)
 						strLog.Format(L"[CheckDetectorStatus] Fail to check connection is available : %s, %s", pDet->m_strAlias, pDet->m_strEthernetIPAddress);
 						UniTrace(strLog);
 					}
+
+					// Set Detector by Index.
+					//CCaptureWnd* pCapWnd = static_cast<CCaptureWnd*>(((CMainFrame*)AfxGetMainWnd())->GetMasterWnd()->GetMasterTabWnd(MASTER_WND::M_CAP));
+					//if (pCapWnd != NULL && pCapWnd->m_pCaptureStatusWnd != NULL)
+					//{
+					//	int nSize = pCapWnd->m_pCaptureStatusWnd->m_vDetectorStatusWnd.size();
+					//	if (i >= 0 && i < nSize)
+					//	{
+					//		CCaptureDetectorStatusWnd* pDetStatusWnd = pCapWnd->m_pCaptureStatusWnd->m_vDetectorStatusWnd[i];
+					//		pDetStatusWnd->OnLButtonDown(NULL, CPoint(0, 0));
+					//		pDet->m_bInitialized = TRUE;
+					//	}
+					//}
 				}
 			}
 			strLog.Format(L"[CheckDetectorStatus] Initialized Det : %s, %d, Pointer [%lld]", pDet->m_strAlias, pDet->m_bInitialized, pDet);
@@ -3432,37 +3451,111 @@ UINT WINAPI CheckDetectorStatus(void* pArgument)
 			nPatientNum = pMasterWnd->GetPatientWndNum();
 		}
 
-		if (nPatientNum == 0)
+		//if (nPatientNum == 0)
+		//{
+		//	CString strLog;
+		//	for (int i = 0; i < nDetNum; i++)
+		//	{
+		//		CDetector* pDet = pBox->GetDetectorInstance(i);
+		//		strLog.Format(L"[CheckDetectorStatus] %s, %d", pDet->m_strAlias, pDet->m_bInitialized);
+		//		UniTrace(strLog);
+		//		if (pDet->m_bInitialized == TRUE)
+		//		{
+		//			//if (pDet->IsConnected() == TRUE)
+		//			{
+		//				//pDet->StopAcquisition();
+
+		//				pDet->GetSystemInfo();
+
+		//				pDet->GetDetectorInfo();
+		//			}
+		//		}
+		//	}
+		//}
+		if (pMasterWnd != NULL)
 		{
-			CString strLog;
-			for (int i = 0; i < nDetNum; i++)
+			nPatientNum = pMasterWnd->GetPatientWndNum();
+			if (nPatientNum == 0)
 			{
-				CDetector* pDet = pBox->GetDetectorInstance(i);
-				strLog.Format(L"[CheckDetectorStatus] %s, %d", pDet->m_strAlias, pDet->m_bInitialized);
-				UniTrace(strLog);
-				if (pDet->m_bInitialized == TRUE)
-				{
-					//if (pDet->IsConnected() == TRUE)
-					{
-						//pDet->StopAcquisition();
-
-						pDet->GetSystemInfo();
-
-						pDet->GetDetectorInfo();
-					}
-				}
+				CleanMemoryFilter(10);
 			}
 		}
+		// Just for Testing.
+		//CleanMemoryFilter(10);
+		// Just for Testing.
 
-		for (int i = 0; i < 30 ; i++)
+		for (int i = 0; i < 30 ; i++) // 3min : 60 sec * 3
 		//for (int i = 0; i < 5; i++)
 		{
 			if (g_bStop == TRUE)
 				return 0;
 
 			Sleep(6000);
-			//Sleep(1000);
+		//	Sleep(1000);
 		}
 	}
 	return 0;
+}
+
+BOOL CleanMemoryFilter(int nDiff)
+{
+	CUniDataBox* pBox = CUniDataBox::GetInstance();
+	CString strLog;
+	try
+	{
+		unsigned int nStart = GetTickCount();
+		int bBreak = FALSE;
+		int nSize = pBox->m_pUserProfile->m_ID.m_vIEnhance.size();
+		for (int i = 0; i < nSize; i++)
+		{
+			CEnhanceDataSet* en = pBox->m_pUserProfile->m_ID.m_vIEnhance[i];
+			if (en != NULL)
+			{
+				if (en->ef->m_nLife > 0 && !en->ef->m_matEnFilter.empty())
+					en->ef->m_nLife -= nDiff;
+				
+				if (!en->ef->m_matEnFilter.empty())
+				{
+					strLog.Format(L"[CleanMemoryFilter] [%s]'s m_nLife is [%d] \n", en->strAlias, en->ef->m_nLife);
+					UniTrace(strLog);
+				}				
+
+				if (en->ef->m_nLife < 1)
+				{
+					if (en->ef->CleanRegistered() == TRUE)
+					{
+						en->ef->m_nLife = en->ef->m_nLifeInitial;
+						strLog.Format(L"[CleanMemoryFilter] [%s] is cleaned \n", en->strAlias);
+						UniTrace(strLog);
+					}
+					else
+					{
+						strLog.Format(L"[CleanMemoryFilter] [%s] clean fail, Ref Count is[%d] \n", en->strAlias, g_nBuildFilterRefCount);
+						UniTrace(strLog);
+						if (g_nBuildFilterRefCount > 0)
+						{
+							bBreak = TRUE;
+							break;
+						}
+					}
+				}
+			}
+		}
+		unsigned int nEnd = GetTickCount();
+		strLog.Format(L"[CleanMemoryFilter] Time to clean memory takes %d msec, Ref Count : %d\n", nEnd - nStart, g_nBuildFilterRefCount);
+		UniTrace(strLog);
+		if (bBreak == TRUE)
+		{
+			strLog.Format(L"[CleanMemoryFilter] Clean loop is broken because of g_nBuildFilterRefCount is [%d] \n", g_nBuildFilterRefCount);
+			UniTrace(strLog);
+			Sleep(5000);
+		}
+	}
+	catch (...)
+	{
+		LeaveCriticalSection(&g_CritSetFilter);
+		strLog.Format(L"[CleanMemoryFilter] Exception \n");
+		UniTrace(strLog);
+	}
+	return TRUE;
 }
