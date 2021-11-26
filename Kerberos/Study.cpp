@@ -1358,12 +1358,12 @@ BOOL CStudy::Recover()
 					if (MoveFileEx(strFilepathBak, strFilepath, MOVEFILE_COPY_ALLOWED | MOVEFILE_REPLACE_EXISTING) == 0)
 					{
 						DWORD dwError = GetLastError();
-						strLog.Format(L"Backup image moving to original image fail(ECODE-%d): src-'%s' dest-'%s'", dwError, strFilepathBak, strFilepath);
+						strLog.Format(L"[Recover] Backup image moving to original image fail(ECODE-%d): src-'%s' dest-'%s'\n", dwError, strFilepathBak, strFilepath);
 						UniTrace(strLog);
 					}
 					else
 					{
-						strLog.Format(L"Backup image moved to original image: src-'%s' dest-'%s'", strFilepathBak, strFilepath);
+						strLog.Format(L"[Recover] Backup image moved to original image: src-'%s' dest-'%s'\n", strFilepathBak, strFilepath);
 						UniTrace(strLog);
 					}
 				}

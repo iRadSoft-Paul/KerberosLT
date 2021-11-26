@@ -60,6 +60,7 @@ public:
 	BOOL Save(CStudyWnd* pStudyWnd);
 	BOOL GeneralSave(CStudyWnd* pStudyWnd); // exclude send option from Save.
 	BOOL GeneralSend(CStudyWnd* pStudyWnd); // only send without thread.
+	BOOL ThreadSend(CStudyWnd* pStudyWnd); // only send without thread.
 	BOOL Reset();
 
 	BOOL OnSend();

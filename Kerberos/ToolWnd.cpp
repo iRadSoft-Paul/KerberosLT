@@ -45,12 +45,14 @@ extern CString g_strLogDirectory;
 extern CString g_strTempDirectory;
 extern CString g_strTempImage;
 extern CString g_strImageSpool;
+extern int g_nSendRefCount;
 
 extern BOOL ScanDirectory(CString strPath, CStringArray* strPathArray, CString strExtension, BOOL bRecusive);
 extern BOOL AccessFile(CString strPath);
 extern UINT WINAPI ProcessImageSpool(void* pArgument);
 CString GetFileName(CString strFullPath);
 UINT WINAPI DcmSendStudy(void* pArgument);
+UINT WINAPI DcmSendStudyThread(void* pArgument);
 UINT WINAPI DcmSendObject(void* pArgument);
 UINT WINAPI DcmSendObject(CImageObject* pIO, CString strCurSeriesInsanceUID, CString strFirstSeriesInsanceUID);
 
@@ -1330,7 +1332,7 @@ BOOL CCaptureToolWnd::Save(CStudyWnd* pStudyWnd)
 				pCopyStudy->ResetToLoad(); // sort series & images
 
 				UINT dwThreadID = 0;
-				HANDLE hThread = (HANDLE)_beginthreadex(NULL, 0, DcmSendStudy, (void*)pCopyStudy, 0, &dwThreadID);
+				HANDLE hThread = (HANDLE)_beginthreadex(NULL, 0, DcmSendStudyThread, (void*)pCopyStudy, 0, &dwThreadID);
 				if (hThread != NULL) {
 					CloseHandle(hThread);
 				}
@@ -1495,6 +1497,46 @@ BOOL CCaptureToolWnd::GeneralSend(CStudyWnd* pStudyWnd)
 			//if (hThread != NULL) {
 			//	CloseHandle(hThread);
 			//}
+		}
+		else
+		{
+			strLog.Format(L"[GeneralSave] pStudyWnd->m_pStudy is NULL \n");
+			UniTrace(strLog);
+			return FALSE;
+		}
+		EndWaitCursor();
+		return TRUE;
+	}
+	return FALSE;
+}
+BOOL CCaptureToolWnd::ThreadSend(CStudyWnd* pStudyWnd)
+{
+	if (pStudyWnd != NULL)
+	{
+		CString strLog;
+		BeginWaitCursor();
+
+		__int64 nStudyKey = -1;
+		if (pStudyWnd->m_pStudy != NULL)
+		{
+			strLog.Format(L"[GeneralSave] Run DICOM Send with thread\n");
+			UniTrace(strLog);
+
+			CStudy* pCopyStudy;
+			pCopyStudy = new CStudy;
+
+			pCopyStudy->Initialize();
+			(*pCopyStudy) = (*pStudyWnd->m_pStudy);
+
+			pCopyStudy->ResetToLoad(); // sort series & images
+
+			//DcmSendStudy((void*)pCopyStudy);
+
+			UINT dwThreadID = 0;
+			HANDLE hThread = (HANDLE)_beginthreadex(NULL, 0, DcmSendStudyThread, (void*)pCopyStudy, 0, &dwThreadID);
+			if (hThread != NULL) {
+				CloseHandle(hThread);
+			}
 		}
 		else
 		{
@@ -1857,6 +1899,522 @@ BOOL CCaptureToolWnd::OnPixelSpout()
 //
 //	return 0;
 //}
+UINT WINAPI DcmSendStudyThread(void* pArgument)
+{
+	CStudy* pStudy = (CStudy*)pArgument;
+	CStudy* pStudyReg = NULL;
+	CUniFBManager * pFBM = CUniFBManager::GetInstance();
+	CUniDataBox* pBox = CUniDataBox::GetInstance();
+	CString strLog;
+	int nBreak = 0;
+	
+	g_nSendRefCount += 1;
+	strLog.Format(L"[DcmSendStudyThread] Increased Send Ref Count : %d\n", g_nSendRefCount);
+	UniTrace(strLog);
+	EnterCriticalSection(&g_CritFBM);
+	while (1)
+	{
+		
+		pStudyReg = pFBM->SearchStudy(pStudy->m_StudyContent.m_strStudyInstanceUID);
+		if (pStudyReg != NULL)
+		{
+			pFBM->BuildStudy(pStudyReg);
+			strLog.Format(L"[DcmSendStudyThread] Succss to search study : %d\n", nBreak);
+			UniTrace(strLog);
+			break;
+		}
+		else
+		{
+			strLog.Format(L"[DcmSendStudyThread] Fail to search study : %d\n", nBreak);
+			UniTrace(strLog);
+			Sleep(600);
+		}
+
+		if (nBreak > 15)
+		{
+			LeaveCriticalSection(&g_CritFBM);
+			strLog.Format(L"[DcmSendStudyThread] Fail to build Study to Registration\n", g_nSendRefCount);
+			UniTrace(strLog);
+
+			if (pStudyReg != NULL) delete pStudyReg;
+			if (pStudy != NULL)
+			{
+				pStudy->Clean();
+				delete pStudy;
+			}
+			g_nSendRefCount -= 1;
+			strLog.Format(L"[DcmSendStudyThread] Decreased Send Ref Count : %d\n", g_nSendRefCount);
+			UniTrace(strLog);		
+			return 0;
+		}
+		nBreak++;
+	}
+	pStudy->Clean();
+	delete pStudy;
+	pStudy = pStudyReg;
+	LeaveCriticalSection(&g_CritFBM);
+
+	if (pBox->m_pUserProfile->m_ND.m_bSendAsASeries == TRUE)
+	{
+		pStudy->CreateBackup();
+		pStudy->MergeSeriesInstanceUID();
+	}
+	else
+	{
+		pStudy->CreateBackup();
+		pStudy->ReArrangeSeriesNo();
+	}
+
+	//////////////////////////////////////////////////////////////////
+	// Start DICOM Send
+	OFOStringStream optStream;
+	CStringA str, optPeer, optPeerTitle, optOurTitle, optPath, strLogA;
+
+	CString strMyAETitle;
+	CString strMyHostAddress;
+	UINT	uMyPortNo;
+
+	CString strPeerAETitle;
+	CString strPeerHostAddress;
+	UINT	uPeerPortNo;
+
+	UINT uTimeout;
+	UINT uDimseTimeout;
+	UINT uAcseTimeout;
+	UINT uMaxReceivePDULength;
+	UINT uMaxSendPDULength;
+	CUniDcmStorageSCU::E_DecompressionMode DecompressionMode;
+	T_DIMSE_BlockingMode BlockMode;
+
+	//m_pSendStudyM = NULL;
+
+
+	if (pBox->m_pUserProfile->m_ND.m_Net.m_strAETitle.GetLength() > 0)
+		strMyAETitle = pBox->m_pUserProfile->m_ND.m_Net.m_strAETitle;
+	else
+	{
+#ifdef VISION_MAKER
+		strMyAETitle = _T("VISIONMAKER");
+#else
+		strMyAETitle = _T("UNIWORKS");
+#endif
+	}
+
+
+	if (pBox->m_pUserProfile->m_ND.m_Net.m_strHostname.GetLength() > 0)
+		strMyHostAddress = pBox->m_pUserProfile->m_ND.m_Net.m_strHostname;
+	else
+		strMyHostAddress = _T("127.0.0.1");
+
+	if (pBox->m_pUserProfile->m_ND.m_Net.m_strPortNo.GetLength() > 0)
+		uMyPortNo = _tstoi(pBox->m_pUserProfile->m_ND.m_Net.m_strPortNo);
+	else
+		uMyPortNo = 104;
+
+	int nSize = pBox->m_pUserProfile->m_ND.m_vServerInfo.size();
+	BOOL bSet = FALSE;
+	for (int i = 0; i < nSize; i++)
+	{
+		CString strDefault;
+		CNetDestInfo netDest = pBox->m_pUserProfile->m_ND.m_vServerInfo[i];
+		if (netDest.m_bDefaultSend == TRUE)
+		{
+			strPeerAETitle = netDest.m_strAETitle;
+			strPeerHostAddress = netDest.m_strHostname;
+			uPeerPortNo = _tstoi(netDest.m_strPortNo);
+			bSet = TRUE;
+			break;
+		}
+		else
+			continue;
+	}
+	if (bSet == FALSE)
+	{
+		strPeerAETitle = _T("DCMRECV");
+		strPeerHostAddress = _T("127.0.0.1");
+		uPeerPortNo = 105;
+
+		if (pStudy != NULL)
+		{
+			if (pBox->m_pUserProfile->m_ND.m_bSendAsASeries == TRUE)
+				pStudy->Recover();
+			else
+				pStudy->Recover();
+
+			delete pStudy;
+		}
+		strLog.Format(L"[DcmSendStudyThread] Fail to set destination\n");
+		UniTrace(strLog);
+
+		g_nSendRefCount -= 1;
+		strLog.Format(L"[DcmSendStudyThread] Decreased Send Ref Count : %d\n", g_nSendRefCount);
+		UniTrace(strLog);
+		return 0;
+	}
+
+	try
+	{
+		EnterCriticalSection(&g_CritSend);
+
+		uTimeout = 0;
+		uDimseTimeout = 0;
+		uAcseTimeout = 30;
+		uMaxReceivePDULength = ASC_DEFAULTMAXPDU;
+		uMaxSendPDULength = ASC_DEFAULTMAXPDU;
+		BlockMode = DIMSE_BLOCKING;
+		DecompressionMode = CUniDcmStorageSCU::DM_never;
+
+		optPeer = strPeerHostAddress;
+		const char *opt_peer = optPeer;
+
+		optPeerTitle = strPeerAETitle;
+		const char *opt_peerTitle = optPeerTitle;
+
+		optOurTitle = strMyAETitle;
+		const char *opt_ourTitle = optOurTitle;
+
+		E_FileReadMode opt_readMode = ERM_fileOnly; //ERM_autoDetect, ERM_dataset
+
+		OFCmdUnsignedInt opt_port = uPeerPortNo;
+		OFCmdUnsignedInt opt_timeout = uTimeout;
+		OFCmdUnsignedInt opt_dimseTimeout = uDimseTimeout;
+		OFCmdUnsignedInt opt_acseTimeout = uAcseTimeout;
+		OFCmdUnsignedInt opt_maxReceivePDULength = uMaxReceivePDULength;
+		OFCmdUnsignedInt opt_maxSendPDULength = uMaxSendPDULength;
+		T_DIMSE_BlockingMode opt_blockMode = BlockMode;
+
+		OFBool opt_showPresentationContexts = OFFalse;
+		OFBool opt_haltOnInvalidFile = OFFalse;
+		OFBool opt_haltOnUnsuccessfulStore = OFTrue;
+		OFBool opt_allowIllegalProposal = OFTrue;
+		OFBool opt_checkUIDValues = OFFalse;
+		OFBool opt_multipleAssociations = OFTrue;
+		CUniDcmStorageSCU::E_DecompressionMode opt_decompressionMode = DecompressionMode;
+		//if (m_ckDecomp.GetCheck() == BST_CHECKED)
+		//{
+		//	opt_decompressionMode = CUniDcmStorageSCU::DM_lossyAndLossless;
+		//}
+
+		OFBool opt_dicomDir = OFFalse;
+		OFBool opt_scanDir = OFFalse;
+		OFBool opt_recurse = OFFalse;
+		const char *opt_scanPattern = "";
+		const char *opt_reportFilename = "";
+
+		CUniDcmStorageSCU storageSCU;
+		OFCondition status;
+		unsigned long numInvalidFiles = 0;
+
+		/* set parameters used for processing the input files */
+		storageSCU.setReadFromDICOMDIRMode(opt_dicomDir);
+		storageSCU.setHaltOnInvalidFileMode(opt_haltOnInvalidFile);
+
+		/* set network parameters */
+		storageSCU.setPeerHostName(opt_peer);
+		storageSCU.setPeerPort(OFstatic_cast(Uint16, opt_port));
+		storageSCU.setPeerAETitle(opt_peerTitle);
+		storageSCU.setAETitle(opt_ourTitle);
+		storageSCU.setMaxReceivePDULength(OFstatic_cast(Uint32, opt_maxReceivePDULength));
+		storageSCU.setACSETimeout(OFstatic_cast(Uint32, opt_acseTimeout));
+		storageSCU.setDIMSETimeout(OFstatic_cast(Uint32, opt_dimseTimeout));
+		storageSCU.setDIMSEBlockingMode(opt_blockMode);
+		storageSCU.setVerbosePCMode(opt_showPresentationContexts);
+		storageSCU.setDatasetConversionMode(opt_decompressionMode != DcmStorageSCU::DM_never);
+		storageSCU.setDecompressionMode(opt_decompressionMode);
+		storageSCU.setHaltOnUnsuccessfulStoreMode(opt_haltOnUnsuccessfulStore);
+		storageSCU.setAllowIllegalProposalMode(opt_allowIllegalProposal);
+		//storageSCU.setAETitle(opt_ourTitle);
+		////////////////////////////////////////////////////////////
+		storageSCU.removeAllSOPInstances();
+		int nSeriesNo = pStudy->GetSeriesNum();
+		for (int i = 0; i < nSeriesNo; i++)
+		{
+			CSeries* pSeries = pStudy->GetSeries(i);
+			int nImageNo = pSeries->GetImageNum();
+
+			for (int j = 0; j < nImageNo; j++)
+			{
+				CImageObject* pIO = pSeries->GetImageObject(j);
+				CStringA m_strFullPathA;
+
+				m_strFullPathA = pIO->m_ObjectContent.m_strFullPath + pIO->m_ObjectContent.m_strFilename;
+				const char* currentFilename = m_strFullPathA;
+				status = storageSCU.addDicomFile(currentFilename, opt_readMode, opt_checkUIDValues);
+			}
+		}
+		/* add presentation contexts to be negotiated (if there are still any) */
+		while ((status = storageSCU.addPresentationContexts()).good())
+		{
+			if (opt_multipleAssociations)
+			{
+				/* output information on the start of the new association */
+				//if (dcmsendLogger.isEnabledFor(OFLogger::DEBUG_LOG_LEVEL))
+				//{
+				//	OFLOG_DEBUG(dcmsendLogger, OFString(65, '-') << OFendl
+				//		<< "starting association #" << (storageSCU.getAssociationCounter() + 1));
+				//}
+				//else {
+				//	OFLOG_INFO(dcmsendLogger, "starting association #" << (storageSCU.getAssociationCounter() + 1));
+				//}
+				(storageSCU.getAssociationCounter() + 1);
+			}
+			UniTraceA("[DcmSendStudyThread] initializing network ...\n");
+			/* initialize network */
+			status = storageSCU.initNetwork();
+			if (status.bad())
+			{
+				CUniFBManager* pFBM = CUniFBManager::GetInstance();
+				pFBM->UpdateStudyLevel(pStudy->m_StudyContent.m_nStudyKey, 400); // Sent Fail.
+																				 //OFLOG_FATAL(dcmsendLogger, "cannot initialize network: " << status.text());
+																				 ////cleanup();
+																				 //return EXITCODE_CANNOT_INITIALIZE_NETWORK;
+				LeaveCriticalSection(&g_CritSend);
+
+				/*CString strPort;
+				strPort.Format(L"%d", uPeerPortNo);
+				pBox->m_StudyQueueSend.AddStudyObject(pStudy, strPeerAETitle, strPeerHostAddress, strPort);
+				*/
+				g_nSendRefCount -= 1;
+				strLog.Format(L"[DcmSendStudyThread] Decreased Send Ref Count : %d\n", g_nSendRefCount);
+				UniTrace(strLog);
+
+				delete pStudy;
+				return 0;
+			}
+			UniTraceA("[DcmSendStudyThread] negotiating network association ...\n");
+			/* negotiate network association with peer */
+			status = storageSCU.negotiateAssociation();
+			if (status.bad())
+			{
+				CUniFBManager* pFBM = CUniFBManager::GetInstance();
+				pFBM->UpdateStudyLevel(pStudy->m_StudyContent.m_nStudyKey, 400); // Sent Fail.
+																				 // check whether we can continue with a new association
+				if (status == NET_EC_NoAcceptablePresentationContexts)
+				{
+					strLogA.Format("[DcmSendStudyThread] cannot negotiate network association: %s\n", status.text());
+					UniTraceA(strLogA);
+					// check whether there are any SOP instances to be sent
+					const size_t numToBeSent = storageSCU.getNumberOfSOPInstancesToBeSent();
+					if (numToBeSent > 0)
+					{
+						;
+						strLog.Format(L"[DcmSendStudyThread] trying to continue with a new association in order to send the remaining %d SOP Instances\n", numToBeSent);
+						UniTrace(strLog);
+					}
+				}
+				else {
+					UniTraceA("[DcmSendStudyThread] cannot negotiate network association : %s\n", status.text());
+
+					LeaveCriticalSection(&g_CritSend);
+
+					CString strPort;
+					strPort.Format(L"%d", uPeerPortNo);
+					//pBox->m_StudyQueueSend.AddStudyObject(pStudy, strPeerAETitle, strPeerHostAddress, strPort);
+				}
+				if (pStudy != NULL)
+				{
+					if (pBox->m_pUserProfile->m_ND.m_bSendAsASeries == TRUE)
+						pStudy->Recover();
+					else
+						pStudy->Recover();
+					//	pStudy->RollbackSeriesInstanceUID();
+
+					delete pStudy;
+				}
+				g_nSendRefCount -= 1;
+				strLog.Format(L"[DcmSendStudyThread] Decreased Send Ref Count : %d, negotiation fail\n", g_nSendRefCount);
+				UniTrace(strLog);
+				return 0;
+			}
+			if (status.good())
+			{
+				CString strNo;
+				int nIndex = 0;
+				int nSeriesNo = pStudy->GetSeriesNum();
+				pStudy->m_StudyContent.m_nImageCount;
+
+				for (int i = 0; i < nSeriesNo; i++)
+				{
+					CSeries* pSeries = pStudy->GetSeries(i);
+
+					int nImageNo = pSeries->GetImageNum();
+
+					for (int j = 0; j < nImageNo; j++)
+					{
+						CImageObject* pIO = pSeries->GetImageObject(j);
+						CStringA m_strFullPathA;
+						CString strFullPath = pIO->m_ObjectContent.m_strFullPath + pIO->m_ObjectContent.m_strFilename;
+						m_strFullPathA = pIO->m_ObjectContent.m_strFullPath + pIO->m_ObjectContent.m_strFilename;
+						BOOL bExist = FALSE;  int nTryCount = 0;
+						while (!bExist)
+						{
+							bExist = AccessFile(strFullPath);
+							if (nTryCount++ > 4)
+								break;
+							if (bExist == FALSE)
+								Sleep(600);
+						}
+						if (bExist == TRUE && nTryCount < 5)
+						{
+							const char* currentFilename = m_strFullPathA;
+							storageSCU.removeAllSOPInstances();
+							storageSCU.resetSentStatus(TRUE);
+							storageSCU.SetPresentationContextCounter(0);
+							status = storageSCU.addDicomFile(currentFilename, opt_readMode, opt_checkUIDValues);
+							if (status.good())
+							{
+								status = storageSCU.addPresentationContexts();
+								if (status.good())
+								{
+									//OFLOG_INFO(dcmsendLogger, "sending SOP instances ...");
+									/* send SOP instances to be transferred */
+									status = storageSCU.sendSOPInstances();
+
+									EnterCriticalSection(&g_CritFBM);
+									CUniFBManager* pFBM = CUniFBManager::GetInstance();
+									if (status.bad())
+									{
+										pFBM->UpdateSentObject(pIO->m_ObjectContent.m_strSOPInstanceUID, FALSE);
+										strLogA.Format("[DcmSendStudyThread] cannot send SOP instance : %s\n", status.text());
+										UniTraceA(strLogA);
+										// handle certain error conditions (initiated by the communication peer)
+										if (status == DUL_PEERREQUESTEDRELEASE)
+										{
+											// peer requested release (aborting)
+											storageSCU.closeAssociation(DCMSCU_PEER_REQUESTED_RELEASE);
+										}
+										else if (status == DUL_PEERABORTEDASSOCIATION)
+										{
+											// peer aborted the association
+											storageSCU.closeAssociation(DCMSCU_PEER_ABORTED_ASSOCIATION);
+										}
+									}
+									else
+									{
+										pFBM->UpdateSentObject(pIO->m_ObjectContent.m_strSOPInstanceUID, TRUE);
+										strLogA.Format("[DcmSendStudyThread] successful to sending object (%s) to AET(%s) / IP (%s) / Port (%d) \n", pIO->m_ObjectContent.m_strSOPInstanceUID, opt_peerTitle, opt_peer, opt_port);
+										UniTraceA(strLogA);
+										nIndex++;
+									}
+									LeaveCriticalSection(&g_CritFBM);
+
+									CUniDataBox* pBox = CUniDataBox::GetInstance();
+									if (pBox->m_pUserProfile->m_ND.m_nDcmSendInterval > 0)
+									{
+										int nInterval = pBox->m_pUserProfile->m_ND.m_nDcmSendInterval * 1000;
+										Sleep(nInterval);
+									}
+									Sleep(200);
+								}
+								else
+								{
+									strLog.Format(L"[DcmSendStudyThread] Fail to add presentation context\n");
+									UniTrace(strLog);
+								}
+							}
+							else
+							{
+								strLog.Format(L"[DcmSendStudyThread] Fail to add dicom file\n");
+								UniTrace(strLog);
+							}
+						}
+					}
+				}
+				EnterCriticalSection(&g_CritFBM);
+				CUniFBManager* pFBM = CUniFBManager::GetInstance();
+				if (nIndex == nSeriesNo) // Sent All successfully
+				{
+					pFBM->UpdateStudyLevel(pStudy->m_StudyContent.m_nStudyKey, 300); // Sent Successful
+					
+																					 //CString strDestPrev = pFBM->GetSentDest(pStudy->m_StudyContent.m_strStudyInstanceUID);
+
+																					 //if (strDestPrev.GetLength() > 0)
+																					 //	strDestPrev += (L"/" + strPeerAETitle);
+																					 //else
+																					 //	strDestPrev = strPeerAETitle;
+					CString strDestPrev = strPeerAETitle;
+					if (pFBM->UpdateSentDest(pStudy->m_StudyContent.m_strStudyInstanceUID, strDestPrev) == TRUE)
+					{
+						strLog.Format(L"[DcmSendStudyThread] Successful to UpdateSentDest\n");
+						UniTrace(strLog);
+					}
+					else
+					{
+						strLog.Format(L"[DcmSendStudyThread] Fail to UpdateSentDest\n");
+						UniTrace(strLog);
+					}
+				}
+				else
+				{
+					CString strPort;
+					strPort.Format(L"%d", uPeerPortNo);
+					//pBox->m_StudyQueueSend.AddStudyObject(pStudy, strPeerAETitle, strPeerHostAddress, strPort);
+
+					if (pFBM->UpdateStudyLevel(pStudy->m_StudyContent.m_nStudyKey, 400) == TRUE) // Sent Fail.
+					{
+						strLog.Format(L"[DcmSendStudyThread] Successful to UpdateStudyLevel\n");
+						UniTrace(strLog);
+					}
+					else
+					{
+						strLog.Format(L"[DcmSendStudyThread] Successful to UpdateStudyLevel\n");
+						UniTrace(strLog);
+					}
+				}
+				LeaveCriticalSection(&g_CritFBM);
+			}
+			//		AfxMessageBox(L"Send Completed!");
+			/* close current network association */
+			storageSCU.releaseAssociation();
+			/* check whether multiple associations are permitted */
+			if (!opt_multipleAssociations)
+				break;
+		}
+		storageSCU.resetSentStatus();
+
+		// Local DB Test//////////////////////////////
+		//CUniFBManager* pFBM = CUniFBManager::GetInstance();
+		//CString strDestPrev = strPeerAETitle;
+		//for (int i = 0; i < 10000; i++)
+		//{
+		//	EnterCriticalSection(&g_CritFBM);
+		//	pFBM->UpdateStudyLevel(pStudy->m_StudyContent.m_nStudyKey, 300); // Sent Successful
+		//	LeaveCriticalSection(&g_CritFBM);
+		//	Sleep(50);
+		//	EnterCriticalSection(&g_CritFBM);
+		//	pFBM->UpdateSentDest(pStudy->m_StudyContent.m_strStudyInstanceUID, strDestPrev);
+		//	LeaveCriticalSection(&g_CritFBM);
+		//}
+		////////////////////////////////////
+
+		if (pStudy != NULL)
+		{
+			if (pBox->m_pUserProfile->m_ND.m_bSendAsASeries == TRUE)
+				pStudy->Recover();
+			else
+				pStudy->Recover();
+			//	pStudy->RollbackSeriesInstanceUID();
+
+			delete pStudy;
+		}
+		LeaveCriticalSection(&g_CritSend);
+	}
+	catch (...)
+	{
+		CString strPort;
+		strPort.Format(L"%d", uPeerPortNo);
+		//pBox->m_StudyQueueSend.AddStudyObject(pStudy, strPeerAETitle, strPeerHostAddress, strPort);
+		g_nSendRefCount -= 1;
+		strLog.Format(L"[DcmSendStudyThread] Decreased Send Ref Count : %d\n", g_nSendRefCount);
+		UniTrace(strLog);
+		LeaveCriticalSection(&g_CritSend);
+		return FALSE;
+	}
+	g_nSendRefCount -= 1;
+	strLog.Format(L"[DcmSendStudyThread] Decreased Send Ref Count : %d\n", g_nSendRefCount);
+	UniTrace(strLog);
+	return TRUE;
+}
 UINT WINAPI DcmSendStudy(void* pArgument)
 {
 	CStudy* pStudy = (CStudy*)pArgument;

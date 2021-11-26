@@ -248,7 +248,7 @@ void CEchoStatusWnd::OnTimer(UINT_PTR nIDEvent)
 		}
 		else
 		{
-			LeaveCriticalSection(&g_CritMWL);
+			LeaveCriticalSection(&g_CritSend);
 		}
 	}
 
@@ -305,7 +305,7 @@ UINT WINAPI CheckEcho(void* pArgument)
 
 	CUniDcmEcho echo;
 	CNetDestInfo netDest;
-
+	CString strLog;
 	Sleep(5000);
 
 	while (TRUE)
@@ -327,7 +327,11 @@ UINT WINAPI CheckEcho(void* pArgument)
 				}
 			}
 		}
-
+		strLog.Format(L"[CheckEcho] Enter Critical Section Start : g_CritSend\n");
+		UniTrace(strLog);
+		EnterCriticalSection(&g_CritSend);
+		strLog.Format(L"[CheckEcho] Enter Critical Section End : g_CritSend\n");
+		UniTrace(strLog);
 		if (netDest.m_strHostname.GetLength() > 0 && netDest.m_strAETitle.GetLength() > 0, netDest.m_strPortNo.GetLength() > 0)
 		{
 			echo.SetEchoDest(netDest.m_strHostname, netDest.m_strAETitle, pBox->m_pUserProfile->m_ND.m_Net.m_strAETitle, _tstoi(netDest.m_strPortNo));
@@ -371,14 +375,20 @@ UINT WINAPI CheckEcho(void* pArgument)
 			}
 			pWnd->Invalidate();
 		}
+		strLog.Format(L"[CheckEcho] Leave Critical Section Start: g_CritSend\n");
+		UniTrace(strLog);
+		LeaveCriticalSection(&g_CritSend);
+		strLog.Format(L"[CheckEcho] Leave Critical Section End: g_CritSend\n");
+		UniTrace(strLog);
 
-		for (int i = 0; i < 60; i++)
+		for (int i = 0; i < 120; i++) //60
 		{
 			if (pWnd->m_bStop == TRUE)
 				return 0;
 
-			Sleep(500);
+			Sleep(1000);
 		}
+//		Sleep(200);
 	}
 	return 0;
 }

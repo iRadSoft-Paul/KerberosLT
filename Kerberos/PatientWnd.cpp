@@ -351,7 +351,8 @@ void CPatientWnd::SaveAll()
 			{
 				if (pStudyWnd->m_pStudy != NULL)
 				{
-					pCapWnd->m_pToolWnd->GeneralSend(pStudyWnd);
+					//pCapWnd->m_pToolWnd->GeneralSend(pStudyWnd);
+					pCapWnd->m_pToolWnd->ThreadSend(pStudyWnd);
 				}
 			}
 		}

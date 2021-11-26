@@ -408,7 +408,7 @@ BOOL CExamListViewMWL::OnEraseBkgnd(CDC* pDC)
 
 BOOL CExamListViewMWL::CheckSelectedExam()
 {
-	CString strValue;
+	CString strValue, strLog;
 	CXTPReportRows *pRows = NULL;
 	CXTPReportRow* pRow = NULL;
 	CXTPReportRecord  *pRecord = NULL;
@@ -530,6 +530,8 @@ BOOL CExamListViewMWL::CheckSelectedExam()
 								selectedKey = nValueSamePID.at(i);
 								if (nValue == selectedKey)
 								{
+									strLog.Format(L"CExamListViewMWL::CheckSelectedExam() - Call BuildExam(%s)\n", pStudy->GetStudyContent(STUDY_DESCRIPTION));
+									UniTrace(strLog);
 									BuildExam(pStudy);
 								}
 							}
@@ -565,6 +567,8 @@ BOOL CExamListViewMWL::CheckSelectedExam()
 					selectedKey = nValueVector.at(0);
 					if (nValue == selectedKey)
 					{
+						strLog.Format(L"CExamListViewMWL::CheckSelectedExam() - Call BuildExam(%s)\n", pStudy->GetStudyContent(STUDY_DESCRIPTION));
+						UniTrace(strLog);
 						BuildExam(pStudy);
 					}
 				}
@@ -589,6 +593,8 @@ BOOL CExamListViewMWL::CheckSelectedExam()
 						selectedKey = nValueVector.at(i);
 						if (nValue == selectedKey)
 						{
+							strLog.Format(L"CExamListViewMWL::CheckSelectedExam() - Call BuildExam(%s)\n", pStudy->GetStudyContent(STUDY_DESCRIPTION));
+							UniTrace(strLog);
 							BuildExam(pStudy);
 						}
 					}
@@ -709,12 +715,14 @@ CStudy* CExamListViewMWL::BuildStudy(CStudy* pStudy)
 	vector<pair<__int64, CString>> proc;
 	if (pBox->m_pUserProfile->m_BD.m_bProcMapByStudyDesc == TRUE)
 		pFBM->GetScheduledProcedureCodeByDesc(strDesc, nSPCKey);
-		//pFBM->GetScheduledProcedureCodeByDesc(pStudy->m_StudyContent.m_strStudyDesc, nSPCKey);
+	//pFBM->GetScheduledProcedureCodeByDesc(pStudy->m_StudyContent.m_strStudyDesc, nSPCKey);
 	else
 		pFBM->GetScheduledProcedureCode(pStudy->m_StudyContent.m_strProcedureCode, nSPCKey);
-	
+
 	pFBM->GetProcedureLinkedSPC(nSPCKey, proc);
 	
+	UniTrace(L"CExamListViewMWL::BuildStudy - GetProcedureLinkedSPC.\n");
+
 	int nSeriesNum =proc.size();
 	if (nSeriesNum > 0)
 	{

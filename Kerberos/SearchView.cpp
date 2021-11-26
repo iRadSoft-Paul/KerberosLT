@@ -605,9 +605,50 @@ void CSearchView::TestSearch()
 
 }
 
+//void CSearchView::Search(CString strQuery)
+//{
+//
+//	// Call CUniFBManager.
+//	CString strQueryContent;
+//	CUniFBManager* pFBM = NULL;
+//	CUniDataBox* pBox = NULL;
+//	CStudyManager* pExamList = NULL;
+//	pFBM = CUniFBManager::GetInstance();
+//	pBox = CUniDataBox::GetInstance();
+//	//m_pWorklistFrm->UpdateImagePreview(NULL);
+//
+//	for (int i = 0; i < 100; i++)
+//	{
+//		Sleep(100);
+//
+//		pExamList = pBox->GetExamList(EXAM);
+//		pExamList->DeleteAllStudy();
+//		// transaction 을 위한 함수를 공유하고 commit 및 rollback을 한번에 할 수 있도록. 추후 수정.
+//		EnterCriticalSection(&g_CritFBM);
+//		IBPP::Transaction tr = IBPP::TransactionFactory(pFBM->m_DB);
+//
+//		tr->Start();
+//		int nLimit = pBox->m_pUserProfile->m_WD.m_nSearchLimit;
+//		if (nLimit == 0)
+//		{
+//			nLimit = 10000;
+//		}
+//		else
+//		{
+//			nLimit *= 100;
+//		}
+//
+//		pFBM->SearchStudyList(strQuery, pExamList, &tr, nLimit);
+//
+//		tr->Commit();
+//		LeaveCriticalSection(&g_CritFBM);
+//		m_pWorklistFrame->CallbackFunc(SEARCH_VIEW, UPDATE_EXAMLIST_VIEW);
+//	}
+//	
+//}
+///*
 void CSearchView::Search(CString strQuery)
 {
-
 	// Call CUniFBManager.
 	CString strQueryContent;
 	CUniFBManager* pFBM = NULL;
@@ -617,7 +658,7 @@ void CSearchView::Search(CString strQuery)
 	pBox = CUniDataBox::GetInstance();
 	//m_pWorklistFrm->UpdateImagePreview(NULL);
 
-	Sleep(300);
+	Sleep(200);
 
 	pExamList = pBox->GetExamList(EXAM);
 	pExamList->DeleteAllStudy();
@@ -635,15 +676,12 @@ void CSearchView::Search(CString strQuery)
 	{
 		nLimit *= 100;
 	}
-	
 	pFBM->SearchStudyList(strQuery, pExamList, &tr, nLimit);
-
 	tr->Commit();
 	LeaveCriticalSection(&g_CritFBM);
 	m_pWorklistFrame->CallbackFunc(SEARCH_VIEW, UPDATE_EXAMLIST_VIEW);
-	
 }
-
+//*/
 CString CSearchView::DateChecker(CString strDate)
 {
 	CString strCorrectedDate, strTemp, strDot, strDash, strSlash;

@@ -40,7 +40,7 @@
 #include "WorklistFrame.h"
 #include "CaptureImageProcessView.h"
 
-
+extern int g_nSendRefCount;
 
 UINT WINAPI BuildExamT(void* pArgument);
 
@@ -579,7 +579,7 @@ void CExamListView::LoadThumbnail(CStudy* pStudy)
 
 BOOL CExamListView::CheckSelectedExam()
 {
-	CString strValue;
+	CString strValue, strLog;
 	CXTPReportRows *pRows = NULL;
 	CXTPReportRow* pRow = NULL;
 	CXTPReportRecord  *pRecord = NULL;
@@ -587,8 +587,13 @@ BOOL CExamListView::CheckSelectedExam()
 	__int64 nCount = 0, nValue = -1, selectedKey = -1;
 	vector<__int64> nValueVector;
 
+	if (g_nSendRefCount > 0)
+	{
+		Sleep(g_nSendRefCount * 2000);
+		strLog.Format(L"[CExamListView::CheckSelectedExam()] Send Ref Count : %d", g_nSendRefCount);
+		UniTrace(strLog);
+	}
 	
-
 	pRows = m_wndExamList.GetRows();
 	nCount = pRows->GetCount();
 	BeginWaitCursor();

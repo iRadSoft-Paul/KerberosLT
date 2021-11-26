@@ -49,7 +49,7 @@ using namespace libxl;
 #define new DEBUG_NEW
 #endif
 
-CString g_strPackageBuildDate = L"2110"; // yymm
+CString g_strPackageBuildDate = L"2112"; // yymm
 
 DWORD  g_NowState;
 BOOL     g_bStop = FALSE;
@@ -83,6 +83,7 @@ BOOL g_bMakeThumbnail = TRUE;
 int g_nDemoStudyNo = 1000;
 int g_nDelayCheckStorageSizeDuration = 0;
 int g_nBuildFilterRefCount = 0;
+int g_nSendRefCount = 0;
 
 BOOL g_bStopAcq = FALSE;
 BOOL g_bEnterGetRawImage = FALSE;
@@ -2265,6 +2266,9 @@ void CMainFrame::OnTimer(UINT_PTR nIDEvent)
 		CUniCipherManager* pCipher = CUniCipherManager::GetInstance();
 		CUniDataBox* pBox = CUniDataBox::GetInstance();
 		CString strLog;
+		strLog.Format(L"[CMainframe] Event == 10000 \n");
+		UniTrace(strLog);
+
 		pBox->SetLicenseType(L"DEMO");
 		int nExamNo = _tstoi(pCipher->m_strExamNum);
 		pBox->SetDemoSaveLimit(nExamNo);
@@ -2277,7 +2281,10 @@ void CMainFrame::OnTimer(UINT_PTR nIDEvent)
 		CString strLog;
 		CUniCipherManager* pCipher = CUniCipherManager::GetInstance();
 		BOOL bLicense = FALSE;
-		
+
+		strLog.Format(L"[CMainframe] Event == 10001 \n");
+		UniTrace(strLog);
+
 		CKerberosApp* pApp = (CKerberosApp*)AfxGetApp();
 
 		if (pApp->CheckRegularLicense() == FALSE)
@@ -2364,6 +2371,9 @@ void CMainFrame::OnTimer(UINT_PTR nIDEvent)
 		CKerberosApp* pApp = (CKerberosApp*)AfxGetApp();
 		CUniCipherManager* pCipher = CUniCipherManager::GetInstance();
 		BOOL bLicense = FALSE;
+		CString strLog;
+		strLog.Format(L"[CMainframe] Event == 10002 \n");
+		UniTrace(strLog);
 
 		if (m_bForceDelete == FALSE)
 		{
