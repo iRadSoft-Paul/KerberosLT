@@ -23,6 +23,7 @@
 #include "ACrop.h"
 #include "Series.h"
 #include "ImageObject.h"
+#include "AArrow.h"
 
 #define    UNI_DCM_PATIENTS_NAME	0x00100010
 #define    UNI_DCM_PATIENT_ID			0x00100020
@@ -5739,8 +5740,14 @@ BOOL CUniImage::ApplyImageManipulation(BOOL bWriteMarking)
 				DrawMarking(pMarking);
 				bApply = TRUE;
 			}
+			if (pAnnot->m_nObjectType == IDT_ARROW)
+			{
+				CAArrow* pArrow = (CAArrow*)pAnnot;
+				DrawArrow(pArrow);
+			}
 		}
 		DeleteAnnotationType(IDT_MARKING);
+		DeleteAnnotationType(IDT_ARROW);
 	}
 	
 	//ApplyImagemanipulationToBackup();
@@ -5764,6 +5771,11 @@ BOOL CUniImage::ApplyMarking()
 			CAMarking* pMarking = (CAMarking*)pAnnot;
 			DrawMarking(pMarking);
 			bApply = TRUE;
+		}
+		if (pAnnot->m_nObjectType == IDT_ARROW)
+		{
+			CAArrow* pArrow = (CAArrow*)pAnnot;
+			DrawArrow(pArrow);
 		}
 	}
 	
@@ -6031,6 +6043,22 @@ BOOL CUniImage::RotateCRaw(int nType)
 	}
 	return TRUE;
 }
+void CUniImage::DrawArrow(CAArrow* pArrow)
+{
+	CUniDataBox* pBox = CUniDataBox::GetInstance();
+
+	int nMarkingColor = m_nWLevel * 2;
+
+	CRect rtReal = CalRealLocNotNormalize(pArrow->m_ptStart, pArrow->m_ptEnd);
+
+	CPoint ptStart(0, 0), ptEnd(0, 0);
+	ptStart = rtReal.TopLeft();
+	ptEnd = rtReal.BottomRight();
+
+	Scalar colorArrow(nMarkingColor, nMarkingColor, nMarkingColor);
+
+	arrowedLine(m_matRaw, cv::Point(ptStart.x, ptStart.y), cv::Point(ptEnd.x, ptEnd.y), colorArrow, 10, 8, 0, 0.15);
+}
 
 void CUniImage::DrawMarking(CAMarking* pMarking)
 {
@@ -6159,6 +6187,59 @@ CRect CUniImage::CalRealLoc(CPoint ptDispLt, CPoint ptDispRb)
 	return rtReturn;
 }
 
+CRect CUniImage::CalRealLocNotNormalize(CPoint ptDispLt, CPoint ptDispRb)
+{
+	CRect rtReturn;
+	// normalize pointer as left top to right bottom;
+	int x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+	CPoint lt(0, 0), rb(0, 0);
+	//if (bReal == TRUE)
+	//{
+	//	lt = ptStart;
+	//	rb = ptEnd;
+	//}
+	//else
+	{
+		lt = RewindCoordinate(ptDispLt, TRUE);
+		rb = RewindCoordinate(ptDispRb, TRUE);
+	}
+	//NormalizePointer(&lt, &rb);
+
+	// get the image matched point as 0, 0 base.
+	CPoint ptDiff(0, 0);
+	CRect  rtImage;
+
+	//int nImageHeight = m_pImageDes->endy;
+
+	if (m_bZoom) { rtImage = m_rtZoomDisplay; }
+	else { rtImage = m_rtDisplay; }
+
+	rtImage = ApplyRotate(rtImage);
+	rtImage = ApplyPan(rtImage);
+
+	CPoint pt1, pt2;
+
+	pt1.x = rtImage.left; 		pt1.y = rtImage.top;
+	pt2.x = rtImage.right;  	pt2.y = rtImage.bottom;
+
+	m_ptImageCenter.x = rtImage.left + rtImage.Width() / 2;
+	m_ptImageCenter.y = rtImage.top + rtImage.Height() / 2;
+
+	pt1 = RewindCoordinate(pt1, TRUE);
+	pt2 = RewindCoordinate(pt2, TRUE);
+
+	//NormalizePointer(&pt1, &pt2);
+
+	ptDiff.x = pt1.x;	ptDiff.y = pt1.y;
+	lt -= ptDiff;		rb -= ptDiff;
+
+	rtReturn.left = lt.x;
+	rtReturn.top = lt.y;
+	rtReturn.right = rb.x;
+	rtReturn.bottom = rb.y;
+
+	return rtReturn;
+}
 BOOL CUniImage::CreateRawFromDcm()
 {
 	CString strReturn;

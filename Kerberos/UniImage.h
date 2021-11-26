@@ -127,6 +127,7 @@ class CImageInfo;
 class CObjectContent;
 class CStudy;
 class CAMarking;
+class CAArrow;
 class CIHistogram;
 class CUniImage : public CObject
 {
@@ -388,6 +389,7 @@ public:
 	BOOL RotateCRaw(int nType);
 
 	void DrawMarking(CAMarking* pMarking);
+	void DrawArrow(CAArrow* pArrow);
 	CRect CalRealLoc(CPoint ptDispLt, CPoint ptDispRb);
 
 	BOOL CreateRawFromDcm();
@@ -437,6 +439,6 @@ public:
 	BOOL ChangeRawAs8Bit();
 	BOOL GetRawAs8Bit(Mat& matDest);
 	Mat GetMatFromBitmap();
-
+	CRect CalRealLocNotNormalize(CPoint ptDispLt, CPoint ptDispRb);
 };
 

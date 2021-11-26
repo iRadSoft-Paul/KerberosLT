@@ -4784,7 +4784,7 @@ BOOL CAnnotationManager::DeleteAllAnnotExceptCropMarking()
 			if (pAnnot->m_nObjectType >= 0 && pAnnot->m_nObjectType <= 2000)
 			{
 				if (pAnnot->m_nObjectType != IDT_DEMOGRAPHIC_INFO && pAnnot->m_nObjectType != IDT_RULER
-					&& pAnnot->m_nObjectType != IDT_IMAGE_POS && pAnnot->m_nObjectType != IDT_CROP && pAnnot->m_nObjectType != IDT_MARKING)
+					&& pAnnot->m_nObjectType != IDT_IMAGE_POS && pAnnot->m_nObjectType != IDT_CROP && pAnnot->m_nObjectType != IDT_MARKING &&pAnnot->m_nObjectType != IDT_ARROW)
 				{
 					delete pAnnot;
 					m_Annotation.RemoveAt(oldpos);
