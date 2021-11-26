@@ -458,6 +458,9 @@ void CCaptureDetectorStatusWnd::HADControl()
 		{
 			SetCursor(LoadCursor(NULL, IDC_WAIT));
 			pCurDec = pBox->GetCurrentDetector();
+			
+			if (pCurDec == NULL) return;
+
 			if (pDec == pCurDec)
 			{
 				//if (pDec->IsConnected() == FALSE) // IsConnected is true..?
@@ -588,6 +591,9 @@ void CCaptureDetectorStatusWnd::RAYControl()
 			prog.ShowWindow(SW_SHOW);
 
 			pCurDec = pBox->GetCurrentDetector();
+			
+			if (pCurDec == NULL) return;
+
 			if (pDec == pCurDec)
 			{
 				//if (pDec->IsConnected() == FALSE) // IsConnected is true..?
