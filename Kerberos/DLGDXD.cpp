@@ -136,7 +136,6 @@ BOOL CDLGDXD::RunAcquisition2(CMainFrame* pMainFrm, CDetector* pDet)
 	UINT dwThreadID = 0;
 
 	g_bStopAcq = FALSE;
-
 	HANDLE hThread = (HANDLE)_beginthreadex(NULL, 0, AcqLGDXD2, (void*)pArg, 0, &dwThreadID);
 	if (hThread != NULL) {
 		CloseHandle(hThread);

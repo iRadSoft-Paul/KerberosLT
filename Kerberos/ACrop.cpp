@@ -714,24 +714,24 @@ CPoint CACrop::ApplyCoordinateMsg(CPoint point, BOOL bCurrent)
 	ptReturn.x = fReturnX;
 	ptReturn.y = fReturnY;
 
-	if (m_bFlip)
-	{
-		//	if (m_nRotateAngle == 90 || m_nRotateAngle == 270)
-		//		ptReturn = Reverse(ptReturn, m_ptImageCenter);
-		//	else
-		ptReturn = Flip(ptReturn, m_ptImageCenter);
-	}
-	if (m_bReverse)
-	{
-		//	if (m_nRotateAngle == 90 || m_nRotateAngle == 270)
-		//		ptReturn = Flip(ptReturn, m_ptImageCenter);
-		//	else
-		ptReturn = Reverse(ptReturn, m_ptImageCenter);
-	}
-	if (m_nRotateAngle>0)
-	{
-		ptReturn = RotatePoint(ptReturn, m_ptImageCenter, (float)m_nRotateAngle);
-	}
+	//if (m_bFlip)
+	//{
+	//	//	if (m_nRotateAngle == 90 || m_nRotateAngle == 270)
+	//	//		ptReturn = Reverse(ptReturn, m_ptImageCenter);
+	//	//	else
+	//	ptReturn = Flip(ptReturn, m_ptImageCenter);
+	//}
+	//if (m_bReverse)
+	//{
+	//	//	if (m_nRotateAngle == 90 || m_nRotateAngle == 270)
+	//	//		ptReturn = Flip(ptReturn, m_ptImageCenter);
+	//	//	else
+	//	ptReturn = Reverse(ptReturn, m_ptImageCenter);
+	//}
+	//if (m_nRotateAngle>0)
+	//{
+	//	ptReturn = RotatePoint(ptReturn, m_ptImageCenter, (float)m_nRotateAngle);
+	//}
 	//	TRACE(_T("Ap: Point: %04d, %04d | Return: %04d, %04d | fDisp: %04f | fZoom: %04f | ZoomDiff: %04d, %04d | Bak ori: %04d, %04d\n")
 	//		, point.x, point.y, ptReturn.x, ptReturn.y, m_fDisplayRate, m_fZoomRate
 	//		, m_nZoomDiffX, m_nZoomDiffY, m_nZDiffX, m_nZDiffY);
@@ -748,24 +748,24 @@ CPoint CACrop::RewindCoordinate(CPoint point, BOOL bCurrent)
 	if (bCurrent == TRUE)
 	{
 		// rotate
-		if (m_nRotateAngle > 0)
-		{
-			ptReturn = RotatePoint(ptReturn, m_ptImageCenter, (float)m_nRotateAngle * (-1));
-		}
-		if (m_bReverse)
-		{
-			//	if (m_nRotateAngle == 90 || m_nRotateAngle == 270)
-			//		ptReturn = Flip(ptReturn, m_ptImageCenter);
-			//	else
-			ptReturn = Reverse(ptReturn, m_ptImageCenter);
-		}
-		if (m_bFlip)
-		{
-			//	if (m_nRotateAngle == 90 || m_nRotateAngle == 270)
-			//		ptReturn = Reverse(ptReturn, m_ptImageCenter);
-			//	else
-			ptReturn = Flip(ptReturn, m_ptImageCenter);
-		}
+		//if (m_nRotateAngle > 0)
+		//{
+		//	ptReturn = RotatePoint(ptReturn, m_ptImageCenter, (float)m_nRotateAngle * (-1));
+		//}
+		//if (m_bReverse)
+		//{
+		//	//	if (m_nRotateAngle == 90 || m_nRotateAngle == 270)
+		//	//		ptReturn = Flip(ptReturn, m_ptImageCenter);
+		//	//	else
+		//	ptReturn = Reverse(ptReturn, m_ptImageCenter);
+		//}
+		//if (m_bFlip)
+		//{
+		//	//	if (m_nRotateAngle == 90 || m_nRotateAngle == 270)
+		//	//		ptReturn = Reverse(ptReturn, m_ptImageCenter);
+		//	//	else
+		//	ptReturn = Flip(ptReturn, m_ptImageCenter);
+		//}
 		fReturnX = ptReturn.x;
 		fReturnY = ptReturn.y;
 
@@ -799,24 +799,24 @@ CPoint CACrop::RewindCoordinate(CPoint point, BOOL bCurrent)
 	else
 	{
 		// rotate
-		if (m_CoordMsgOld.m_nRotateAngle > 0)
-		{
-			ptReturn = RotatePoint(ptReturn, m_CoordMsgOld.m_ptImageCenter, (float)m_CoordMsgOld.m_nRotateAngle * (-1));
-		}
-		if (m_CoordMsgOld.m_bReverse)
-		{
-			//	if (m_CoordMsgOld.m_nRotateAngle == 90 || m_CoordMsgOld.m_nRotateAngle == 270)
-			//		ptReturn = Flip(ptReturn, m_CoordMsgOld.m_ptImageCenter);
-			//	else
-			ptReturn = Reverse(ptReturn, m_CoordMsgOld.m_ptImageCenter);
-		}
-		if (m_CoordMsgOld.m_bFlip)
-		{
-			//	if (m_CoordMsgOld.m_nRotateAngle == 90 || m_CoordMsgOld.m_nRotateAngle == 270)
-			//		ptReturn = Reverse(ptReturn, m_CoordMsgOld.m_ptImageCenter);
-			//	else
-			ptReturn = Flip(ptReturn, m_CoordMsgOld.m_ptImageCenter);
-		}
+		//if (m_CoordMsgOld.m_nRotateAngle > 0)
+		//{
+		//	ptReturn = RotatePoint(ptReturn, m_CoordMsgOld.m_ptImageCenter, (float)m_CoordMsgOld.m_nRotateAngle * (-1));
+		//}
+		//if (m_CoordMsgOld.m_bReverse)
+		//{
+		//	//	if (m_CoordMsgOld.m_nRotateAngle == 90 || m_CoordMsgOld.m_nRotateAngle == 270)
+		//	//		ptReturn = Flip(ptReturn, m_CoordMsgOld.m_ptImageCenter);
+		//	//	else
+		//	ptReturn = Reverse(ptReturn, m_CoordMsgOld.m_ptImageCenter);
+		//}
+		//if (m_CoordMsgOld.m_bFlip)
+		//{
+		//	//	if (m_CoordMsgOld.m_nRotateAngle == 90 || m_CoordMsgOld.m_nRotateAngle == 270)
+		//	//		ptReturn = Reverse(ptReturn, m_CoordMsgOld.m_ptImageCenter);
+		//	//	else
+		//	ptReturn = Flip(ptReturn, m_CoordMsgOld.m_ptImageCenter);
+		//}
 
 		fReturnX = ptReturn.x;
 		fReturnY = ptReturn.y;
