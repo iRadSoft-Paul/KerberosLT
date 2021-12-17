@@ -363,7 +363,8 @@ void CCaptureDetectorStatusWnd::DXDControl2()
 					}
 					Sleep(500); // because of disconnection by GetStatus();
 					//	// Start run Acquisition
-						((CDLGDXD*)pDec)->RunAcquisition2(pMainFrm, pDec);
+					pDec->m_bInitialized = TRUE;
+					((CDLGDXD*)pDec)->RunAcquisition2(pMainFrm, pDec);
 					//}
 					////////////////////////////////////////////////////////////////////////////////
 					strLog.Format(L"CCaptureDetectorStatusWnd::Selected Detector is same as current Detector.");

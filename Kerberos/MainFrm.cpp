@@ -3461,27 +3461,27 @@ UINT WINAPI CheckDetectorStatus(void* pArgument)
 			nPatientNum = pMasterWnd->GetPatientWndNum();
 		}
 
-		//if (nPatientNum == 0)
-		//{
-		//	CString strLog;
-		//	for (int i = 0; i < nDetNum; i++)
-		//	{
-		//		CDetector* pDet = pBox->GetDetectorInstance(i);
-		//		strLog.Format(L"[CheckDetectorStatus] %s, %d", pDet->m_strAlias, pDet->m_bInitialized);
-		//		UniTrace(strLog);
-		//		if (pDet->m_bInitialized == TRUE)
-		//		{
-		//			//if (pDet->IsConnected() == TRUE)
-		//			{
-		//				//pDet->StopAcquisition();
+		if (nPatientNum == 0)
+		{
+			CString strLog;
+			for (int i = 0; i < nDetNum; i++)
+			{
+				CDetector* pDet = pBox->GetDetectorInstance(i);
+				strLog.Format(L"[CheckDetectorStatus] %s, %d", pDet->m_strAlias, pDet->m_bInitialized);
+				UniTrace(strLog);
+				if (pDet->m_bInitialized == TRUE)
+				{
+					//if (pDet->IsConnected() == TRUE)
+					{
+						//pDet->StopAcquisition();
 
-		//				pDet->GetSystemInfo();
+						pDet->GetSystemInfo();
 
-		//				pDet->GetDetectorInfo();
-		//			}
-		//		}
-		//	}
-		//}
+						pDet->GetDetectorInfo();
+					}
+				}
+			}
+		}
 		if (pMasterWnd != NULL)
 		{
 			nPatientNum = pMasterWnd->GetPatientWndNum();
