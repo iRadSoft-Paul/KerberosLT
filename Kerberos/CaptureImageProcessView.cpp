@@ -1297,7 +1297,7 @@ void CCaptureImageProcessView::ResizeImageByInterpToDest(imgdes *image, imgdes*t
 	int mode = RESIZEBILINEAR; // Bilinear interpolation
 
 	// Allocate space for the new DIB
-	if (image != NULL)
+	if (image != NULL && image->ibuff != NULL)
 	{
 		dx = (int)(((long)(image->endx - image->stx + 1)) * pct / 100);
 		dy = (int)(((long)(image->endy - image->sty + 1)) * pct / 100);
