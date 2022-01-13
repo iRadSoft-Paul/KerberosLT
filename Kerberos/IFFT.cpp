@@ -67,7 +67,10 @@ void CIFFT::Run(CUniImage* pImage)
 	{
 		if (pImage != NULL && (pImage->m_matRaw.rows > 0 && pImage->m_matRaw.cols > 0))
 		{
-			HighPassEnhance(pImage);
+			if(m_nGradient == 2)
+				HighPassEnhance(pImage);
+			else
+				HighPassEnhance2(pImage);
 
 			//Mat matDest;
 			//cv::Size cvSize;
@@ -394,14 +397,13 @@ void CIFFT::GridRemove(CUniImage* pImage)
 
 	pImage->m_matRaw = inversedft.clone();
 }
-
 void CIFFT::HighPassEnhance(CUniImage* pImage)
 {
 	CUniDataBox* pBox = CUniDataBox::GetInstance();
 	CString strProcessingTime, strLog;
 
 	Mat src_float, result, resultBase, result1, result2;
-	Mat dft_image, inversedft, enhanced, enhanced2,inversedft2, filter, matDest, matTemp, matEmpty, matTemp2, matTemp3;
+	Mat dft_image, inversedft, enhanced, enhanced2, inversedft2, filter, matDest, matTemp, matEmpty, matTemp2, matTemp3;
 	int nOriWidth = pImage->m_matRaw.cols;
 	int nOriHeight = pImage->m_matRaw.rows;
 	matTemp = pImage->m_matRaw.clone();
@@ -435,11 +437,260 @@ void CIFFT::HighPassEnhance(CUniImage* pImage)
 	m_en.nBandPassReject = m_nBandPassReject;
 	m_en.strProc = m_strProc;
 
-	//pImage->m_matRaw.convertTo(src_float, CV_32FC2, 1.0 / 65535);
 	matEmpty.convertTo(src_float, CV_32FC2, 1.0 / 65535);
-	
+
 	cv::dft(src_float, dft_image, DFT_COMPLEX_OUTPUT);
 	shuffleDFT(dft_image);
+
+	nStart = GetTickCount();
+	int nSize = pBox->m_pUserProfile->m_ID.m_vIEnhance.size(), nIndex = 0;
+	for (int i = 0; i < nSize; i++)
+	{
+		if (pBox->m_pUserProfile->m_ID.m_vIEnhance[i]->IsProcExist(m_strProc) == TRUE) // To distingushi detector, need row, col size..
+			break;
+		nIndex++;
+	}
+
+	CIEnhanceFilter* ef = pBox->GetEnFilter(&m_en);
+	if (ef != NULL)
+	{
+		int nWaitCount = 0;
+		while (ef->m_bFilterCreating == TRUE) // prevent confliction between buildregister filter and this.
+		{
+			if (nWaitCount > 15)
+			{
+				break;
+			}
+			Sleep(100);
+			nWaitCount++;
+			strLog.Format(L"[Image Processing : Waiting Filter Creation for %s]", ef->m_strAlias);
+			UniTrace(strLog);
+		} // prevent confliction between buildregister filter and this.
+
+		strLog.Format(L"[Image Processing : Find filter has same condition made previously]");
+		UniTrace(strLog);
+		if (nIndex < pBox->m_pUserProfile->m_ID.m_vIEnhance.size())
+		{
+			if (pBox->m_pUserProfile->m_ID.m_vIEnhance[nIndex]->IsSameOption(m_en) == TRUE)
+			{
+				strLog.Format(L"[Image Processing : Found filter has same condition]");
+				UniTrace(strLog);
+				filter = ef->GetEnhanceFilter(m_en);
+			}
+			else
+			{
+				strLog.Format(L"[Image Processing : Cannot find filter has same condition]");
+				UniTrace(strLog);
+				// In case of True, need to save other options in CEnhanceDataSet.
+				filter = ef->SetEnhanceFilter(m_en, FALSE);
+			}
+		}
+		else
+		{
+			filter = ef->SetEnhanceFilter(m_en, FALSE);
+		}
+	}
+	else
+	{
+		AfxMessageBox(L"There is no default filter.");
+		return;
+		//filter = ef->SetEnhanceFilter(m_en, FALSE);
+	}
+	/////////////////////////////////////////////////////////////////
+	//CEnhanceDataSet en;
+	//en.strAlias = m_strAlias;
+	//en.strGridAlias = m_strGridAlias;
+	//_itow(25, en.strFreqStart.GetBuffer(0), 10);
+	//_itow(2, en.strFreqEnd.GetBuffer(0), 10);
+	//_itow(m_nGradient, en.strGradient.GetBuffer(0), 10);
+	//_itow(pImage->m_nOriWidth, en.strWidth.GetBuffer(0), 10);
+	//_itow(pImage->m_nOriHeight, en.strHeight.GetBuffer(0), 10);
+	//en.nBandPassReject = m_nBandPassReject;
+	//en.strProc = m_strProc;
+	//Mat filterBase = ef->SetEnhanceFilter(m_en, FALSE);
+	/////////////////////////////////////////////////////////////////
+	nEnd = GetTickCount();
+	strProcessingTime.Format(L"[Image Processing : Filter Creation Time] takes %d msec\n", nEnd - nStart);
+	UniTrace(strProcessingTime);
+
+	// To Analize Grid Removal Point.
+	//displayDFT(dft_image);
+
+	if (filter.empty() == TRUE)
+	{
+		//enhanced = dft_image.clone();
+		AfxMessageBox(L"Fail to create filter");
+		return;
+	}
+	else
+	{
+		// More Enhance
+		//multiply(dft_image, filter, enhanced2);
+		/////////////////////////////////////////////////////////////////////////////
+		if (dft_image.rows == filter.rows && dft_image.cols == filter.cols)
+		{
+
+			multiply(dft_image, filter, result);
+			cv::add(dft_image, result, enhanced);
+			///////////////////////////////////////////////////////////////
+			//multiply(dft_image, filter, result);
+
+			//int nCount = _tstoi(m_en.strGradient);
+			//for (int i = 0; i < nCount; i++)
+			//{
+			//	cv::add(dft_image, result, enhanced);
+			//	dft_image = enhanced;
+			//}
+			//enhanced = dft_image;
+			///*enhanced2 = result;*/
+			///////////////////////////////////////////////////////////////
+			//multiply(dft_image, filter, result);
+			//result1 = result.mul(_tstoi(m_en.strGradient));
+			//cv::add(dft_image, result1, enhanced);
+			////////////////////////////////
+			//multiply(dft_image, filterBase, resultBase);
+			//cv::add(dft_image, result, matTemp);
+			//cv::add(matTemp, result, matTemp2);
+			//cv::add(matTemp2, result, enhanced);
+			//////////////////////////////////////////////////
+			//multiply(dft_image, filter, result);
+			//int nCount = _tstoi(m_en.strGradient);
+			//for (int i = 0; i < nCount; i++)
+			//{
+			//	cv::add(dft_image, result, enhanced);
+			//	dft_image = enhanced;
+			//}
+			//enhanced = dft_image;
+		}
+		else
+			return;
+
+	}
+	//displayDFT(enhanced);
+
+	// Enhance 1
+	shuffleDFT(enhanced);
+	cv::idft(enhanced, inversedft, DFT_SCALE | DFT_REAL_OUTPUT);
+	inversedft.convertTo(inversedft, CV_16UC1, 65535);
+
+	// Enhance 2
+	//shuffleDFT(enhanced2);
+	//cv::idft(enhanced2, inversedft2, DFT_SCALE | DFT_REAL_OUTPUT);
+	//inversedft2.convertTo(inversedft2, CV_16UC1, 65535);
+	//cv::addWeighted(inversedft, 1, inversedft2, m_nFreqEnd, 0.0, inversedft);
+	/////////////////////////////////////////////////////////////////////////////
+
+	//////////////////////////////////////////////////////////////////////////////
+	//Block
+	nWidth = inversedft.cols, nHeight = inversedft.rows;
+	//int nLeft = 96;
+	//int nTop = 96;
+	//Rect rect( nLeft, nTop, nWidth - (192), nHeight - (192)); // left, top, width, height
+	int nLeft = 32;
+	int nTop = 32;
+	Rect rect(nLeft, nTop, nWidth - (64), nHeight - (64)); // left, top, width, height
+	Mat subImage = inversedft(rect);
+
+	subImage.copyTo(pImage->m_matRaw);
+
+	cv::resize(pImage->m_matRaw, pImage->m_matRaw, cv::Size(nOriWidth, nOriHeight), 0.0, 0.0, INTER_LANCZOS4);
+	//Block End
+	//////////////////////////////////////////////////////////////////////////////
+
+	// More Enhance
+	//Mat subImage2 = inversedft2(rect);
+
+	//subImage2.copyTo(matDest);
+
+	//cv::resize(matDest, matDest, cv::Size(nOriWidth, nOriHeight), 0.0, 0.0, INTER_LINEAR);
+
+	//cv::add(pImage->m_matRaw, matDest, pImage->m_matRaw);
+	/////////////////////////////////////////////////////////////////////////////
+}
+void CIFFT::HighPassEnhance2(CUniImage* pImage)
+{
+	CUniDataBox* pBox = CUniDataBox::GetInstance();
+	CString strProcessingTime, strLog;
+
+	Mat src_float, src_float2, result, resultBase, result1, result2;
+	Mat dft_image, dft_image2, inversedft, enhanced, enhanced2,inversedft2, filter, matDest, matTemp, matEmpty, matTemp2, matTemp3;
+	int nOriWidth = pImage->m_matRaw.cols;
+	int nOriHeight = pImage->m_matRaw.rows;
+	matTemp = pImage->m_matRaw.clone();
+	matEmpty = Mat::zeros(pImage->m_matRaw.rows, pImage->m_matRaw.cols, CV_16U);
+	///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+	UINT nStart = GetTickCount();
+	//cv::resize(matTemp, matTemp, cv::Size(matTemp.cols - (96 * 2), matTemp.rows - (96 * 2)),0.0, 0.0, INTER_LINEAR );
+	cv::resize(matTemp, matTemp, cv::Size(matTemp.cols - (32 * 2), matTemp.rows - (32 * 2)), 0.0, 0.0, INTER_LANCZOS4);
+	UINT nEnd = GetTickCount();
+
+	//int nWidth = matEmpty.cols - (96 * 2);
+	//int nHeight = matEmpty.rows - (96 * 2);
+	//Mat imROI = matEmpty(cv::Rect(96, 96, nWidth, nHeight));
+	int nWidth = matEmpty.cols - (32 * 2);
+	int nHeight = matEmpty.rows - (32 * 2);
+	Mat imROI = matEmpty(cv::Rect(32, 32, nWidth, nHeight));
+	///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+	cv::addWeighted(imROI, 1.0, matTemp, 1.0, 0.0, imROI);
+	matTemp.release();
+	//SetHighPassMargin(matEmpty); 
+	SetHighPassMargin(matEmpty, 32);
+
+	//CEnhanceDataSet en;
+	m_en.strAlias = m_strAlias;
+	m_en.strGridAlias = m_strGridAlias;
+	_itow(m_nFreqStart, m_en.strFreqStart.GetBuffer(0), 10);
+	_itow(m_nFreqEnd, m_en.strFreqEnd.GetBuffer(0), 10);
+	_itow(m_nGradient, m_en.strGradient.GetBuffer(0), 10);
+	_itow(pImage->m_nOriWidth, m_en.strWidth.GetBuffer(0), 10);
+	_itow(pImage->m_nOriHeight, m_en.strHeight.GetBuffer(0), 10);
+	m_en.nBandPassReject = m_nBandPassReject;
+	m_en.strProc = m_strProc;
+
+	matEmpty.convertTo(src_float, CV_32FC2, 1.0 / 65535);
+
+	int nSearchWindowSize = 3;
+	if (m_nGradient >= 3 && m_nGradient <= 4)
+	{
+		if (m_nGradient == 3) nSearchWindowSize = 5;
+		if (m_nGradient == 4)
+		{
+			nSearchWindowSize = 5;
+			medianBlur(matEmpty, matEmpty, 3);
+		}
+	}
+	if (m_nGradient >= 5 && m_nGradient <= 6)
+	{
+		if (m_nGradient == 5) nSearchWindowSize = 5;
+		if (m_nGradient == 6)
+		{
+			nSearchWindowSize = 5;
+			medianBlur(matEmpty, matEmpty, 3);
+		}
+		medianBlur(matEmpty, matEmpty, 5);
+	}
+	else if(m_nGradient > 5)
+	{
+		if (m_nGradient == 7) nSearchWindowSize = 5;
+		if (m_nGradient == 8)
+		{
+			medianBlur(matEmpty, matEmpty, 5);
+			nSearchWindowSize = 5;
+		}
+		medianBlur(matEmpty, matEmpty, 5);
+		medianBlur(matEmpty, matEmpty, 5);
+	}
+	
+	std::vector<float> h;
+	h.push_back(20);
+	fastNlMeansDenoising(matEmpty, matEmpty, h, 20, nSearchWindowSize, NORM_L1);
+
+	matEmpty.convertTo(src_float2, CV_32FC2, 1.0 / 65535);
+	
+	cv::dft(src_float, dft_image, DFT_COMPLEX_OUTPUT);
+	cv::dft(src_float2, dft_image2, DFT_COMPLEX_OUTPUT);
+	shuffleDFT(dft_image);
+	shuffleDFT(dft_image2);
 
 	nStart = GetTickCount();
 	int nSize = pBox->m_pUserProfile->m_ID.m_vIEnhance.size(), nIndex = 0;
@@ -529,7 +780,7 @@ void CIFFT::HighPassEnhance(CUniImage* pImage)
 		if (dft_image.rows == filter.rows && dft_image.cols == filter.cols)
 		{
 
-			multiply(dft_image, filter, result);
+			multiply(dft_image2, filter, result);
 			cv::add(dft_image, result, enhanced);
 			///////////////////////////////////////////////////////////////
 			//multiply(dft_image, filter, result);

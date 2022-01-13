@@ -17,7 +17,7 @@ public:
 	double m_dRescale[101];
 	//void LUT16(Mat& src, Mat& dest, Mat& table);
 	void LUT16(Mat& src, Mat& dest, unsigned short* usTable, int nMax = 0);
-
+	void Invert(Mat* matRaw, double dMin, double dMax);
 	virtual void Assign(const CImageProcessing& ip);
 };
 

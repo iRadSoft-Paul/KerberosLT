@@ -49,7 +49,7 @@ using namespace libxl;
 #define new DEBUG_NEW
 #endif
 
-CString g_strPackageBuildDate = L"2112"; // yymm
+CString g_strPackageBuildDate = L"2203"; // yymm
 
 DWORD  g_NowState;
 BOOL     g_bStop = FALSE;
@@ -424,7 +424,7 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	else
 	{
 		SetTimer(10001, 900000, NULL); // License Keep, check per 30min
-		//SetTimer(10001, 15000, NULL); // License Keep
+		//SetTimer(10001, 10000, NULL); // License Keep
 	}
 
 	dwThreadID = 0;

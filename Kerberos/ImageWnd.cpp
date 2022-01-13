@@ -1195,6 +1195,8 @@ BOOL CImageWnd::DrawImage(CPaintDC* pDC, CRect rtClient)
 									  9: nSrcHeight [in] The height, in pixels, of the source rectangle in the image.
 									  */
 		DrawEdge((CPaintDC*)&memDC, rtClient, m_bDrawEdge);
+		// Image Edge
+		DrawEdge((CPaintDC*)&memDC, rtDisplay, true);
 		DrawMouseLeave((CPaintDC*)&memDC, rtClient, m_bMouseLeave);
 		if (m_pUniImage->m_bSelected == TRUE)
 		{

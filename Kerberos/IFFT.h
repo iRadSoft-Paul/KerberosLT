@@ -29,7 +29,8 @@ public:
 	int m_nShiftLeft;
 
 	void GridRemove(CUniImage* pImage);
-	void HighPassEnhance(CUniImage* pImage);
+	void HighPassEnhance(CUniImage* pImage); 
+	void HighPassEnhance2(CUniImage* pImage);
 	void shuffleDFT(Mat& src);
 	void displayDFT(Mat& src);
 	Mat getEnhance(Size size, float fValueR, float fValueV); 

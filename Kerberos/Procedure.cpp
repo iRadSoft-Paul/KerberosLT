@@ -60,7 +60,10 @@ void CProcedure::Initialize()
 
 	pIP = new CIPixelTune;
 	m_pIPManager->AddIP(pIP);
-
+	// noise reduction
+	pIP = new CIAverageBlur;
+	m_pIPManager->AddIP(pIP);
+	//
 //	pIP = new CIBilateral;
 //	m_pIPManager->AddIP(pIP);
 	pIP = new CIDRC;
@@ -86,8 +89,9 @@ void CProcedure::Initialize()
 	pIP = new CIMSE;
 	m_pIPManager->AddIP(pIP);
 
-	pIP = new CIAverageBlur;
-	m_pIPManager->AddIP(pIP);
+	//noise reduction
+	//pIP = new CIAverageBlur;
+	//m_pIPManager->AddIP(pIP);
 
 	pIP = new CICLAHE;
 	m_pIPManager->AddIP(pIP);

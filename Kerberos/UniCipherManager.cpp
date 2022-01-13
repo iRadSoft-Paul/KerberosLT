@@ -1235,7 +1235,7 @@ BOOL CUniCipherManager::CheckLicenseVersionCompatible()
 	nTempYear += 1; // Basic Maintenance Year in Korea.
 
 	nTempMonth = _tstoi(strLicenseExpiredMonth);
-	nTempMonth += 3; // Margin
+	nTempMonth += 12; // Margin
 
 	if (nTempMonth > 12)
 	{

@@ -40,14 +40,26 @@ void CIAverageBlur::Run(CUniImage* pImage)
 			//cv::add(pImage->m_matRaw, matDest2, pImage->m_matRaw);
 			//matDest.release();
 			//matDest2.release();
+			
+			//////////////////////////////////////////////////
+			// Denosing
+			std::vector<float> h;
+			h.push_back(m_nBoxSize * 1);
+			fastNlMeansDenoising(pImage->m_matRaw, matDest, h, 15, 5, NORM_L1);
+			//////////////////////////////////////////////////
+			// Median
+			//int nMedian = 1 + (m_nBoxSize * 2); // 3, 5, 7, 9, 11
+			//medianBlur(pImage->m_matRaw, matDest, nMedian);
+			//////////////////////////////////////////////////
 			//Gaussian
-			cv::Size cvSize;
+			//cv::Size cvSize;
 
-			int nGaussianBox = 1 + (m_nBoxSize * 2); // 3, 5, 7, 9, 11
+			//int nGaussianBox = 1 + (m_nBoxSize * 2); // 3, 5, 7, 9, 11
 
-			cvSize.width = nGaussianBox;
-			cvSize.height = cvSize.width;
-			GaussianBlur(pImage->m_matRaw, matDest, cvSize, 2);
+			//cvSize.width = nGaussianBox;
+			//cvSize.height = cvSize.width;
+			//GaussianBlur(pImage->m_matRaw, matDest, cvSize, 2);
+			//////////////////////////////////////////////////
 			pImage->m_matRaw = matDest;
 			matDest.release();
 		}

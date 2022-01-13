@@ -265,9 +265,27 @@ void CILookupTable::CalSigmoid(double dSigmoidEndPt, double dX0)
 
 		m_pLookupTarget[i] = (dValue);
 	}
-
-
+	////////////////////////////////////////////////////////
+	//// Test at 211111 Paul.
+	//for (int i = 0; i < m_nLookupLength; i++)
+	//{
+	//	double dValL = i;
+	//	double dValY = m_pLookupTarget[i];
+	//	if (i < m_nLookupLength / 2)
+	//	{
+	//		double dValYN = dValL - dValY;
+	//		double temp = m_pLookupTarget[i];
+	//		m_pLookupTarget[i] = temp + dValYN;
+	//	}
+	//	else
+	//	{
+	//		double dValYN = dValL - dValY;
+	//		double temp = m_pLookupTarget[i];
+	//		m_pLookupTarget[i] = temp - dValYN;
+	//	}
+	//}//////////////////////////////////////////////////////
 }
+
 void CILookupTable::CalSigmoidExpand(double dSigmoidEndPt, double dX0)
 {
 	double dValue = 0, dL = dSigmoidEndPt * 2, dK = 1 + (m_dGradiant*0.02);

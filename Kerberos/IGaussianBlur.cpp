@@ -30,6 +30,7 @@ void CIGaussianBlur::Run(CUniImage* pImage)
 	{
 		if (pImage != NULL && (pImage->m_matRaw.rows > 0 && pImage->m_matRaw.cols > 0))
 		{
+			//fastNlMeansDenoising(pImage->m_matRaw, matDest, 10, 7, 21);
 			cvSize.width = m_nKSizeGaussian * 2;
 			cvSize.height = cvSize.width;
 			GaussianBlur(pImage->m_matRaw, matDest, cvSize, m_dSigma);
