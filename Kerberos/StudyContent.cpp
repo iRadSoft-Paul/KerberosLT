@@ -83,6 +83,7 @@ CStudyContent& CStudyContent::operator = (const CStudyContent& sc)
 
 	m_strProcedureCode = sc.m_strProcedureCode;
 	m_strDestination = sc.m_strDestination;
+	m_strScheduledStation = sc.m_strScheduledStation;
 
 	return *this;
 }
@@ -214,6 +215,9 @@ CString CStudyContent::GetStudyContent(int nID)
 		break;
 	case DESTINATION:
 		strReturn = m_strDestination;
+		break;
+	case SCHEDULED_STATION:
+		strReturn = m_strScheduledStation;
 		break;
 	default:
 		break;

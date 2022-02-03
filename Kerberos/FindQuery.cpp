@@ -501,6 +501,9 @@ void CFindQuery::QueryMWL(CString strQueryDir, CString strResultDir)
 				dItem->findAndGetOFString(DCM_RequestedProcedureDescription, value);
 				pStudy->m_StudyContent.m_strStudyDesc = CheckSpecificCharactor(value);
 			}
+			
+			dItem->findAndGetOFString(DCM_ScheduledStationAETitle, value);
+			pStudy->m_StudyContent.m_strScheduledStation = CheckSpecificCharactor(value);
 
 			dSet->findAndGetOFString(DCM_StudyInstanceUID, value);
 			pStudy->m_StudyContent.m_strStudyInstanceUID = value.c_str();

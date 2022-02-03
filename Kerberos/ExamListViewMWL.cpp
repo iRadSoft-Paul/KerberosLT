@@ -39,7 +39,7 @@ CExamListViewMWL::CExamListViewMWL()
 {
 	m_pWorklistFrame = NULL;
 	m_bInitialUpdated = FALSE;
-	m_nUseAttNum = 11;
+	m_nUseAttNum = 12;
 	m_nCurSelectedStudyKey = -1;
 	for (int i = 0; i < MAX_ATT; i++)
 		m_nStudyAttributeOrder[i] = 0;
@@ -169,6 +169,7 @@ void CExamListViewMWL::OnInitialUpdate()
 		//m_pUniAttManager->SetAttributeUse(STUDY_SERIES_COUNT, TRUE);
 		//m_pUniAttManager->SetAttributeUse(STUDY_IMAGE_COUNT, TRUE);
 		m_pUniAttManager->SetAttributeUse(STUDY_DESCRIPTION, TRUE);
+		m_pUniAttManager->SetAttributeUse(SCHEDULED_STATION, TRUE);
 		//		m_pUniAttManager->SetAttributeUse(STUDY_INSTANCE_UID, TRUE);
 		//		m_pUniAttManager->SetAttributeUse(INSTITUTION_NAME, TRUE);
 
@@ -186,6 +187,7 @@ void CExamListViewMWL::OnInitialUpdate()
 		//m_nStudyAttributeOrder[11] = STUDY_SERIES_COUNT;
 		//m_nStudyAttributeOrder[12] = STUDY_IMAGE_COUNT;
 		m_nStudyAttributeOrder[10] = STUDY_DESCRIPTION;
+		m_nStudyAttributeOrder[11] = SCHEDULED_STATION;
 		//		m_nStudyAttributeOrder[14] = STUDY_INSTANCE_UID;
 		//		m_nStudyAttributeOrder[15] = INSTITUTION_NAME;
 	}

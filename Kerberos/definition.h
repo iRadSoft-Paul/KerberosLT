@@ -75,7 +75,7 @@
 #define COMMENTS			1050
 #define PROC_CODE			1051
 #define DESTINATION			1052
-
+#define SCHEDULED_STATION	1053
 
 // Series
 #define SERIES_INSTANCE_UID	1060

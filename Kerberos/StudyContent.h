@@ -58,6 +58,8 @@ public:
 	CString m_strProcedureCode;
 	CString m_strDestination;
 
+	CString m_strScheduledStation;
+
 	CString GetStudyContent(int nID);
 	CStudyContent& operator=(const CStudyContent& sc);
 	void Clean();

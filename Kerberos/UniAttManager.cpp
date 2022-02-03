@@ -228,6 +228,10 @@ BOOL CUniAttManager::Initialize()
 	pAtt = CreateAttribute(DESTINATION, _T("Destination"), _T("destination"), 70, FALSE);
 	if (pAtt != NULL) m_pAttList->AddTail((CObject*)pAtt);
 
+
+	pAtt = NULL;
+	pAtt = CreateAttribute(SCHEDULED_STATION, _T("Station"), _T("station"), 70, FALSE);
+	if (pAtt != NULL) m_pAttList->AddTail((CObject*)pAtt);
 	/*
 	pAtt = NULL;
 	pAtt = CreateAttribute(INSTANCE_NO, _T("Instance NO"), _T("image_no"), TRUE);
