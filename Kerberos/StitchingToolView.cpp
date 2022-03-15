@@ -250,6 +250,13 @@ void CStitchingToolView::OnPaint()
 	dc.Rectangle(&rt);
 	dc.SelectObject(poldbrush);
 	dc.SelectObject(poldpen);
+
+	CRect rtBtn;
+	m_btnStTop.GetClientRect(&rtBtn);
+	m_btnStUp.GetClientRect(&rtBtn);
+	m_btnStFit.GetClientRect(&rtBtn);
+	m_btnStPreview.GetClientRect(&rtBtn);
+
 }
 
 
@@ -575,6 +582,13 @@ void CStitchingToolView::Initialize()
 	m_ckShowGuide.SetCheck(BST_CHECKED);
 	m_ckClear.SetCheck(BST_UNCHECKED);
 	m_ckSoft.SetCheck(BST_UNCHECKED);
+
+	CRect rtBtn;
+	m_btnStTop.GetClientRect(&rtBtn);
+	m_btnStUp.GetClientRect(&rtBtn);
+	m_btnStFit.GetClientRect(&rtBtn);
+	m_btnStPreview.GetClientRect(&rtBtn);
+	
 
 	m_cbStTrans.SetCurSel(0);
 	m_dTrans = 100.0;

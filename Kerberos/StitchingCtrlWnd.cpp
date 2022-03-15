@@ -310,19 +310,23 @@ void CStitchingCtrlWnd::OnMouseMove(UINT nFlags, CPoint point)
 
 		CPoint ptMove = point - m_ptMoveBase;
 
-		double dZoom = m_dZoomClinet * m_pStMan->m_pStitchingResult->m_dZoomRate;
-		double dMoveX = ptMove.x * dZoom;
-		double dMoveY = ptMove.y * dZoom;
+		if (m_pStMan != nullptr && m_pStMan->m_pStitchingResult != nullptr)
+		{
+			double dZoom = m_dZoomClinet * m_pStMan->m_pStitchingResult->m_dZoomRate;
+			double dMoveX = ptMove.x * dZoom;
+			double dMoveY = ptMove.y * dZoom;
 
-		m_ptMoveBase = point;
+			m_ptMoveBase = point;
 
-		nMoveX = dMoveX; nMoveY = dMoveY;
-		//m_ptPan = ptMove + m_ptPanPrev;
+			nMoveX = dMoveX; nMoveY = dMoveY;
+			//m_ptPan = ptMove + m_ptPanPrev;
 
-		m_pStMan->MoveStitchingObject(nIndex, nMoveX, 0);
-		m_pStMan->MoveStitchingObject(nIndex, 0, nMoveY);
+			m_pStMan->MoveStitchingObject(nIndex, nMoveX, 0);
+			m_pStMan->MoveStitchingObject(nIndex, 0, nMoveY);
 
-		Invalidate(FALSE);
+			Invalidate(FALSE);
+		}
+
 		//m_pStWnd->m_pStOverviewWnd->Invalidate(FALSE);
 	}
 	CWnd::OnMouseMove(nFlags, point);
