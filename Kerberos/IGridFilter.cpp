@@ -275,9 +275,10 @@ BOOL CIGridUnitManager::CreateGridUnitReverse(int nDist, int nGradient, int nX, 
 		if (nX == 0 && nY == 0) // Default
 		{
 			CIGridUnit* pUnit = new CIGridUnit;
-			pUnit->m_nDist = nDist;
 
+			pUnit->m_nDist = nDist;
 			double dScale = 3000 / ((double)nDist);
+			//double dScale = 2200 / ((double)nDist);
 			pUnit->m_nWidth = nDist * dScale;
 			pUnit->m_nHeight = nDist * dScale;
 			pUnit->m_nGradient = nGradient;

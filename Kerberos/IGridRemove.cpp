@@ -651,6 +651,7 @@ Mat CIGridRemove::getGridFilterDefault(Size size)
 	pUnitBase->m_matGridUnit;
 
 	cv::Rect rtLeftBase(center.x - (1500), center.y - pUnitBase->m_nHeight / 2, pUnitBase->m_nWidth, pUnitBase->m_nHeight);
+	//cv::Rect rtLeftBase(center.x - (1100), center.y - pUnitBase->m_nHeight / 2, pUnitBase->m_nWidth, pUnitBase->m_nHeight);
 
 	Mat matROILeftBase(filter, rtLeftBase);
 	pUnitBase->m_matGridUnit.copyTo(matROILeftBase);
@@ -671,6 +672,7 @@ Mat CIGridRemove::getGridFilter103(Size size)
 	pUnitBase->m_matGridUnit;
 
 	cv::Rect rtLeftBase(center.x - (1500), center.y - pUnitBase->m_nHeight / 2, pUnitBase->m_nWidth, pUnitBase->m_nHeight);
+	//cv::Rect rtLeftBase(center.x - (1100), center.y - pUnitBase->m_nHeight / 2, pUnitBase->m_nWidth, pUnitBase->m_nHeight);
 
 	Mat matROILeftBase(filter, rtLeftBase);
 	pUnitBase->m_matGridUnit.copyTo(matROILeftBase);
@@ -691,6 +693,7 @@ Mat CIGridRemove::getGridFilter85(Size size)
 	pUnitBase->m_matGridUnit;
 
 	cv::Rect rtLeftBase(center.x - (1500), center.y - pUnitBase->m_nHeight / 2, pUnitBase->m_nWidth, pUnitBase->m_nHeight);
+	//cv::Rect rtLeftBase(center.x - (1100), center.y - pUnitBase->m_nHeight / 2, pUnitBase->m_nWidth, pUnitBase->m_nHeight);
 
 	Mat matROILeftBase(filter, rtLeftBase);
 	pUnitBase->m_matGridUnit.copyTo(matROILeftBase);
@@ -710,6 +713,7 @@ Mat CIGridRemove::getGridFilter85Rough(Size size)
 	pUnitBase->m_matGridUnit;
 
 	cv::Rect rtLeftBase(center.x - (1500), center.y - pUnitBase->m_nHeight / 2, pUnitBase->m_nWidth, pUnitBase->m_nHeight);
+	//cv::Rect rtLeftBase(center.x - (1100), center.y - pUnitBase->m_nHeight / 2, pUnitBase->m_nWidth, pUnitBase->m_nHeight);
 
 	Mat matROILeftBase(filter, rtLeftBase);
 	pUnitBase->m_matGridUnit.copyTo(matROILeftBase);
