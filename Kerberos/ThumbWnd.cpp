@@ -27,7 +27,7 @@ CThumbWnd::CThumbWnd()
 {
 	m_nRow = 1;
 	m_nCol = 15;
-	m_nDefaultThumbWndNo = 15;
+	m_nDefaultThumbWndNo = 30;
 	m_bInitialized = FALSE;
 	m_nScrollbarHeight = 15;
 	m_pUniImageManager = NULL;
