@@ -72,6 +72,7 @@ public:
 	BOOL EditInfo(BOOL bPermanent = FALSE);
 	CSearchViewMWL* GetSearchV();
 	CStudyWnd* GetStudyWndInCurPatient(BOOL bFirst = TRUE);
+	void CorrectStudyDttm(CStudy* pStudy);
 #ifdef AFX_DESIGN_TIME
 	enum { IDD = IDD_EXAMLIST_VIEW_MWL };
 #endif

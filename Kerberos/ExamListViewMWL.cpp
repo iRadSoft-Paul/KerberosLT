@@ -615,6 +615,7 @@ BOOL CExamListViewMWL::CheckSelectedExam()
 	EndWaitCursor();
 	return TRUE;
 }
+
 CStudyWnd* CExamListViewMWL::GetStudyWndInCurPatient(BOOL bFirst)
 {
 	CUniDataBox* pBox = NULL;
@@ -724,6 +725,8 @@ CStudy* CExamListViewMWL::BuildStudy(CStudy* pStudy)
 	pFBM->GetProcedureLinkedSPC(nSPCKey, proc);
 	
 	UniTrace(L"CExamListViewMWL::BuildStudy - GetProcedureLinkedSPC.\n");
+
+	//CorrectStudyDttm(pStudy);
 
 	int nSeriesNum =proc.size();
 	if (nSeriesNum > 0)
@@ -855,7 +858,24 @@ void CExamListViewMWL::OnReportItemDBClick(NMHDR * pNotifyStruct, LRESULT * resu
 		CheckSelectedExam();
 	}
 }
+void CExamListViewMWL::CorrectStudyDttm(CStudy* pStudy)
+{
+	COleDateTime oleDateTime;
+	oleDateTime = COleDateTime::GetCurrentTime();
 
+	CString strStudyDttm, strTemp, strCurDttm, strTemp2;
+	strStudyDttm = pStudy->m_StudyContent.m_strStudyDttm;
+	strTemp = strStudyDttm.Left(10);
+	strTemp = strTemp.Right(2);
+
+	strCurDttm.Format(L"%04d-%02d-%02d", oleDateTime.GetYear(), oleDateTime.GetMonth(), oleDateTime.GetDay());
+	strTemp2 = strCurDttm.Right(2);
+	if (strTemp != strTemp2)
+	{
+		strStudyDttm.Format(_T("%04d-%02d-%02d %02d:%02d:%02d"), oleDateTime.GetYear(), oleDateTime.GetMonth(), oleDateTime.GetDay(), oleDateTime.GetHour(), oleDateTime.GetMinute(), oleDateTime.GetSecond());
+		pStudy->m_StudyContent.m_strStudyDttm = strStudyDttm;
+	}
+}
 XTPReportLineStyle CExamListViewMWL::GetReportLineStyle(int nStyle)
 {
 	switch (nStyle)
