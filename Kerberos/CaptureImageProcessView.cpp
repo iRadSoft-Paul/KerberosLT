@@ -580,6 +580,11 @@ void CCaptureImageProcessView::OnInitialUpdate()
 	//	if (nIndex  > -1)
 	//		m_cbFreqEnhance.SetCurSel(nIndex);
 	//}
+	CRect rtBtn;
+	m_btnApply.GetClientRect(&rtBtn);
+	m_btnLoad.GetClientRect(&rtBtn);
+	m_btnSave.GetClientRect(&rtBtn);
+
 	m_toolTip.Activate(TRUE);
 	m_ckIPMode.ShowWindow(SW_HIDE);
 	m_stMedian.ShowWindow(SW_HIDE);

@@ -77,5 +77,6 @@ void CCaptureControlFrame::OnSize(UINT nType, int cx, int cy)
 		CRect rect;
 		GetClientRect(&rect);
 		m_pProcessView->MoveWindow(rect);
+		
 	}
 }
