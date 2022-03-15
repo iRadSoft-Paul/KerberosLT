@@ -247,6 +247,7 @@ void CIPixelTune::Run(CUniImage* pImage)
 									pImage->m_AnnotManager.ClearSelection();
 								}
 							}
+							break; // block several setting apply 220218 by paul
 						}
 					}
 				}
