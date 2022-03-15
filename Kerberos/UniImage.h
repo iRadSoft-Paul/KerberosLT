@@ -246,7 +246,7 @@ public:
 	BOOL m_bCrop; // for recal display rect after crop.
 
 	int m_nMaxValue, m_nMinValue;
-
+	int m_nAveBright;
 	CIHistogram* m_pHist;
 	BOOL m_bLoadFromDCM;
 	

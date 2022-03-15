@@ -130,7 +130,9 @@ void CCaptureControlView::OnInitialUpdate()
 	m_btnReady.SetFont(&m_FontUnit);
 	m_btnShot.SetFont(&m_FontUnit);
 
-
+	CRect rt;
+	m_btnReady.GetClientRect(&rt);
+	m_btnShot.GetClientRect(&rt);
 	m_edKV.SetFont(&m_FontDigit);
 	m_edMA.SetFont(&m_FontDigit);
 	m_edMAS.SetFont(&m_FontDigit);

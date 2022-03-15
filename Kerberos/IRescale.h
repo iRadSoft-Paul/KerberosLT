@@ -14,6 +14,7 @@ public:
 	int m_nRescalePoint;
 	int m_nMask;
 	int m_bMask;
+	__int64 GetCDF(CUniImage* pImage);
 	double m_dRescale[101];
 	//void LUT16(Mat& src, Mat& dest, Mat& table);
 	void LUT16(Mat& src, Mat& dest, unsigned short* usTable, int nMax = 0);

@@ -31,15 +31,62 @@ void CIRescale::Clean()
 {
 
 }
+__int64 CIRescale::GetCDF(CUniImage* pImage)
+{
+	Mat matDest;
+	double dRescale = 1.0, dDepth = pImage->m_nMaxValue;
+	if (pImage != NULL && (pImage->m_matRaw.rows > 0 && pImage->m_matRaw.cols > 0))
+	{
+		Mat table(1, dDepth, CV_16U);
+		double dMin = 0.0;
+		double dMax = 0.0;
+		// 1. Inverse & check min/max
+		minMaxLoc(pImage->m_matRaw, &dMin, &dMax);
+		dDepth = dMax;
 
+		unsigned short* usTable = new unsigned short[dDepth];
+		memset(usTable, 32766, sizeof(unsigned short)* dDepth);
+		for (int i = 0; i < dDepth; ++i)
+		{
+			usTable[i] = saturate_cast<unsigned short> (pow(i / dDepth, 30)*dDepth);
+		}
+		matDest.create(pImage->m_matRaw.rows, pImage->m_matRaw.cols, CV_16U);
+		LUT16(pImage->m_matRaw, matDest, usTable, dDepth - 1);
+
+		int nWidth = pImage->m_matRaw.cols / 4;
+		int nHeight = pImage->m_matRaw.rows / 4;
+
+		cv::resize(matDest, matDest, cv::Size(nWidth, nHeight), 0.0, 0.0, INTER_NEAREST);
+
+		unsigned char* pData = matDest.data;
+
+		__int64 nSum = 0, nCount = 0, nSize = nWidth* nHeight;
+		for (int i = 0; i < nSize; i++)
+		{
+			unsigned short block = 0;
+			memcpy(&block, &pData[i * 2], 2);
+			if (block > 100)
+			{
+				nCount++;
+				nSum += block;
+			}
+		}
+		int nAve = nSum / nCount;
+		pImage->m_nAveBright = nAve;
+	}
+
+	return 0;
+}
 void CIRescale::Run(CUniImage* pImage)
 {
-	Mat matDest, matDest2, matDest3, matDest4, matDest5;
+	Mat matDest, matDest2, matDest3, matDest4, matDest5, matDestBright;
 	double dRescale = 1.0, dDepth = pImage->m_nMaxValue;
 	if (m_bUse == TRUE)
 	{
 		if (pImage != NULL && (pImage->m_matRaw.rows > 0 && pImage->m_matRaw.cols > 0))
 		{
+			//GetCDF(pImage);
+
 			Mat table(1, dDepth, CV_16U);
 			double dMin = 0.0;
 			double dMax = 0.0;
@@ -95,8 +142,10 @@ void CIRescale::Run(CUniImage* pImage)
 				matDest3.create(pImage->m_matRaw.rows, pImage->m_matRaw.cols, CV_16U);
 				matDest4.create(pImage->m_matRaw.rows, pImage->m_matRaw.cols, CV_16U);
 				matDest5.create(pImage->m_matRaw.rows, pImage->m_matRaw.cols, CV_16U);
+
 				//LUT16(pImage->m_matRaw, matDest, table);
 				LUT16(pImage->m_matRaw, matDest, usTable, dDepth - 1);
+
 				if (m_nMask >= 20)
 				{
 					LUT16(pImage->m_matRaw, matDest2, usTable2, dDepth - 1);

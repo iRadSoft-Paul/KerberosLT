@@ -139,6 +139,7 @@ CUniImage::CUniImage()
 	m_bImageDeleted = FALSE;
 	m_nAutoMarkingPos = 0;
 	m_bCropType = 0;
+	m_nAveBright = 0;
 }
 
 CUniImage::~CUniImage()
@@ -725,6 +726,7 @@ CUniImage& CUniImage::operator = (CUniImage& image)
 	this->m_nFitOffsetY = image.m_nFitOffsetY;
 	this->m_bImageSent = image.m_bImageSent;
 	this->m_bImageDeleted = image.m_bImageDeleted;
+	this->m_nAveBright = image.m_nAveBright;
 	int nSize = image.m_vImgHist.size();
 	for (int i = 0; i < nSize; i++)
 		this->m_vImgHist.push_back(image.m_vImgHist[i]);
