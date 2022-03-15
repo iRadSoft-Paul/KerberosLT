@@ -411,20 +411,20 @@ void CIFFT::HighPassEnhance(CUniImage* pImage)
 	///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	UINT nStart = GetTickCount();
 	//cv::resize(matTemp, matTemp, cv::Size(matTemp.cols - (96 * 2), matTemp.rows - (96 * 2)),0.0, 0.0, INTER_LINEAR );
-	cv::resize(matTemp, matTemp, cv::Size(matTemp.cols - (32 * 2), matTemp.rows - (32 * 2)), 0.0, 0.0, INTER_LANCZOS4);
+	cv::resize(matTemp, matTemp, cv::Size(matTemp.cols - (24 * 2), matTemp.rows - (24 * 2)), 0.0, 0.0, INTER_LANCZOS4);
 	UINT nEnd = GetTickCount();
 
 	//int nWidth = matEmpty.cols - (96 * 2);
 	//int nHeight = matEmpty.rows - (96 * 2);
 	//Mat imROI = matEmpty(cv::Rect(96, 96, nWidth, nHeight));
-	int nWidth = matEmpty.cols - (32 * 2);
-	int nHeight = matEmpty.rows - (32 * 2);
-	Mat imROI = matEmpty(cv::Rect(32, 32, nWidth, nHeight));
+	int nWidth = matEmpty.cols - (24 * 2);
+	int nHeight = matEmpty.rows - (24 * 2);
+	Mat imROI = matEmpty(cv::Rect(24, 24, nWidth, nHeight));
 	///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	cv::addWeighted(imROI, 1.0, matTemp, 1.0, 0.0, imROI);
 	matTemp.release();
 	//SetHighPassMargin(matEmpty); 
-	SetHighPassMargin(matEmpty, 32);
+	SetHighPassMargin(matEmpty, 24);
 
 	//CEnhanceDataSet en;
 	m_en.strAlias = m_strAlias;
@@ -586,9 +586,9 @@ void CIFFT::HighPassEnhance(CUniImage* pImage)
 	//int nLeft = 96;
 	//int nTop = 96;
 	//Rect rect( nLeft, nTop, nWidth - (192), nHeight - (192)); // left, top, width, height
-	int nLeft = 32;
-	int nTop = 32;
-	Rect rect(nLeft, nTop, nWidth - (64), nHeight - (64)); // left, top, width, height
+	int nLeft = 24;
+	int nTop = 24;
+	Rect rect(nLeft, nTop, nWidth - (48), nHeight - (48)); // left, top, width, height
 	Mat subImage = inversedft(rect);
 
 	subImage.copyTo(pImage->m_matRaw);
@@ -621,20 +621,20 @@ void CIFFT::HighPassEnhance2(CUniImage* pImage)
 	///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	UINT nStart = GetTickCount();
 	//cv::resize(matTemp, matTemp, cv::Size(matTemp.cols - (96 * 2), matTemp.rows - (96 * 2)),0.0, 0.0, INTER_LINEAR );
-	cv::resize(matTemp, matTemp, cv::Size(matTemp.cols - (32 * 2), matTemp.rows - (32 * 2)), 0.0, 0.0, INTER_LANCZOS4);
+	cv::resize(matTemp, matTemp, cv::Size(matTemp.cols - (24 * 2), matTemp.rows - (24 * 2)), 0.0, 0.0, INTER_LANCZOS4);
 	UINT nEnd = GetTickCount();
 
 	//int nWidth = matEmpty.cols - (96 * 2);
 	//int nHeight = matEmpty.rows - (96 * 2);
 	//Mat imROI = matEmpty(cv::Rect(96, 96, nWidth, nHeight));
-	int nWidth = matEmpty.cols - (32 * 2);
-	int nHeight = matEmpty.rows - (32 * 2);
-	Mat imROI = matEmpty(cv::Rect(32, 32, nWidth, nHeight));
+	int nWidth = matEmpty.cols - (24 * 2);
+	int nHeight = matEmpty.rows - (24 * 2);
+	Mat imROI = matEmpty(cv::Rect(24, 24, nWidth, nHeight));
 	///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	cv::addWeighted(imROI, 1.0, matTemp, 1.0, 0.0, imROI);
 	matTemp.release();
 	//SetHighPassMargin(matEmpty); 
-	SetHighPassMargin(matEmpty, 32);
+	SetHighPassMargin(matEmpty, 24);
 
 	//CEnhanceDataSet en;
 	m_en.strAlias = m_strAlias;
@@ -764,7 +764,7 @@ void CIFFT::HighPassEnhance2(CUniImage* pImage)
 	UniTrace(strProcessingTime);
 
 	// To Analize Grid Removal Point.
-	//displayDFT(dft_image);
+	//displayDFT(dft_image2);
 
 	if (filter.empty() == TRUE)
 	{
@@ -782,6 +782,7 @@ void CIFFT::HighPassEnhance2(CUniImage* pImage)
 
 			multiply(dft_image2, filter, result);
 			cv::add(dft_image, result, enhanced);
+			//multiply(dft_image2, filter, enhanced);
 			///////////////////////////////////////////////////////////////
 			//multiply(dft_image, filter, result);
 
@@ -836,9 +837,9 @@ void CIFFT::HighPassEnhance2(CUniImage* pImage)
 	//int nLeft = 96;
 	//int nTop = 96;
 	//Rect rect( nLeft, nTop, nWidth - (192), nHeight - (192)); // left, top, width, height
-	int nLeft = 32;
-	int nTop = 32;
-	Rect rect(nLeft, nTop, nWidth - (64), nHeight - (64)); // left, top, width, height
+	int nLeft = 24;
+	int nTop = 24;
+	Rect rect(nLeft, nTop, nWidth - (48), nHeight - (48)); // left, top, width, height
 	Mat subImage = inversedft(rect);
 
 	subImage.copyTo(pImage->m_matRaw);
