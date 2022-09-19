@@ -1,6 +1,5 @@
 #include "stdafx.h"
 #include "Dlib_Intf.h"
-
 #if !defined(DLIB_IMPLICIT_LINKING) && !defined(DLIB_EXPORT)
 static void iErrorMsg(const TCHAR *AMsg, int AErrCode)
 {
@@ -49,7 +48,7 @@ BOOL DLib_MapDLL(const TCHAR *ADllFName, tDlib_InterfaceRec *AIntfRec)
 	if (!iGetPA(AIntfRec->rHDLL, _T("dGetIPAddr"), (FARPROC*)&AIntfRec->dGetIPAddr))
 		goto labLeave;
 	if (!iGetPA(AIntfRec->rHDLL, _T("dSetIPAddr"), (FARPROC*)&AIntfRec->dSetIPAddr))
-		goto labLeave;	
+		goto labLeave;
 	if (!iGetPA(AIntfRec->rHDLL, _T("dSetCalibDir"), (FARPROC*)&AIntfRec->dSetCalibDir))
 		goto labLeave;
 	if (!iGetPA(AIntfRec->rHDLL, _T("dGetCalibDir"), (FARPROC*)&AIntfRec->dGetCalibDir))
@@ -88,11 +87,15 @@ BOOL DLib_MapDLL(const TCHAR *ADllFName, tDlib_InterfaceRec *AIntfRec)
 		goto labLeave;
 	if (!iGetPA(AIntfRec->rHDLL, _T("dGetPingStatus"), (FARPROC*)&AIntfRec->dGetPingStatus))
 		goto labLeave;
+	if (!iGetPA(AIntfRec->rHDLL, _T("dGetDark"), (FARPROC*)&AIntfRec->dGetDark))
+		goto labLeave;
 	if (!iGetPA(AIntfRec->rHDLL, _T("dGetImage"), (FARPROC*)&AIntfRec->dGetImage))
-		goto labLeave;	
+		goto labLeave;
 	if (!iGetPA(AIntfRec->rHDLL, _T("dEditIniFile"), (FARPROC*)&AIntfRec->dEditIniFile))
 		goto labLeave;
 	if (!iGetPA(AIntfRec->rHDLL, _T("dChangeDetector"), (FARPROC*)&AIntfRec->dChangeDetector))
+		goto labLeave;
+	if (!iGetPA(AIntfRec->rHDLL, _T("dGetInfo"), (FARPROC*)&AIntfRec->dGetInfo))
 		goto labLeave;
 	// success
 	qOk = TRUE;

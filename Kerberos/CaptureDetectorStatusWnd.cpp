@@ -554,6 +554,7 @@ void CCaptureDetectorStatusWnd::HADControl()
 	}
 	SetCursor(LoadCursor(NULL, IDC_ARROW));
 }
+
 void CCaptureDetectorStatusWnd::RAYControl()
 {
 	((CCaptureStatusWnd*)m_pParent)->SetActive(m_nCreateIndex);

@@ -1,6 +1,6 @@
 //{{NO_DEPENDENCIES}}
-// Microsoft Visual C++에서 생성한 포함 파일입니다.
-// Kerberos.rc에서 사용되고 있습니다.
+// Microsoft Visual C++ generated include file.
+// Used by Kerberos.rc
 //
 #define IDIMPORT_PROC_CODE              3
 #define IDD_ABOUTBOX                    100

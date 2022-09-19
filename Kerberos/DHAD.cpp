@@ -894,7 +894,7 @@ BOOL CDHAD::GetCalibratedImage()
 	CalibFlag |= AF_OfsCorrection;
 	CalibFlag |= AF_GainCorrection;
 	CalibFlag |= AF_BPCorrection;
-	CalibFlag |= AF_SatuationMap;
+	CalibFlag |= AF_SaturationMap;
 	//Calibration
 	CUniDataBox* pBox = CUniDataBox::GetInstance();
 	pBox->GetDlibInterface()->dPreprocessing(CalibFlag, aUserCBP_Preprocessing, this, &(m_CurrentParam->CalPar), FrameBuf);
@@ -1286,7 +1286,7 @@ int CDHADManager::BuildParam(tXasParam * param, CDHAD* pHAD, int Count)
 	param->OfsCorection = 1;
 	param->GainCorrection = 1;
 	param->BPCorrection = 1;
-	param->SatuationMap = 0;
+	param->SaturationMap = 0;
 	param->Crop = 0;
 
 	swprintf_s(param->Acq_ExPath_FrameSrc, L"%s", (LPCTSTR)path);
@@ -1534,7 +1534,7 @@ BOOL CDHADManager::GetCalibratedImage()
 	CalibFlag |= AF_OfsCorrection;
 	CalibFlag |= AF_GainCorrection;
 	CalibFlag |= AF_BPCorrection;
-	CalibFlag |= AF_SatuationMap;
+	CalibFlag |= AF_SaturationMap;
 	//Calibration
 	CUniDataBox* pBox = CUniDataBox::GetInstance();
 	

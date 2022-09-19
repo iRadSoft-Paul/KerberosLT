@@ -17,7 +17,7 @@
 #undef APSTUDIO_READONLY_SYMBOLS
 
 /////////////////////////////////////////////////////////////////////////////
-// 한국어(대한민국) resources
+// Korean (Korea) resources
 
 #if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_KOR)
 LANGUAGE LANG_KOREAN, SUBLANG_DEFAULT
@@ -1399,8 +1399,8 @@ END
 //
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 1,0,0,1
- PRODUCTVERSION 1,0,0,1
+ FILEVERSION 1,3,1,1
+ PRODUCTVERSION 1,3,1,1
  FILEFLAGSMASK 0x3fL
 #ifdef _DEBUG
  FILEFLAGS 0x1L
@@ -1413,16 +1413,16 @@ VS_VERSION_INFO VERSIONINFO
 BEGIN
     BLOCK "StringFileInfo"
     BEGIN
-        BLOCK "041204B0"
+        BLOCK "041204b0"
         BEGIN
-            VALUE "CompanyName", "TODO: <회사 이름>"
+            VALUE "CompanyName", "Inviz. Co., Ltd"
             VALUE "FileDescription", "Kerberos"
-            VALUE "FileVersion", "1.0.0.1"
+            VALUE "FileVersion", "1.3.1.1"
             VALUE "InternalName", "Kerberos.exe"
-            VALUE "LegalCopyright", "TODO: (c) <회사 이름>.  All rights reserved."
+            VALUE "LegalCopyright", "(c) <Inviz. Co., Ltd.>.  All rights reserved."
             VALUE "OriginalFilename", "Kerberos.exe"
-            VALUE "ProductName", "TODO: <제품 이름>"
-            VALUE "ProductVersion", "1.0.0.1"
+            VALUE "ProductName", "Inviz. Co., Ltd."
+            VALUE "ProductVersion", "1.3.1.1"
         END
     END
     BLOCK "VarFileInfo"
@@ -2442,7 +2442,7 @@ BEGIN
     MSG_MOVE_IMAGE          "해당 영상을 선택된 검사에 붙여 넣겠습니까?"
 END
 
-#endif    // 한국어(대한민국) resources
+#endif    // Korean (Korea) resources
 /////////////////////////////////////////////////////////////////////////////
 
 
