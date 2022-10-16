@@ -118,8 +118,8 @@ void CIPixelTune::Run(CUniImage* pImage)
 				pImage->m_matRaw = matDest;
 			}
 			pImage->SetAutoWindowWidthLevel();
-			pImage->m_nWWidth -= nWidthComp;
-			pImage->m_nWLevel += nLevelComp;
+//			//pImage->m_nWWidth -= nWidthComp;
+			//pImage->m_nWLevel += nLevelComp;
 			//int nLow = ReverseFindZero(pImage->m_matRaw.data, 16, pImage->m_nOriWidth, pImage->m_nOriHeight, dMax);
 
 
