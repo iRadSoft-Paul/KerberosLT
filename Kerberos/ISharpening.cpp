@@ -38,17 +38,22 @@ void CISharpening::Run(CUniImage* pImage)
 		{
 			double dMul;
 			dMul = m_nSharpenStrength;
+			for (int i = 0; i < m_nSharpenStrength; i++)
+			{
+				int	nBoxSize = 3 + (2 * m_nSharpen);
+				//Blur Gaussian or BoxFilter(Average)
+				GaussianBlur(pImage->m_matRaw, matDest, cv::Size(nBoxSize, nBoxSize), 2);
 
-			int	nBoxSize = 3 + (2 * m_nSharpen);
-			//Blur Gaussian or BoxFilter(Average)
-			GaussianBlur(pImage->m_matRaw, matDest, cv::Size(nBoxSize, nBoxSize), 2);
-			
-			//Subtract to get outline (sharpening)
-			cv::subtract(pImage->m_matRaw, matDest, matIntermediate);
-			matDest.release();
-			
-			// Add original + sharpen image
-			cv::addWeighted(pImage->m_matRaw, 1, matIntermediate, dMul, 0.0, pImage->m_matRaw);
+				/*
+				//Subtract to get outline (sharpening)
+				cv::subtract(pImage->m_matRaw, matDest, matIntermediate);
+				matDest.release();
+
+				// Add original + sharpen image
+				cv::addWeighted(pImage->m_matRaw, 1, matIntermediate, dMul, 0.0, pImage->m_matRaw);
+				*/
+				cv::addWeighted(pImage->m_matRaw, 1.5, matDest, -0.5, 0.0, pImage->m_matRaw);
+			}
 		}
 		//if (pImage != NULL)
 		//{
