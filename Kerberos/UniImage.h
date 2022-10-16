@@ -411,6 +411,7 @@ public:
 	BOOL AddMarking(CString strText, int nPos, BOOL bSet = FALSE);
 	BOOL AddMarkingFixed(CString strText, int nPos = 0, BOOL bSet = FALSE);
 	BOOL SetAutoWindowWidthLevel();
+	BOOL SetAutoWindowWidthLevelAdaptive();
 	BOOL GetMinMax(double &dMin, double &dMax);
 	BOOL SaveRawFile(void* data, int byteSize, CString strPath);
 	BOOL ApplyCurWindowWidthLevel();

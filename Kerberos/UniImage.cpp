@@ -6874,11 +6874,11 @@ BOOL CUniImage::SetAutoWindowWidthLevel()
 			break;
 		}
 	}
-	
+
 	nWWidth = dMax - dMin;
 	nWCenter = dMin + (nWWidth / 2);
 	nWWidth = nWCenter * 2;
-
+		 
 	int nCompensateCenter=0, nCompensateWidth;
 	if (pBox->m_pUserProfile->m_ID.m_nBitDepthRescale == 0) // 0 is Low, 1 is Middle, 2 is High
 	{
@@ -6900,6 +6900,150 @@ BOOL CUniImage::SetAutoWindowWidthLevel()
 
 	SetWindowWidthLevel(nWWidth, nWCenter);
 	
+	m_nWWidth = nWWidth;
+	m_nWLevel = nWCenter;
+
+	delete[] pHist;
+	delete[] pCDF;
+	return TRUE;
+}
+
+BOOL CUniImage::SetAutoWindowWidthLevelAdaptive()
+{
+
+	CUniDataBox* pBox = CUniDataBox::GetInstance();
+
+	int nWidth = 0, nHeight = 0, nDepth = 0, nWCenter = 0, nWWidth = 0, nBlack = 0;
+	double dMin = 0.0, dMax = 0.0;
+	//minMaxLoc(m_matRaw, &dMin, &dMax);
+
+	Mat equalized;
+	// Create Histogram
+	nDepth = pow(2.0, 16);
+
+	int* pHist = new int[nDepth];
+	__int64* pCDF = new __int64[nDepth];
+	//unsigned short* pLK = new unsigned short[nDepth];
+	//	double* pDCDF = new double[nDepth];
+	memset(pHist, 0, sizeof(int)* nDepth);
+	memset(pCDF, 0, sizeof(__int64)* nDepth);
+	//memset(pLK, 0, sizeof(unsigned short)* nDepth);
+	//memset(pDCDF, 0, sizeof(double)* nDepth);
+
+	int nSize = m_nOriWidth * m_nOriHeight;
+
+	unsigned char* pData = m_matRaw.data;
+	//
+	for (int i = 0; i < nSize; i++)
+	{
+		unsigned short block = 0;
+		memcpy(&block, &pData[i * 2], 2);
+		if (block < nDepth)
+		{
+			pHist[block] += 1;
+			//nCount += 1;
+		}
+	}
+
+	// Create CDF
+	for (int i = 0; i < nDepth; i++)
+	{
+		if (i > 1000)
+			pCDF[i] += (pCDF[i - 1] + pHist[i]);
+		else
+		{
+			pCDF[i] = 0;
+			nBlack += pHist[i];
+		}
+
+		//pCDF[i] += pHist[i];
+	}
+	__int64  nMin = 0, nMax = 0, nLowLimit = 0, nHighLimit = 0;
+	nLowLimit = (nSize - nBlack) * 0.02;
+	nHighLimit = (nSize - nBlack) * 0.99;
+	for (int i = 0; i < nDepth; i++)
+	{
+		nMin = pCDF[i];
+		if (nMin > nLowLimit)
+		{
+			dMin = i;
+			break;
+		}
+	}
+	for (int i = 0; i < nDepth; i++)
+	{
+		nMax = pCDF[i];
+		if (nMax > nHighLimit)
+		{
+			dMax = i;
+			break;
+		}
+	}
+	nMin = dMin; nMax = dMax;
+	__int64 nHistRangeMaxIndex = 0, nHistRangeMax = 0, nRangeCal = dMax * 0.6, nHistRangeMaxIndex2 = 0;
+	for (int i = nMin; i < nMax; i = i + 500)
+	{
+		__int64 nHistSum = 0;
+		int nCalMax = i + nRangeCal;
+		for (int j = i; j < nCalMax; j++)
+		{
+			if (j >= nMax)
+				break;
+			nHistSum += pHist[j];
+		}
+		if (nHistRangeMax < nHistSum)
+		{
+			nHistRangeMax = nHistSum;
+			nHistRangeMaxIndex = i + (nRangeCal / 2);
+			nHistRangeMaxIndex2 = i;
+		}
+	}
+	nMax = nHistRangeMaxIndex2 + nRangeCal;
+	nRangeCal = dMax * 0.5;
+	nHistRangeMax = 0;
+	for (int i = nHistRangeMaxIndex2; i < nMax; i = i + 500)
+	{
+		__int64 nHistSum = 0;
+		int nCalMax = i + nRangeCal;
+		for (int j = i; j < nCalMax; j++)
+		{
+			if (j >= nMax)
+				break;
+			nHistSum += pHist[j];
+		}
+		if (nHistRangeMax < nHistSum)
+		{
+			nHistRangeMax = nHistSum;
+			nHistRangeMaxIndex2 = i + (nRangeCal / 2);
+		}
+	}
+
+	nWCenter = nHistRangeMaxIndex2;
+	nWWidth = (nWCenter * 2) *0.95;
+
+	int nCompensateCenter = 0, nCompensateWidth;
+	if (pBox->m_pUserProfile->m_ID.m_nBitDepthRescale == 0) // 0 is Low, 1 is Middle, 2 is High
+	{
+		//nCompensateCenter = 500;
+		//nCompensateWidth = 1000;
+		nCompensateCenter = 0;
+		nCompensateWidth = 0;
+	}
+	else if (pBox->m_pUserProfile->m_ID.m_nBitDepthRescale == 1)
+	{
+		nCompensateCenter = 1000;
+		nCompensateWidth = 2000;
+	}
+	else if (pBox->m_pUserProfile->m_ID.m_nBitDepthRescale == 3)
+	{
+		nCompensateCenter = 1500;
+		nCompensateWidth = 3000;
+	}
+	nWCenter += nCompensateCenter;
+	nWWidth += nCompensateWidth;
+
+	SetWindowWidthLevel(nWWidth, nWCenter);
+
 	m_nWWidth = nWWidth;
 	m_nWLevel = nWCenter;
 
