@@ -207,7 +207,7 @@ void CImageInfo::SetSeriesInfo(
 
 	strBodyPartOnly.Trim(L' ');
 
-	m_strInfoArray[BodyPartExamined] = strBodyPartOnly;
+	m_strInfoArray[BodyPartExamined] = strBodyPartOnly.MakeUpper();
 	m_strInfoArray[PatientPosition] = strPatientPosition;
 }
 void CImageInfo::SetImageInfo(

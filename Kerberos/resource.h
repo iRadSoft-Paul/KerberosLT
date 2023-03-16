@@ -275,7 +275,7 @@
 #define IDC_ED_SYSTEM_KEY               1005
 #define IDC_ED_USER_PWD                 1005
 #define IDC_ED_PROC_DESC_ADD            1005
-#define IDC_ED_MA                       1005
+#define IDC_ED_MA                       1505
 #define IDC_BTN_CROP_SIZE_DOWN          1005
 #define IDC_BTN_DCM_SELECTED_FILE_SEND  1005
 #define IDC_ED_HID                      1005
@@ -300,7 +300,7 @@
 #define IDC_ED_MARKING_DEFAULT_SIZE_Y   1006
 #define IDC_ST_ADMIN2                   1006
 #define IDC_ED_USER_NAME                1006
-#define IDC_ED_MS                       1006
+#define IDC_ED_MS                       1506
 #define IDC_CB_SEARCH_TYPE_1            1007
 #define IDC_ED_ACN_NP                   1007
 #define IDC_CFG_SVR_DOWN                1007
@@ -312,14 +312,14 @@
 #define IDC_ED_GRID_RADIUS              1007
 #define IDC_ED_MSE_DEPTH                1007
 #define IDC_ST_ADMIN3                   1007
-#define IDC_ED_MAS                      1007
+#define IDC_ED_MAS                      107
 #define IDC_ED_KEEP_RAW_NUM             1007
 #define IDC_CB_SEARCH_TYPE_2            1008
 #define IDC_ED_AGE_NP                   1008
 #define IDC_CFG_ANGLE_FONT_ED           1008
 #define IDC_ED_WIDTH                    1008
 #define IDC_ED_SHARPEN_STRENGTH         1008
-#define IDC_ED_KV                       1008
+#define IDC_ED_KV                       1508
 #define IDC_BTN_SEARCH                  1009
 #define IDC_ED_SEX_NP                   1009
 #define IDC_CFG_LINE_FONT               1009

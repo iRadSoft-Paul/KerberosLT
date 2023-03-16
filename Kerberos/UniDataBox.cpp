@@ -128,7 +128,11 @@ UINT WINAPI InitializeTimeConsuming(void* pArgument)
 			}
 			Sleep(500);
 		}
-		pUnitM->Initialize();
+		auto pDec = pBox->m_pDetectorManager->GetDetector(0);
+		int nHeight = _tstoi(pDec->m_strRow);
+		int nWidth = _tstoi(pDec->m_strCol);
+		int nMove = ((nWidth / 2) - 40);
+		pUnitM->Initialize(nWidth, nHeight);
 	}
 	return 0;
 }

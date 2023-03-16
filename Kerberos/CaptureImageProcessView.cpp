@@ -109,7 +109,7 @@ CCaptureImageProcessView::CCaptureImageProcessView()
 	m_nBandPassReject = 0;
 	m_nSharpenStrength = 1;
 	m_nClahe = 5;
-	m_nClaheBox = 3;
+	m_nClaheBox = 1;
 	m_nUserUIMoveUp = 265;
 	m_nMask = 40;
 }
@@ -1578,6 +1578,7 @@ CIPMsg CCaptureImageProcessView::BuildMsg(int nType)
 			msg.m_bUse = FALSE;
 		}
 		msg.m_nClahe = m_nClahe;
+		msg.m_nClaheBox = m_nClaheBox;
 		break;
 	case IP_HISTOGRAM:
 		msg.m_nType = nType;

@@ -1609,7 +1609,7 @@ BOOL CUniImage::WindowLevel(CPoint ptPoint)
 }
 
 // fRate should be smaller than 1 to speed up.
-BOOL CUniImage::WindowLevelSpeed(CPoint ptPoint)
+BOOL CUniImage::WindowLevelSpeed(CPoint ptPoint, int nScale)
 {
 	CString strLog;
 	if (m_pDcmImage == NULL)
@@ -1664,7 +1664,7 @@ BOOL CUniImage::WindowLevelSpeed(CPoint ptPoint)
 
 	if (m_pDcmImageTmp == NULL)
 	{
-		m_pDcmImageTmp = CreateDcmScaled(m_pDcmImage, 800, 1);
+		m_pDcmImageTmp = CreateDcmScaled(m_pDcmImage, nScale, 1);
 		if (m_pDcmImageTmp == NULL)
 			return FALSE;
 	}
@@ -4689,6 +4689,7 @@ BOOL CUniImage::CreateDcmData(CImageInfo* pInfo, int nWidth, int nHeight, int nB
 	dSet = new DcmDataset;
 	void* pData = (void*)m_matRaw.data;
 	int nSize = nWidth* nHeight * nBytePerPixel;
+	CString strTmp;
 	if (dSet != NULL)
 	{
 		/* this will be inserted automatically by dcmfileformat when write file based on information set.
@@ -4730,7 +4731,7 @@ BOOL CUniImage::CreateDcmData(CImageInfo* pInfo, int nWidth, int nHeight, int nB
 		dHeader.SetTagData(dSet, EVR_LO, DCM_ProtocolName.getGroup(), DCM_ProtocolName.getElement(), pInfo->m_strInfoArray[ProtocolName]); // 3
 		dHeader.SetTagData(dSet, EVR_LO, DCM_SeriesDescription.getGroup(), DCM_SeriesDescription.getElement(), pInfo->m_strInfoArray[SeriesDescription]); // 3
 		dHeader.SetTagData(dSet, EVR_PN, DCM_OperatorsName.getGroup(), DCM_OperatorsName.getElement(), pInfo->m_strInfoArray[OperatorsName]); // 3
-		dHeader.SetTagData(dSet, EVR_CS, DCM_BodyPartExamined.getGroup(), DCM_BodyPartExamined.getElement(), pInfo->m_strInfoArray[BodyPartExamined]); // 3
+		dHeader.SetTagData(dSet, EVR_CS, DCM_BodyPartExamined.getGroup(), DCM_BodyPartExamined.getElement(), pInfo->m_strInfoArray[BodyPartExamined].MakeUpper()); // 3
 		dHeader.SetTagData(dSet, EVR_PN, DCM_PatientPosition.getGroup(), DCM_PatientPosition.getElement(), pInfo->m_strInfoArray[PatientPosition]); // 2C
 		// DX Series C.8.11.1 - Modality
 		// Frame of reference C.7.4.1 U

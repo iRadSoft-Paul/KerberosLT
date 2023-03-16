@@ -51,6 +51,7 @@ public:
 		m_nSharpening = 1;
 		m_nShiftLK = 0;
 		m_nClahe = 1;
+		m_nClaheBox = 1;
 		m_nBoxSize = 3;
 		m_nDRCBoxSize = 12;
 		m_nDRCStrength = 2;
@@ -87,7 +88,7 @@ public:
 	int m_nSharpening;
 	int m_nSharpenStrength;
 	int m_nShiftLK;
-	int m_nClahe;
+	int m_nClahe, m_nClaheBox;
 	int m_nBoxSize; // average filter
 	int m_nDRCBoxSize;
 	int m_nDRCStrength;

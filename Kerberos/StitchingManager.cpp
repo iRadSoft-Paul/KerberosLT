@@ -453,8 +453,22 @@ BOOL CStitchingManager::CopyStudyForStitching(CStudyWnd* pStudyWnd)
 			if (pIO)
 			{
 				int nWidth = 0, nHeight = 0;
-				nWidth = pIO->m_pUniImage->m_nOriWidth;
-				nHeight = pIO->m_pUniImage->m_nOriHeight;
+				pIO->m_pUniImage->m_nOriWidth = nWidth = pIO->m_pUniImage->m_nOriWidth/2;
+				pIO->m_pUniImage->m_nOriHeight = nHeight = pIO->m_pUniImage->m_nOriHeight/2;
+				///////////////////////////////////////////////
+				if (pIO->m_pUniImage->m_matRaw.rows > 0 && pIO->m_pUniImage->m_matRaw.cols > 0)
+					cv::resize(pIO->m_pUniImage->m_matRaw, pIO->m_pUniImage->m_matRaw, cv::Size(nWidth, nHeight));
+
+				if (pIO->m_pUniImage->m_matRawBackup.rows > 0 && pIO->m_pUniImage->m_matRawBackup.cols > 0)
+					cv::resize(pIO->m_pUniImage->m_matRawBackup, pIO->m_pUniImage->m_matRaw, cv::Size(nWidth, nHeight));
+
+				if (pIO->m_pUniImage->m_matRawOriginal.rows > 0 && pIO->m_pUniImage->m_matRawOriginal.cols > 0)
+					cv::resize(pIO->m_pUniImage->m_matRawOriginal, pIO->m_pUniImage->m_matRaw, cv::Size(nWidth, nHeight));
+
+				if (pIO->m_pUniImage->m_matRawTemp.rows > 0 && pIO->m_pUniImage->m_matRawTemp.cols > 0)
+					cv::resize(pIO->m_pUniImage->m_matRawTemp, pIO->m_pUniImage->m_matRaw, cv::Size(nWidth, nHeight));
+				///////////////////////////////////////////////
+
 				if (pIO->m_pUniImage->CropRaw(nWidth, nHeight, 32, 32) == TRUE)
 				{
 					pIO->m_pUniImage->m_nOriWidth -= 64;
@@ -1471,7 +1485,7 @@ BOOL CStitchingManager::CheckOverlapped()
 		CStitchingObject* pStObNext = m_vStitchingObs[i + 1];
 
 		int nOverlapped = (pStOb->m_rtDisplay.bottom + pStOb->m_ptMove.y) - (pStObNext->m_rtDisplay.top + pStObNext->m_ptMove.y) ;
-		if (nOverlapped < 51)
+		if (nOverlapped < 101)
 		{
 			return FALSE;
 		}
@@ -1501,10 +1515,10 @@ BOOL CStitchingManager::PreviewStitchingObject()
 
 	PostProcessing();
 
-	if (AutoCrop() == FALSE)
-	{
-		return FALSE;
-	}
+	//if (AutoCrop() == FALSE)
+	//{
+	//	return FALSE;
+	//}
 	if (pEb->CreateStitcihngDcm(m_pStitchingStudy, m_pSeriesAdd, m_pStitchingResult) == FALSE)
 	{
 		return FALSE;
@@ -1540,15 +1554,20 @@ BOOL CStitchingManager::LaplacianComposition()
 
 			rtDisplay.x = rtDisplay.x + pStOb->m_ptMove.x;
 			rtDisplay.y = rtDisplay.y + pStOb->m_ptMove.y;
-
+			
 			int y = -pStObNext->m_ptMove.y + pStOb->m_ptMove.y - 50;
 			
 			cv::Rect rtLaplacianL(0, y, pStObNext->m_rtTarget.Width(), 100);
 			cv::Rect rtLaplacianR(rtDisplay.x, rtDisplay.y + rtDisplay.height - 50, rtDisplay.width, 100); // ok.
+			
+			//int y = -pStObNext->m_ptMove.y + pStOb->m_ptMove.y - 100;
 
+			//cv::Rect rtLaplacianL(0, y, pStObNext->m_rtTarget.Width(), 200);
+			//cv::Rect rtLaplacianR(rtDisplay.x, rtDisplay.y + rtDisplay.height - 100, rtDisplay.width, 200); // ok.
 			pStObNext->ExtractLaplacianSrc(rtLaplacianL);
+			//imshow("pStObNext->m_matLaplacianSrc", pStObNext->m_matLaplacianSrc);;
 			m_pStitchingResult->ExtractLaplacianSrc(rtLaplacianR);
-
+			//imshow("m_pStitchingResult->m_matLaplacianSrc", m_pStitchingResult->m_matLaplacianSrc);;
 			int tx = pStObNext->m_ptMove.x - pStOb->m_ptMove.x, ty = 0;
 			Mat tmat = (Mat_<double>(2, 3) << 1, 0, tx, 0, 1, ty);
 			warpAffine(pStObNext->m_matLaplacianSrc, pStObNext->m_matLaplacianSrc, tmat, pStObNext->m_matLaplacianSrc.size());
@@ -1561,7 +1580,7 @@ BOOL CStitchingManager::LaplacianComposition()
 
 			//m(Range::all(), Range(0, m.cols / 2)) = 1.0; // 1/3 initialized as 1
 			//m(Range(0, m.rows/5*4), Range::all()) = 1.0; // 1/3 initialized as 1
-			m(Range(43, m.rows), Range::all()) = 1.0; // 1/3 initialized as 1
+			m(Range(40, m.rows), Range::all()) = 1.0; // 1/3 initialized as 1
 
 			Mat_<Vec3f> blend = LaplacianBlend(l, r, m);
 
@@ -1585,15 +1604,21 @@ BOOL CStitchingManager::LaplacianComposition()
 
 			rtDisplay.x = rtDisplay.x + pStObNext->m_ptMove.x;
 			rtDisplay.y = rtDisplay.y + pStObNext->m_ptMove.y;
-
+			
 			int y = pStOb->m_rtTarget.Height() - pStOb->m_ptMove.y  + pStObNext->m_ptMove.y - 50;
 
 			cv::Rect rtLaplacianL(0, y, pStOb->m_rtTarget.Width(), 100); // mono
 			cv::Rect rtLaplacianR(rtDisplay.x, rtDisplay.y - 50, rtDisplay.width, 100); // multi 
+			
+			//int y = pStOb->m_rtTarget.Height() - pStOb->m_ptMove.y + pStObNext->m_ptMove.y - 100;
+
+			//cv::Rect rtLaplacianL(0, y, pStOb->m_rtTarget.Width(), 200); // mono
+			//cv::Rect rtLaplacianR(rtDisplay.x, rtDisplay.y - 100, rtDisplay.width, 200); // multi 
 
 			pStOb->ExtractLaplacianSrc(rtLaplacianL);
+			//imshow("(1-2) pStOb->m_matLaplacianSrc", pStOb->m_matLaplacianSrc);;
 			m_pStitchingResult->ExtractLaplacianSrc(rtLaplacianR);
-
+			//imshow("(1-2) m_pStitchingResult->m_matLaplacianSrc", m_pStitchingResult->m_matLaplacianSrc);;
 			int tx = pStOb->m_ptMove.x - pStObNext->m_ptMove.x, ty = 0;
 			Mat tmat = (Mat_<double>(2, 3) << 1, 0, tx, 0, 1, ty);
 			warpAffine(pStOb->m_matLaplacianSrc, pStOb->m_matLaplacianSrc, tmat, pStOb->m_matLaplacianSrc.size());
@@ -1605,7 +1630,7 @@ BOOL CStitchingManager::LaplacianComposition()
 
 			//m(Range::all(), Range(0, m.cols / 2)) = 1.0; // 1/3 initialized as 1
 			//m(Range(0, m.rows/5*4), Range::all()) = 1.0; // 1/3 initialized as 1
-			m(Range(0, 57), Range::all()) = 1.0; // 1/3 initialized as 1
+			m(Range(0, 60), Range::all()) = 1.0; // 1/3 initialized as 1
 
 			Mat_<Vec3f> blend = LaplacianBlend(l, r, m);
 			//imshow("blended", blend);
@@ -1640,6 +1665,14 @@ BOOL CStitchingManager::LaplacianComposition()
 	return TRUE;
 }
 
+BOOL CStitchingManager::AlphaBlend()
+{
+	//m_pStitchingResult->m_matColor = m_pStitchingResult->m_pIO->m_pUniImage->GetMatFromBitmap();
+	CUniDataBox* pBox = CUniDataBox::GetInstance();
+
+	return TRUE;
+}
+
 void CStitchingManager::PostProcessing()
 {
 	CUniDataBox* pBox = CUniDataBox::GetInstance();
@@ -1648,8 +1681,8 @@ void CStitchingManager::PostProcessing()
 	if (m_bClear == TRUE)
 	{
 		Mat matDest;
-		cv::Size tileGridSize = cv::Size(8, 8);
-		double dClahe = m_dClear * 2;
+		cv::Size tileGridSize = cv::Size(1, 1);
+		double dClahe = m_dClear * 4;
 		Ptr<cv::CLAHE> clahe = createCLAHE(dClahe, tileGridSize);
 		clahe->setClipLimit(dClahe); // 0.1 ~ 2.0
 		clahe->apply(m_pStitchingResult->m_pIO->m_pUniImage->m_matRaw, matDest);

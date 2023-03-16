@@ -5,8 +5,12 @@
 #include "Kerberos.h"
 #include "CaptureControlView.h"
 #include "definition.h"
+#include "UniDataBox.h"
+
 
 // CCaptureControlView
+extern CString g_strCurDirectory;
+extern BOOL ScanDirectory(CString strPath, CStringArray* strPathArray, CString strExtension, BOOL bRecusive);
 
 IMPLEMENT_DYNCREATE(CCaptureControlView, CFormView)
 
@@ -16,7 +20,7 @@ CCaptureControlView::CCaptureControlView()
 	m_bkCol = DEFAULT_BK_COL;
 	m_outLineCol = DEFAULT_BK_COL;
 	m_nOutline = 1;
-	m_fKV = 0.0, m_fMA = 0.0, m_fMS = 0.0, m_fMAS = 0.0;
+	m_fKV = 1.0, m_fMA = 1.0, m_fMS = 1.0, m_fMAS = 1.0;
 	m_fFontHeight = 30;
 	//m_nSelectedIndex = 0;
 }
@@ -53,6 +57,10 @@ BEGIN_MESSAGE_MAP(CCaptureControlView, CFormView)
 	ON_NOTIFY(UDN_DELTAPOS, IDC_SP_MA, &CCaptureControlView::OnDeltaposSpMa)
 	ON_NOTIFY(UDN_DELTAPOS, IDC_SP_MAS, &CCaptureControlView::OnDeltaposSpMas)
 	ON_NOTIFY(UDN_DELTAPOS, IDC_SP_MS, &CCaptureControlView::OnDeltaposSpMs)
+	ON_WM_TIMER()
+	ON_BN_CLICKED(IDC_BTN_SHOT, &CCaptureControlView::OnBtnShot)
+	ON_BN_CLICKED(IDC_BTN_READY, &CCaptureControlView::OnBtnReady)
+	ON_MESSAGE(WM_USER_EXPOSE_UPDATE, &CCaptureControlView::OnExposeUpdate)
 END_MESSAGE_MAP()
 
 
@@ -138,10 +146,10 @@ void CCaptureControlView::OnInitialUpdate()
 	m_edMAS.SetFont(&m_FontDigit);
 	m_edMS.SetFont(&m_FontDigit);
 
-	m_strKV.Format(L"%d", m_fKV);
-	m_strmA.Format(L"%d", m_fMA);
-	m_strmAs.Format(L"%d", m_fMAS);
-	m_strms.Format(L"%d", m_fMS);
+	m_strKV.Format(L"%.2f", m_fKV);
+	m_strmA.Format(L"%.2f", m_fMA);
+	m_strmAs.Format(L"%.2f", m_fMAS);
+	m_strms.Format(L"%.2f", m_fMS);
 
 	//CRect rt;
 	//m_edKV.GetRect(&rt);
@@ -164,6 +172,8 @@ void CCaptureControlView::OnInitialUpdate()
 	m_stMAS.SetFont(&m_FontUnit);
 
 	Invalidate();
+
+	//SetTimer(100, 2000, nullptr);
 }
 
 
@@ -225,4 +235,183 @@ void CCaptureControlView::OnDeltaposSpMs(NMHDR *pNMHDR, LRESULT *pResult)
 	LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
 	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
 	*pResult = 0;
+}
+
+
+void CCaptureControlView::OnTimer(UINT_PTR nIDEvent)
+{
+	// TODO: Add your message handler code here and/or call default
+	if (nIDEvent == 100)
+	{
+		/*CString strPath = g_strCurDirectory + L"Expose";
+		CreateDirectory(strPath.GetBuffer(0), NULL);
+		
+		CStringArray csaList;
+		ScanDirectory(strPath, &csaList, _T("xml"), TRUE);
+		
+		int nCount = csaList.GetCount();
+		for (int i = 0; i < nCount; i++)
+		{
+			CString strPath = csaList.GetAt(i);
+			LoadExposeXml(strPath);
+			DeleteFile(strPath);
+
+			m_edKV.SetWindowTextW(m_strKV);
+			m_edKV.Invalidate();
+			m_edMA.SetWindowTextW(m_strmA);
+			m_edMA.Invalidate();
+			m_edMAS.SetWindowTextW(m_strmAs);
+			m_edMS.SetWindowTextW(m_strms);
+			Invalidate();
+		}*/
+		PostMessage(WM_USER_EXPOSE_UPDATE, NULL, NULL);
+	}
+	CFormView::OnTimer(nIDEvent);
+}
+
+
+
+BOOL CCaptureControlView::LoadExposeXml(CString strPath)
+{
+	tinyxml2::XMLDocument docExpose;
+
+	CUniDataBox* pBox = NULL;
+	pBox = CUniDataBox::GetInstance();
+
+	CRect rtScreen;
+	CStringA strRight, strBottom, strScreenPosX, strScreenPosY, strXMLPath;
+	CStringW strCurrentPathW, strXMLPathW;
+	int iOutInt = 0;
+	tinyxml2::XMLError eResult;
+
+	CKerberosApp* pApp = NULL;
+	pApp = ((CKerberosApp*)AfxGetApp());
+	strCurrentPathW = pApp->GetCurrentDirectoryW();
+	strXMLPath = strPath;
+
+	if (tinyxml2::XML_SUCCESS != docExpose.LoadFile(strXMLPath))
+	{
+		Sleep(300);
+		if (tinyxml2::XML_SUCCESS != docExpose.LoadFile(strXMLPath))
+		{
+			Sleep(200);
+			if (tinyxml2::XML_SUCCESS != docExpose.LoadFile(strXMLPath))
+				return FALSE;
+		}
+	}
+
+	tinyxml2::XMLNode * pRoot = docExpose.FirstChildElement("expose");
+
+	if (pRoot == nullptr) return FALSE;
+
+	Load(&docExpose, pRoot);
+
+	docExpose.Clear();
+
+	return TRUE;
+}
+
+void CCaptureControlView::Load(tinyxml2::XMLDocument* pDoc, tinyxml2::XMLNode* pRoot)
+{
+	//UTF8_CONVERSION_EX;
+	char strValue[4095];		ZeroMemory(strValue, sizeof(strValue));
+
+	CKerberosApp* pApp = NULL;
+	pApp = ((CKerberosApp*)AfxGetApp());
+	CStringA strTempA;
+	tinyxml2::XMLError eResult;
+	tinyxml2::XMLElement * pElement = NULL;
+	tinyxml2::XMLElement * pElementSub = NULL;
+	pElement = pRoot->FirstChildElement("kvp");
+	if (pElement != nullptr)
+	{
+		strTempA = pElement->GetText();
+		m_strKV = strTempA;
+		strTempA.Empty();
+	}
+	pElement = pRoot->FirstChildElement("ma");
+	if (pElement != nullptr)
+	{
+		strTempA = pElement->GetText();
+		m_strmA = strTempA;
+		strTempA.Empty();
+	}
+	pElement = pRoot->FirstChildElement("msec");
+	if (pElement != nullptr)
+	{
+		strTempA = pElement->GetText();
+		m_strms = strTempA;
+		strTempA.Empty();
+	}
+	pElement = pRoot->FirstChildElement("mas");
+	if (pElement != nullptr)
+	{
+		strTempA = pElement->GetText();
+		m_strmAs = strTempA;
+		strTempA.Empty();
+	}
+}
+
+void CCaptureControlView::OnBtnShot()
+{
+	// TODO: Add your control notification handler code here
+	m_edKV.SetWindowTextW(L"3");
+	m_edKV.Invalidate();
+	m_edMA.SetWindowTextW(L"3");
+	m_edMA.Invalidate();
+	m_edMAS.SetWindowTextW(L"3");
+	m_edMS.SetWindowTextW(L"3");
+}
+
+
+void CCaptureControlView::OnBtnReady()
+{
+	// TODO: Add your control notification handler code here
+	CString strPath = g_strCurDirectory + L"Expose";
+	CreateDirectory(strPath.GetBuffer(0), NULL);
+
+	CStringArray csaList;
+	ScanDirectory(strPath, &csaList, _T("xml"), TRUE);
+
+	int nCount = csaList.GetCount();
+	for (int i = 0; i < nCount; i++)
+	{
+		CString strPath = csaList.GetAt(i);
+		LoadExposeXml(strPath);
+		//DeleteFile(strPath);
+
+		m_edKV.SetWindowTextW(m_strKV);
+		m_edKV.Invalidate();
+		m_edMA.SetWindowTextW(m_strmA);
+		m_edMA.Invalidate();
+		m_edMAS.SetWindowTextW(m_strmAs);
+		m_edMS.SetWindowTextW(m_strms);
+		Invalidate();
+	}
+}
+
+LRESULT CCaptureControlView::OnExposeUpdate(WPARAM wParam, LPARAM lParam)
+{
+	CString strPath = g_strCurDirectory + L"Expose";
+	CreateDirectory(strPath.GetBuffer(0), NULL);
+
+	CStringArray csaList;
+	ScanDirectory(strPath, &csaList, _T("xml"), TRUE);
+
+	int nCount = csaList.GetCount();
+	for (int i = 0; i < nCount; i++)
+	{
+		CString strPath = csaList.GetAt(i);
+		LoadExposeXml(strPath);
+		
+
+		m_edKV.SetWindowTextW(m_strKV);
+		m_edMA.SetWindowTextW(m_strmA);
+		m_edMAS.SetWindowTextW(m_strmAs);
+		m_edMS.SetWindowTextW(m_strms);
+		
+		//MoveFileEx(strPath, g_strCurDirectory+L"expose2.xml", MOVEFILE_COPY_ALLOWED | MOVEFILE_REPLACE_EXISTING);
+		//DeleteFile(strPath);
+	}
+	return 0;
 }

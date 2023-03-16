@@ -1,7 +1,9 @@
 #pragma once
 #include "afxwin.h"
 #include "afxcmn.h"
+#include "tinyxml2.h"
 
+using namespace std;
 
 
 // CCaptureControlView 폼 뷰입니다.
@@ -38,7 +40,8 @@ public:
 	CString m_strKV, m_strmA, m_strms, m_strmAs;
 	float m_fKV, m_fMA, m_fMS, m_fMAS, m_fFontHeight;
 	void DrawBasicWnd(CPaintDC* pDC);
-
+	BOOL LoadExposeXml(CString strPath);
+	void Load(tinyxml2::XMLDocument* pDoc, tinyxml2::XMLNode* pRoot);
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV 지원입니다.
 
@@ -68,6 +71,11 @@ public:
 	CStatic m_stMS;
 	CXTPButton m_btnReady;
 	CXTPButton m_btnShot;
+	afx_msg void OnTimer(UINT_PTR nIDEvent);
+	afx_msg void OnBtnShot();
+	afx_msg void OnBtnReady();
+	afx_msg LRESULT OnExposeUpdate(WPARAM wParam, LPARAM lParam);
+	//UINT OnExposeUpdate(WPARAM wParam, LPARAM lParam);;
 };
 
 

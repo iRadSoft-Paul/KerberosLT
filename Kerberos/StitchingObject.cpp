@@ -229,7 +229,7 @@ void CStitchingObject::WindowLevel(CPoint point)
 
 void CStitchingObject::WindowLevelSpeed(CPoint point)
 {
-	m_pIO->m_pUniImage->WindowLevelSpeed(point);
+	m_pIO->m_pUniImage->WindowLevelSpeed(point, 400);
 }
 
 void CStitchingObject::ExtractLaplacianSrc(cv::Rect rt)

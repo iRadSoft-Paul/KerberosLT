@@ -246,7 +246,7 @@ void CAddProcedureDlg::OnOK()
 		__int64 nKey = 0;
 		pRows = m_lcProcedureSteps.GetRows();
 
-		if (pRows->GetCount() > 0)
+		if (pRows->GetCount() == 1)
 		{
 			pRow = pRows->GetAt(0);
 			pItem = (CXTPReportRecordItemText*)pRow->GetRecord()->GetItem(0);
@@ -262,6 +262,11 @@ void CAddProcedureDlg::OnOK()
 			pBox->m_pUserProfile->m_vPairPSAdd.clear();
 			pBox->m_pUserProfile->m_vPairPSAdd.push_back(pairTemp);
 			m_strChangedProcedure = strContent;
+		}
+		else
+		{
+				AfxMessageBox(L"Please select procedure!!");
+				return;
 		}
 	}
 	else
@@ -290,6 +295,11 @@ void CAddProcedureDlg::OnOK()
 
 			pBox->m_pUserProfile->m_vPairPSAdd.push_back(pairTemp);
 
+		}
+		if(nCount < 1)
+		{
+			AfxMessageBox(L"Please select procedure!!");
+			return;
 		}
 	}
 	CDialogEx::OnOK();

@@ -267,6 +267,7 @@
     <ClInclude Include="DetectorManager.h" />
     <ClInclude Include="DetectorStatusTaskbarWnd.h" />
     <ClInclude Include="DetectorStatusWnd.h" />
+    <ClInclude Include="DFutuRayDXD.h" />
     <ClInclude Include="DHAD.h" />
     <ClInclude Include="DicomPrintDestDlg.h" />
     <ClInclude Include="DicomPrintDlg.h" />
@@ -496,6 +497,7 @@
     <ClCompile Include="DetectorManager.cpp" />
     <ClCompile Include="DetectorStatusTaskbarWnd.cpp" />
     <ClCompile Include="DetectorStatusWnd.cpp" />
+    <ClCompile Include="DFutuRayDXD.cpp" />
     <ClCompile Include="DHAD.cpp" />
     <ClCompile Include="DicomPrintDestDlg.cpp" />
     <ClCompile Include="DicomPrintDlg.cpp" />

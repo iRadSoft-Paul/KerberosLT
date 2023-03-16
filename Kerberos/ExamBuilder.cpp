@@ -583,7 +583,7 @@ CUniImage* CExamBuilder::GetImageOnMem(CStudy* pStudy, CSeries* pSeries, CDetect
 			strSpecificCharactor = L"ISO_IR 6";
 			strSpecificCharactor = lang.GetDefTerm(pBox->m_pUserProfile->m_BD.m_nDICOMLanEncode);
 			info.SetGeneralInfo(strSpecificCharactor,
-				pDetector->m_strCompany, L"INVIZ Co., Ltd", L"", pDetector->m_strDetectorManufacturerModelName);
+				pDetector->m_strCompany, L"INVIZ Co., Ltd", L"VisionMaker", pDetector->m_strDetectorManufacturerModelName);
 
 			CString strPatientBirthDate;
 			if (pStudy->m_StudyContent.m_strPatientBirthDate.GetLength() == 10)
@@ -988,7 +988,7 @@ CUniImage* CExamBuilder::ImportSavedImage(CStudy* pStudy, CSeries* pSeries, CDet
 		strSpecificCharactor = L"ISO_IR 6";
 		strSpecificCharactor = lang.GetDefTerm(pBox->m_pUserProfile->m_BD.m_nDICOMLanEncode);
 		info.SetGeneralInfo(strSpecificCharactor,
-			pDetector->m_strCompany, L"WINELTECH", L"", pDetector->m_strDetectorManufacturerModelName);
+			pDetector->m_strCompany, L"WINELTECH", L"VisionMaker", pDetector->m_strDetectorManufacturerModelName);
 		CString strPatientBirthDate;
 		strPatientBirthDate = pStudy->m_StudyContent.m_strPatientBirthDate;
 		if (strPatientBirthDate.GetLength() == 10)
@@ -1141,7 +1141,7 @@ CUniImage* CExamBuilder::GetImageOnDisk(CStudy* pStudy, CSeries* pSeries, CDetec
 		strSpecificCharactor = L"ISO_IR 6";
 		strSpecificCharactor = lang.GetDefTerm(pBox->m_pUserProfile->m_BD.m_nDICOMLanEncode);
 		info.SetGeneralInfo(strSpecificCharactor,
-			pDetector->m_strCompany, L"WINELTECH", L"", pDetector->m_strDetectorManufacturerModelName);
+			pDetector->m_strCompany, L"WINELTECH", L"VisionMaker", pDetector->m_strDetectorManufacturerModelName);
 		CString strPatientBirthDate;
 		if(pStudy->m_StudyContent.m_strPatientBirthDate.GetLength() == 10)
 			strPatientBirthDate.Format(L"%s%s%s", pStudy->m_StudyContent.m_strPatientBirthDate.Left(4), pStudy->m_StudyContent.m_strPatientBirthDate.Mid(5, 2), pStudy->m_StudyContent.m_strPatientBirthDate.Mid(8, 2));
@@ -1337,7 +1337,7 @@ CUniImage* CExamBuilder::GetImageOnDcm(CStudy* pStudy, CSeries* pSeries, CString
 			strSpecificCharactor = L"ISO_IR 6";
 			strSpecificCharactor = lang.GetDefTerm(pBox->m_pUserProfile->m_BD.m_nDICOMLanEncode);
 			info.SetGeneralInfo(strSpecificCharactor,
-				GeneralDcmInfo.m_strManufacturer, GeneralDcmInfo.m_strInstitutionName, L"", GeneralDcmInfo.m_strManufacturerModelName);
+				GeneralDcmInfo.m_strManufacturer, GeneralDcmInfo.m_strInstitutionName, L"VisionMaker", GeneralDcmInfo.m_strManufacturerModelName);
 			CString strPatientBirthDate;
 			if (strPatientBirthDate.GetLength() == 10)
 				strPatientBirthDate.Format(L"%s%s%s", pStudy->m_StudyContent.m_strPatientBirthDate.Left(4), pStudy->m_StudyContent.m_strPatientBirthDate.Mid(5, 2), pStudy->m_StudyContent.m_strPatientBirthDate.Mid(8, 2));
@@ -2111,13 +2111,17 @@ CUniImage* CExamBuilder::CreateStitcihngDcm(CStudy* pStudy, CSeries* pSeries, CS
 			nWCenter = pUniImage->m_nWLevel;
 			//pSeries->RunImageProcessing(pUniImage);
 
-			pIO->m_ObjectContent.m_fPixelSpacingX = pUniImage->m_fPixelSpacingX = _tstof(pDetector->m_strPixelSpacingY);
-			pIO->m_ObjectContent.m_fPixelSpacingY = pUniImage->m_fPixelSpacingY = _tstof(pDetector->m_strPixelSpacingY);
+			pIO->m_ObjectContent.m_fPixelSpacingX = pUniImage->m_fPixelSpacingX = _tstof(pDetector->m_strPixelSpacingY) * 2.0;
+			pIO->m_ObjectContent.m_fPixelSpacingY = pUniImage->m_fPixelSpacingY = _tstof(pDetector->m_strPixelSpacingY) * 2.0;
 			if (pBox->m_pUserProfile->m_ID.m_nCrop == 1)
 			{
-				pIO->m_ObjectContent.m_fPixelSpacingX = pUniImage->m_fPixelSpacingX += 0.003f; // Crop 8 or 16pixel.
-				pIO->m_ObjectContent.m_fPixelSpacingY = pUniImage->m_fPixelSpacingY += 0.003f;
+				pIO->m_ObjectContent.m_fPixelSpacingX = pUniImage->m_fPixelSpacingX += 0.003f * 2.0; // Crop 8 or 16pixel.
+				pIO->m_ObjectContent.m_fPixelSpacingY = pUniImage->m_fPixelSpacingY += 0.003f * 2.0;
 			}
+			// Becasue of decrease of size.
+			//pIO->m_ObjectContent.m_fPixelSpacingX = pIO->m_ObjectContent.m_fPixelSpacingX;
+			//pIO->m_ObjectContent.m_fPixelSpacingY = pIO->m_ObjectContent.m_fPixelSpacingY;
+
 			pIO->m_ObjectContent.m_nBitAllocated = _tstoi(pDetector->m_strBitsAllocated);
 			pIO->m_ObjectContent.m_nBitStored = _tstoi(pDetector->m_strBitsStored);
 			pIO->m_ObjectContent.m_nHighBit = _tstoi(pDetector->m_strHighBit);
@@ -2135,7 +2139,7 @@ CUniImage* CExamBuilder::CreateStitcihngDcm(CStudy* pStudy, CSeries* pSeries, CS
 			strSpecificCharactor = L"ISO_IR 6";
 			strSpecificCharactor = lang.GetDefTerm(pBox->m_pUserProfile->m_BD.m_nDICOMLanEncode);
 			info.SetGeneralInfo(strSpecificCharactor,
-				pDetector->m_strCompany, L"INVIZ Co., Ltd", L"", pDetector->m_strDetectorManufacturerModelName);
+				pDetector->m_strCompany, L"INVIZ Co., Ltd", L"VisionMaker", pDetector->m_strDetectorManufacturerModelName);
 
 			CString strPatientBirthDate;
 			if (pStudy->m_StudyContent.m_strPatientBirthDate.GetLength() == 10)

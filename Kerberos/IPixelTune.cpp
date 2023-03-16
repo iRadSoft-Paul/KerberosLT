@@ -116,6 +116,8 @@ void CIPixelTune::Run(CUniImage* pImage)
 				Mat matDest;
 				pImage->m_matRaw.convertTo(matDest, -1, dRatio, 0);
 				pImage->m_matRaw = matDest;
+				pImage->m_nMaxValue = nMaxValue;
+				pImage->m_nMinValue = 0;
 			}
 			pImage->SetAutoWindowWidthLevel();
 //			//pImage->m_nWWidth -= nWidthComp;

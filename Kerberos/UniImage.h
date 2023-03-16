@@ -311,7 +311,7 @@ public:
 	BOOL	Rotate180(BOOL bRecord = TRUE);
 
 	BOOL	WindowLevel(CPoint ptPoint);
-	BOOL	WindowLevelSpeed(CPoint ptPoint);
+	BOOL	WindowLevelSpeed(CPoint ptPoint, int nScale = 800);
 	float	GetWindowLevelSpeedUpRate(int nTargetResolution, int nType = 0);
 	DicomImage*	CreateDcmScaled(DicomImage* pDcmImage, int nTarget, int nType = 0); // 0 = fit to width, 1 = fit to height
 	DicomImage*	CreateDcmScaled(DicomImage* pDcmImage, float fRate);

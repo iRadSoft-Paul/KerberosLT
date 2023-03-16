@@ -65,6 +65,7 @@ public:
 	void PostProcessing();
 	BOOL CheckOverlapped();
 	void InitializedStitchingResult();
+	BOOL AlphaBlend();
 };
 
 

@@ -54,6 +54,7 @@ BEGIN_MESSAGE_MAP(CCaptureProcessView, CFormView)
 	ON_NOTIFY(XTP_NM_REPORT_DROP, IDC_CAPTURE_PROCESS, OnReportDrop)
 	ON_WM_TIMER()
 
+	ON_BN_CLICKED(IDC_BTN_READY, &CCaptureProcessView::OnBtnReady)
 END_MESSAGE_MAP()
 
 
@@ -369,3 +370,9 @@ void CCaptureProcessView::OnTimer(UINT_PTR nIDEvent)
 	CFormView::OnTimer(nIDEvent);
 }
 
+
+
+void CCaptureProcessView::OnBtnReady()
+{
+	// TODO: Add your control notification handler code here
+}

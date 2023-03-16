@@ -21,7 +21,7 @@ CStitchingCtrlWnd::CStitchingCtrlWnd()
 {
 	m_pStMan = NULL;
 	m_pStWnd = NULL;
-	m_dZoomClinet = 5;
+	m_dZoomClinet = 4;
 	m_bPan = TRUE;
 	m_bZoom = FALSE;
 	m_bWindowWL = FALSE;
@@ -79,7 +79,7 @@ int CStitchingCtrlWnd::OnCreate(LPCREATESTRUCT lpCreateStruct)
 }
 void CStitchingCtrlWnd::Initialize()
 {
-	m_dZoomClinet = 5;
+	m_dZoomClinet = 4;
 	m_bPan = TRUE;
 	m_bZoom = FALSE;
 	m_bWindowWL = FALSE;
@@ -282,7 +282,7 @@ void CStitchingCtrlWnd::OnMouseMove(UINT nFlags, CPoint point)
 			int nIndex = m_pStWnd->m_pStToolWnd->m_pStToolFrame->m_pStToolView->m_nRadioSelect;
 
 			m_nMoveCount++;
-			int nSkip = m_nMoveCount % 3; // use same variable with magnification box.
+			int nSkip = m_nMoveCount % 2; // use same variable with magnification box.
 			if (nSkip == 0)
 			{
 				//if (IsCtrlPressed() == TRUE)
@@ -292,8 +292,8 @@ void CStitchingCtrlWnd::OnMouseMove(UINT nFlags, CPoint point)
 				//}
 				//else
 				{
-					point.x *= 6;
-					point.y *= 6;
+					point.x *= 3;
+					point.y *= 3;
 				}
 
 				m_pStMan->WindowLevelSpeed(nIndex, point);
@@ -347,8 +347,8 @@ void CStitchingCtrlWnd::OnLButtonUp(UINT nFlags, CPoint point)
 	{
 		int nIndex = m_pStWnd->m_pStToolWnd->m_pStToolFrame->m_pStToolView->m_nRadioSelect;
 
-		point.x *= 6;
-		point.y *= 6;
+		point.x *= 3;
+		point.y *= 3;
 
 		m_pStMan->WindowLevel(nIndex, point);
 	}

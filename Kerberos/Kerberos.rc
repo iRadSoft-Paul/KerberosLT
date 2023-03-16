@@ -74,7 +74,7 @@ IDI_ICON1               ICON                    "res\\icon1.ico"
 
 IDI_PLUG_OUT            ICON                    "res\\plug-red-64.ico"
 
-IDI_PLUG_IN             ICON                    "D:\\Development\\Src\\Kerberos\\Kerberos\\res\\plug-green-64.ico"
+IDI_PLUG_IN             ICON                    "res\\plug-green-64.ico"
 
 
 /////////////////////////////////////////////////////////////////////////////
@@ -1231,13 +1231,13 @@ IDD_CAPTURE_CONTROL_FRAME DIALOGEX 0, 0, 229, 151
 STYLE DS_SETFONT | WS_CHILD
 FONT 9, "±¼¸²", 400, 0, 0x0
 BEGIN
-    EDITTEXT        IDC_ED_KV,2,3,56,26,ES_RIGHT | ES_MULTILINE
+    EDITTEXT        IDC_ED_KV,2,3,56,26
     CONTROL         "",IDC_SP_KV,"msctls_updown32",UDS_ALIGNRIGHT | UDS_AUTOBUDDY | UDS_ARROWKEYS,52,8,10,30
-    EDITTEXT        IDC_ED_MA,80,3,56,26,ES_RIGHT | ES_MULTILINE
+    EDITTEXT        IDC_ED_MA,80,3,56,26
     CONTROL         "",IDC_SP_MA,"msctls_updown32",UDS_ALIGNRIGHT | UDS_AUTOBUDDY | UDS_ARROWKEYS,133,9,10,30
-    EDITTEXT        IDC_ED_MS,2,32,56,26,ES_RIGHT | ES_AUTOHSCROLL
+    EDITTEXT        IDC_ED_MS,2,32,56,26
     CONTROL         "",IDC_SP_MS,"msctls_updown32",UDS_ALIGNRIGHT | UDS_AUTOBUDDY | UDS_ARROWKEYS,51,41,10,30
-    EDITTEXT        IDC_ED_MAS,80,32,56,26,ES_RIGHT | ES_AUTOHSCROLL
+    EDITTEXT        IDC_ED_MAS,80,32,56,26
     CONTROL         "",IDC_SP_MAS,"msctls_updown32",UDS_ALIGNRIGHT | UDS_AUTOBUDDY | UDS_ARROWKEYS,133,40,10,30
     LTEXT           "kV",IDC_ST_KV,60,17,18,17
     LTEXT           "mA",IDC_ST_MA,139,17,19,17

@@ -27,6 +27,7 @@ CIPMsg& CIPMsg::operator=(const CIPMsg& msg)
 	m_nSharpening = msg.m_nSharpening;
 	m_nSharpenStrength = msg.m_nSharpenStrength;
 	m_nClahe = msg.m_nClahe;
+	m_nClaheBox = msg.m_nClaheBox;
 	m_nShiftLK = msg.m_nShiftLK;
 	m_nBoxSize = msg.m_nBoxSize;
 	m_nDRCBoxSize = msg.m_nDRCBoxSize;

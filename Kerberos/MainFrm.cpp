@@ -49,7 +49,7 @@ using namespace libxl;
 #define new DEBUG_NEW
 #endif
 
-CString g_strPackageBuildDate = L"2203"; // yymm
+CString g_strPackageBuildDate = L"2305"; // yymm
 
 DWORD  g_NowState;
 BOOL     g_bStop = FALSE;

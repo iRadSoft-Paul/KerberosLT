@@ -53,7 +53,9 @@ public:
 	~CIGridUnitManager();
 	vector<CIGridUnit*> m_vGridUnitSet;
 
-	void Initialize();
+	int m_nWidth, m_nHeight;
+
+	void Initialize(int nWidth, int nHeight);
 	void Clean();
 	int GetSize();
 	CIGridUnit* GetGridUnit(int nDist);

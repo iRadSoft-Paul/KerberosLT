@@ -4,6 +4,7 @@
 #include "UserProfile.h"
 #include "IEnhanceFilter.h"
 #include "IGridFilter.h"
+#include "Detector.h"
 
 CIGridRemove::CIGridRemove()
 {
@@ -650,8 +651,13 @@ Mat CIGridRemove::getGridFilterDefault(Size size)
 	CIGridUnit* pUnitBase = pBox->m_pGridUnitManager->GetGridUnit(850);
 	pUnitBase->m_matGridUnit;
 
-	cv::Rect rtLeftBase(center.x - (1500), center.y - pUnitBase->m_nHeight / 2, pUnitBase->m_nWidth, pUnitBase->m_nHeight);
-	//cv::Rect rtLeftBase(center.x - (1100), center.y - pUnitBase->m_nHeight / 2, pUnitBase->m_nWidth, pUnitBase->m_nHeight);
+	auto pDec = pBox->m_pDetectorManager->GetDetector(0);
+	int nHeight = _tstoi(pDec->m_strRow);
+	int nWidth = _tstoi(pDec->m_strCol);
+	int nMove = ((nWidth / 2) -  20);
+	//cv::Rect rtLeftBase(center.x - (1500), center.y - pUnitBase->m_nHeight / 2, pUnitBase->m_nWidth, pUnitBase->m_nHeight);
+	// test 14X17
+	cv::Rect rtLeftBase(center.x - (nMove), center.y - pUnitBase->m_nHeight / 2, pUnitBase->m_nWidth, pUnitBase->m_nHeight);
 
 	Mat matROILeftBase(filter, rtLeftBase);
 	pUnitBase->m_matGridUnit.copyTo(matROILeftBase);
@@ -670,9 +676,13 @@ Mat CIGridRemove::getGridFilter103(Size size)
 
 	CIGridUnit* pUnitBase = pBox->m_pGridUnitManager->GetGridUnit(590);
 	pUnitBase->m_matGridUnit;
-
-	cv::Rect rtLeftBase(center.x - (1500), center.y - pUnitBase->m_nHeight / 2, pUnitBase->m_nWidth, pUnitBase->m_nHeight);
-	//cv::Rect rtLeftBase(center.x - (1100), center.y - pUnitBase->m_nHeight / 2, pUnitBase->m_nWidth, pUnitBase->m_nHeight);
+	// test 14X17
+	auto pDec = pBox->m_pDetectorManager->GetDetector(0);
+	int nHeight = _tstoi(pDec->m_strRow);
+	int nWidth = _tstoi(pDec->m_strCol);
+	int nMove = ((nWidth / 2) - 20);
+	//cv::Rect rtLeftBase(center.x - (1500), center.y - pUnitBase->m_nHeight / 2, pUnitBase->m_nWidth, pUnitBase->m_nHeight);
+	cv::Rect rtLeftBase(center.x - (nMove), center.y - pUnitBase->m_nHeight / 2, pUnitBase->m_nWidth, pUnitBase->m_nHeight);
 
 	Mat matROILeftBase(filter, rtLeftBase);
 	pUnitBase->m_matGridUnit.copyTo(matROILeftBase);
@@ -691,9 +701,13 @@ Mat CIGridRemove::getGridFilter85(Size size)
 
 	CIGridUnit* pUnitBase = pBox->m_pGridUnitManager->GetGridUnit(300);
 	pUnitBase->m_matGridUnit;
-
-	cv::Rect rtLeftBase(center.x - (1500), center.y - pUnitBase->m_nHeight / 2, pUnitBase->m_nWidth, pUnitBase->m_nHeight);
-	//cv::Rect rtLeftBase(center.x - (1100), center.y - pUnitBase->m_nHeight / 2, pUnitBase->m_nWidth, pUnitBase->m_nHeight);
+	// test 14X17
+	auto pDec = pBox->m_pDetectorManager->GetDetector(0);
+	int nHeight = _tstoi(pDec->m_strRow);
+	int nWidth = _tstoi(pDec->m_strCol);
+	int nMove = ((nWidth / 2) - 20);
+	//cv::Rect rtLeftBase(center.x - (1500), center.y - pUnitBase->m_nHeight / 2, pUnitBase->m_nWidth, pUnitBase->m_nHeight);
+	cv::Rect rtLeftBase(center.x - (nMove), center.y - pUnitBase->m_nHeight / 2, pUnitBase->m_nWidth, pUnitBase->m_nHeight);
 
 	Mat matROILeftBase(filter, rtLeftBase);
 	pUnitBase->m_matGridUnit.copyTo(matROILeftBase);
@@ -711,9 +725,13 @@ Mat CIGridRemove::getGridFilter85Rough(Size size)
 
 	CIGridUnit* pUnitBase = pBox->m_pGridUnitManager->GetGridUnit(850);
 	pUnitBase->m_matGridUnit;
-
-	cv::Rect rtLeftBase(center.x - (1500), center.y - pUnitBase->m_nHeight / 2, pUnitBase->m_nWidth, pUnitBase->m_nHeight);
-	//cv::Rect rtLeftBase(center.x - (1100), center.y - pUnitBase->m_nHeight / 2, pUnitBase->m_nWidth, pUnitBase->m_nHeight);
+	// test 14X17
+	auto pDec = pBox->m_pDetectorManager->GetDetector(0);
+	int nHeight = _tstoi(pDec->m_strRow);
+	int nWidth = _tstoi(pDec->m_strCol);
+	int nMove = ((nWidth / 2) - 20);
+	//cv::Rect rtLeftBase(center.x - (1500), center.y - pUnitBase->m_nHeight / 2, pUnitBase->m_nWidth, pUnitBase->m_nHeight);
+	cv::Rect rtLeftBase(center.x - (nMove), center.y - pUnitBase->m_nHeight / 2, pUnitBase->m_nWidth, pUnitBase->m_nHeight);
 
 	Mat matROILeftBase(filter, rtLeftBase);
 	pUnitBase->m_matGridUnit.copyTo(matROILeftBase);

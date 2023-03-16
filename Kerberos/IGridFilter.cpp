@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "IGridFilter.h"
-
+#include "UniDataBox.h"
 
 CIGridFilter::CIGridFilter()
 {
@@ -159,7 +159,8 @@ void CIGridUnit::Clean()
 
 CIGridUnitManager::CIGridUnitManager()
 {
-
+	m_nWidth = 0;
+	m_nHeight = 0;
 }
 
 CIGridUnitManager::~CIGridUnitManager()
@@ -210,12 +211,13 @@ void CIGridUnitManager::Clean()
 	m_vGridUnitSet.clear();
 }
 
-void CIGridUnitManager::Initialize()
+void CIGridUnitManager::Initialize(int nWidth, int nHeight)
 {
 	//CreateGridUnit(30, 2);
 	//CreateGridUnit(70, 2);
 	//CreateGridUnit(100, 4);
-
+	m_nWidth = nWidth;
+	m_nHeight = nHeight;
 	CreateGridUnitReverse(850, 8);		// Default
 	CreateGridUnitReverse(590, 8);		// 103 Line
 	CreateGridUnitReverse(300, 8);		// 85 Line
@@ -277,8 +279,9 @@ BOOL CIGridUnitManager::CreateGridUnitReverse(int nDist, int nGradient, int nX, 
 			CIGridUnit* pUnit = new CIGridUnit;
 
 			pUnit->m_nDist = nDist;
-			double dScale = 3000 / ((double)nDist);
-			//double dScale = 2200 / ((double)nDist);
+			int nWidth = m_nWidth - 40;
+			//double dScale = 3000 / ((double)nDist);
+			double dScale = nWidth / ((double)nDist);
 			pUnit->m_nWidth = nDist * dScale;
 			pUnit->m_nHeight = nDist * dScale;
 			pUnit->m_nGradient = nGradient;

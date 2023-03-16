@@ -14,7 +14,7 @@ CICLAHE::CICLAHE()
 	m_nMinValue = 32167;
 	m_nMaxValue = 32167;
 	m_nClahe = 5;
-	m_nClaheBox = 3;
+	m_nClaheBox = 1;
 }
 void CICLAHE::shuffleDFT(Mat& src)
 {
@@ -347,16 +347,18 @@ void CICLAHE::Run(CUniImage* pImage)
 		if (pImage != NULL && (pImage->m_matRaw.rows > 0 && pImage->m_matRaw.cols > 0))
 		{
 			// CLAHE
-			int nBox = m_nClaheBox * 4;
-			cv::Size tileGridSize = cv::Size(8, 8);
+			int nBox = m_nClaheBox;
+			cv::Size tileGridSize = cv::Size(nBox, nBox);
 			double dClahe = m_nClahe;
-			dClahe = dClahe / 4; // 1 ~ 20
+			dClahe = dClahe / 5.5; // 1 ~ 20
 			Ptr<cv::CLAHE> clahe = createCLAHE(dClahe, tileGridSize);
 			clahe->setClipLimit(dClahe); // 0.1 ~ 2.0
 			clahe->apply(pImage->m_matRaw, matDest);
 			//matDest = equalizeHistogram(pImage);
 			pImage->m_matRaw = matDest.clone();
 
+
+			
 			//matDest = equalizeHistogramExceptBk(pImage);
 			//matDest = equalizeHistogramEnhanceGradiant(pImage);
 			//matDest = equalizeHistogramAverage(pImage);
@@ -442,6 +444,7 @@ CICLAHE& CICLAHE::operator=(const CICLAHE& ip)
 	m_nIndex = ip.m_nIndex;
 	m_bUse = ip.m_bUse;
 	m_nClahe = ip.m_nClahe;
+	m_nClaheBox = ip.m_nClaheBox;
 	m_nMinValue = ip.m_nMinValue;
 	m_nMaxValue = ip.m_nMaxValue;
 	return *this;
@@ -456,6 +459,7 @@ void CICLAHE::Assign(const CImageProcessing& ip)
 	m_nMinValue = pIP->m_nMinValue;
 	m_nMaxValue = pIP->m_nMaxValue;
 	m_nClahe = pIP->m_nClahe;
+	m_nClaheBox = pIP->m_nClaheBox;
 }
 void CICLAHE::SetVariable(CIPMsg msg)
 {
@@ -466,6 +470,7 @@ void CICLAHE::SetVariable(CIPMsg msg)
 	m_nMinValue = msg.m_nMinValue;
 	m_nMaxValue = msg.m_nMaxValue;
 	m_nClahe = msg.m_nClahe;
+	m_nClaheBox = msg.m_nClaheBox;
 }
 
 Mat CICLAHE::equalizeHistogramEnhanceGradiant(CUniImage* pImage)
