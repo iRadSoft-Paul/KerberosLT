@@ -10,6 +10,7 @@
 #include "DRYDXD.h"
 #include "DHAD.h"
 #include "DRYDXD.h"
+#include "DFutuRayDXD.h"
 
 CUserProfile::CUserProfile()
 {
@@ -934,6 +935,75 @@ void CDetectorProfile::Load(tinyxml2::XMLDocument* pDoc, tinyxml2::XMLNode* pRoo
 			pBox->m_pRyManager->AddRAY((CDRYDXD*)pDet);
 		}
 	}
+
+	////////////////////////////////////////////////////////////////////////////////
+	pElementCompany = eleDetProfile->FirstChildElement("FUTURAY");
+
+	if (pElementCompany != NULL)
+	{
+		pElementModel = pElementCompany->FirstChildElement("DXD_1");
+		if (pElementModel != NULL)
+		{
+			CDetector* pDet = new CDFutuRayDXD;
+
+			pDet->m_strDetectorManufacturerName = L"FUTURAY";
+
+			pDet->m_nDetIndex = 0;
+
+			if (LoadDetector(pDet, pElementModel) == FALSE)
+			{
+				pDet->Clear();
+				CDFutuRayDXD* pTemp = (CDFutuRayDXD*)pDet;
+				delete pTemp;
+			}
+			else
+			{
+				pBox->m_pDetectorManager->AddDetector(pDet);
+				pBox->m_pRyManager->AddRAY((CDRYDXD*)pDet);
+			}
+		}
+		pElementModel = pElementCompany->FirstChildElement("DXD_2");
+		if (pElementModel != NULL)
+		{
+			CDetector* pDet = new CDFutuRayDXD;
+
+			pDet->m_strDetectorManufacturerName = L"FUTURAY";
+
+			pDet->m_nDetIndex = 1;
+
+			if (LoadDetector(pDet, pElementModel) == FALSE)
+			{
+				pDet->Clear();
+				CDFutuRayDXD* pTemp = (CDFutuRayDXD*)pDet;
+				delete pTemp;
+			}
+			else
+			{
+				pBox->m_pDetectorManager->AddDetector(pDet);
+			}
+		}
+		pElementModel = pElementCompany->FirstChildElement("DXD_3");
+		if (pElementModel != NULL)
+		{
+			CDetector* pDet = new CDFutuRayDXD;
+
+			pDet->m_strDetectorManufacturerName = L"FUTURAY";
+
+			pDet->m_nDetIndex = 2;
+
+			if (LoadDetector(pDet, pElementModel) == FALSE)
+			{
+				pDet->Clear();
+				CDFutuRayDXD* pTemp = (CDFutuRayDXD*)pDet;
+				delete pTemp;
+			}
+			else
+			{
+				pBox->m_pDetectorManager->AddDetector(pDet);
+			}
+		}
+	}
+
 	pBox->m_pDetectorManager->m_bLoadSetting = TRUE;
 }
 
@@ -1150,6 +1220,73 @@ CDetectorManager* CDetectorProfile::LoadAll(tinyxml2::XMLDocument* pDoc, tinyxml
 			}
 		}
 	}
+	////////////////////////////////////////////////////////////////////////////////
+	pElementCompany = eleDetProfile->FirstChildElement("FUTURAY");
+
+	if (pElementCompany != NULL)
+	{
+		pElementModel = pElementCompany->FirstChildElement("DXD_1");
+		if (pElementModel != NULL)
+		{
+			CDetector* pDet = new CDFutuRayDXD;
+
+			pDet->m_strDetectorManufacturerName = L"FUTURAY";
+
+			pDet->m_nDetIndex = 0;
+
+			if (LoadDetectorAll(pDet, pElementModel) == FALSE)
+			{
+				pDet->Clear();
+				CDFutuRayDXD* pTemp = (CDFutuRayDXD*)pDet;
+				delete pTemp;
+			}
+			else
+			{
+				pDetectorManager->AddDetector(pDet);
+			}
+		}
+		pElementModel = pElementCompany->FirstChildElement("DXD_2");
+		if (pElementModel != NULL)
+		{
+			CDetector* pDet = new CDFutuRayDXD;
+
+			pDet->m_strDetectorManufacturerName = L"FUTURAY";
+
+			pDet->m_nDetIndex = 1;
+
+			if (LoadDetectorAll(pDet, pElementModel) == FALSE)
+			{
+				pDet->Clear();
+				CDFutuRayDXD* pTemp = (CDFutuRayDXD*)pDet;
+				delete pTemp;
+			}
+			else
+			{
+				pDetectorManager->AddDetector(pDet);
+			}
+		}
+		pElementModel = pElementCompany->FirstChildElement("DXD_3");
+		if (pElementModel != NULL)
+		{
+			CDetector* pDet = new CDFutuRayDXD;
+
+			pDet->m_strDetectorManufacturerName = L"FUTURAY";
+
+			pDet->m_nDetIndex = 2;
+
+			if (LoadDetectorAll(pDet, pElementModel) == FALSE)
+			{
+				pDet->Clear();
+				CDFutuRayDXD* pTemp = (CDFutuRayDXD*)pDet;
+				delete pTemp;
+			}
+			else
+			{
+				pDetectorManager->AddDetector(pDet);
+			}
+		}
+	}
+
 	return pDetectorManager;
 }
 void CDetectorProfile::Clean()

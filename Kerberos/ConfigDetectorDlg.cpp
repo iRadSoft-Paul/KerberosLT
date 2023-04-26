@@ -9,7 +9,7 @@
 #include "DLGDXD.h"
 #include "DHAD.h"
 #include "DRYDXD.h"
-
+#include "DFutuRayDXD.h"
 
 // CConfigDetectorDlg 대화 상자입니다.
 
@@ -76,6 +76,13 @@ BOOL CConfigDetectorDlg::OnInitDialog()
 	CreateGridRAY1(hItemRAY);
 	CreateGridRAY2(hItemRAY);
 	CreateGridRAY3(hItemRAY);
+
+	HTREEITEM hItemFutuRayDXD = m_wndProperties.InsertItem(_T("FUTURAYTEC"), I_IMAGECALLBACK, I_IMAGECALLBACK);
+
+	CreateGridFutuRay1(hItemFutuRayDXD);
+	CreateGridFutuRay2(hItemFutuRayDXD);
+	CreateGridFutuRay3(hItemFutuRayDXD);
+
 
 	m_pSelected = &m_wndGridLGDXD1;
 
@@ -432,6 +439,121 @@ void CConfigDetectorDlg::CreateGridRAY3(HTREEITEM hItemCategory)
 	m_wndGridRAY3.SetWindowPos(&m_wndProperties, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_HIDEWINDOW);
 }
 
+void CConfigDetectorDlg::CreateGridFutuRay1(HTREEITEM hItemCategory)
+{
+	CDFutuRayDXD* pFRD = NULL;
+	pFRD = (CDFutuRayDXD*)m_pDetectorManager->GetDetector(0);
+
+	m_wndGridFutuRay1.Create(m_rcWorkspace, this, 0);
+
+	CXTPPropertyGridItem* pCategoryGeneral = m_wndGridFutuRay1.AddCategory(_T("GENERAL"));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItemBool(_T("USE DETECTOR"), pFRD->m_bUse, &pFRD->m_bUse));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("ALIAS"), pFRD->m_strAlias, &pFRD->m_strAlias));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("MODEL_NEME"), pFRD->m_strDetectorManufacturerModelName, &pFRD->m_strDetectorManufacturerModelName));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("TYPE"), pFRD->m_strDetectorType, &pFRD->m_strDetectorType));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("MODE"), pFRD->m_strDetectorMode, &pFRD->m_strDetectorMode));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("WIFI_ENABLE"), pFRD->m_strWifiEnable, &pFRD->m_strWifiEnable));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("ETHERNET_IP"), pFRD->m_strEthernetIPAddress, &pFRD->m_strEthernetIPAddress));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("WIFI_IP"), pFRD->m_strWifiIPAddress, &pFRD->m_strWifiIPAddress));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("WIFI_SSID"), pFRD->m_strWifiSSID, &pFRD->m_strWifiSSID));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("WIFI_PWD"), pFRD->m_strWifiPassword, &pFRD->m_strWifiPassword));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("SAMPLE_PER_PIXEL"), pFRD->m_strSamplesPerPixel, &pFRD->m_strSamplesPerPixel));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("ROW"), pFRD->m_strRow, &pFRD->m_strRow));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("COL"), pFRD->m_strCol, &pFRD->m_strCol));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("BITS_ALLOCATED"), pFRD->m_strBitsAllocated, &pFRD->m_strBitsAllocated));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("BITS_STORED"), pFRD->m_strBitsStored, &pFRD->m_strBitsStored));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("WINDOW_CENTER"), pFRD->m_strWindowCenter, &pFRD->m_strWindowCenter));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("WINDOW_WIDTH"), pFRD->m_strWindowWidth, &pFRD->m_strWindowWidth));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("PIXEL_SPACING_X"), pFRD->m_strPixelSpacingX, &pFRD->m_strPixelSpacingX));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("PIXEL_SPACING_Y"), pFRD->m_strPixelSpacingY, &pFRD->m_strPixelSpacingY));
+
+	pCategoryGeneral->Expand();
+
+	HTREEITEM hItem = m_wndProperties.InsertItem(_T("FUTURAY DXD 1"), I_IMAGECALLBACK, I_IMAGECALLBACK, hItemCategory);
+
+	m_wndProperties.SetItemData(hItem, (DWORD_PTR)&m_wndGridFutuRay1);
+	m_wndProperties.SetItemData(hItemCategory, (DWORD_PTR)&m_wndGridFutuRay1);
+	m_wndGridFutuRay1.m_hItem = hItem;
+
+	m_wndGridFutuRay1.SetWindowPos(&m_wndProperties, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE);
+}
+
+void CConfigDetectorDlg::CreateGridFutuRay2(HTREEITEM hItemCategory)
+{
+	CDFutuRayDXD* pFRD = NULL;
+	pFRD = (CDFutuRayDXD*)m_pDetectorManager->GetDetector(1);
+	m_wndGridFutuRay2.Create(m_rcWorkspace, this, 0);
+
+	CXTPPropertyGridItem* pCategoryGeneral = m_wndGridFutuRay2.AddCategory(_T("GENERAL"));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItemBool(_T("USE DETECTOR"), pFRD->m_bUse, &pFRD->m_bUse));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("ALIAS"), pFRD->m_strAlias, &pFRD->m_strAlias));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("MODEL_NEME"), pFRD->m_strDetectorManufacturerModelName, &pFRD->m_strDetectorManufacturerModelName));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("TYPE"), pFRD->m_strDetectorType, &pFRD->m_strDetectorType));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("MODE"), pFRD->m_strDetectorMode, &pFRD->m_strDetectorMode));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("WIFI_ENABLE"), pFRD->m_strWifiEnable, &pFRD->m_strWifiEnable));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("ETHERNET_IP"), pFRD->m_strEthernetIPAddress, &pFRD->m_strEthernetIPAddress));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("WIFI_IP"), pFRD->m_strWifiIPAddress, &pFRD->m_strWifiIPAddress));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("WIFI_SSID"), pFRD->m_strWifiSSID, &pFRD->m_strWifiSSID));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("WIFI_PWD"), pFRD->m_strWifiPassword, &pFRD->m_strWifiPassword));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("SAMPLE_PER_PIXEL"), pFRD->m_strSamplesPerPixel, &pFRD->m_strSamplesPerPixel));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("ROW"), pFRD->m_strRow, &pFRD->m_strRow));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("COL"), pFRD->m_strCol, &pFRD->m_strCol));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("BITS_ALLOCATED"), pFRD->m_strBitsAllocated, &pFRD->m_strBitsAllocated));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("BITS_STORED"), pFRD->m_strBitsStored, &pFRD->m_strBitsStored));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("WINDOW_CENTER"), pFRD->m_strWindowCenter, &pFRD->m_strWindowCenter));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("WINDOW_WIDTH"), pFRD->m_strWindowWidth, &pFRD->m_strWindowWidth));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("PIXEL_SPACING_X"), pFRD->m_strPixelSpacingX, &pFRD->m_strPixelSpacingX));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("PIXEL_SPACING_Y"), pFRD->m_strPixelSpacingY, &pFRD->m_strPixelSpacingY));
+
+	pCategoryGeneral->Expand();
+
+	HTREEITEM hItem = m_wndProperties.InsertItem(_T("FUTURAY DXD 2"), I_IMAGECALLBACK, I_IMAGECALLBACK, hItemCategory);
+
+	m_wndProperties.SetItemData(hItem, (DWORD_PTR)&m_wndGridFutuRay2);
+	m_wndProperties.SetItemData(hItemCategory, (DWORD_PTR)&m_wndGridFutuRay2);
+	m_wndGridFutuRay2.m_hItem = hItem;
+
+	m_wndGridFutuRay2.SetWindowPos(&m_wndProperties, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_HIDEWINDOW);
+}
+void CConfigDetectorDlg::CreateGridFutuRay3(HTREEITEM hItemCategory)
+{
+	CDFutuRayDXD* pFRD = NULL;
+	pFRD = (CDFutuRayDXD*)m_pDetectorManager->GetDetector(2);
+
+	m_wndGridFutuRay3.Create(m_rcWorkspace, this, 0);
+
+	CXTPPropertyGridItem* pCategoryGeneral = m_wndGridFutuRay3.AddCategory(_T("GENERAL"));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItemBool(_T("USE DETECTOR"), pFRD->m_bUse, &pFRD->m_bUse));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("ALIAS"), pFRD->m_strAlias, &pFRD->m_strAlias));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("MODEL_NEME"), pFRD->m_strDetectorManufacturerModelName, &pFRD->m_strDetectorManufacturerModelName));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("TYPE"), pFRD->m_strDetectorType, &pFRD->m_strDetectorType));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("MODE"), pFRD->m_strDetectorMode, &pFRD->m_strDetectorMode));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("WIFI_ENABLE"), pFRD->m_strWifiEnable, &pFRD->m_strWifiEnable));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("ETHERNET_IP"), pFRD->m_strEthernetIPAddress, &pFRD->m_strEthernetIPAddress));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("WIFI_IP"), pFRD->m_strWifiIPAddress, &pFRD->m_strWifiIPAddress));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("WIFI_SSID"), pFRD->m_strWifiSSID, &pFRD->m_strWifiSSID));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("WIFI_PWD"), pFRD->m_strWifiPassword, &pFRD->m_strWifiPassword));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("SAMPLE_PER_PIXEL"), pFRD->m_strSamplesPerPixel, &pFRD->m_strSamplesPerPixel));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("ROW"), pFRD->m_strRow, &pFRD->m_strRow));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("COL"), pFRD->m_strCol, &pFRD->m_strCol));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("BITS_ALLOCATED"), pFRD->m_strBitsAllocated, &pFRD->m_strBitsAllocated));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("BITS_STORED"), pFRD->m_strBitsStored, &pFRD->m_strBitsStored));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("WINDOW_CENTER"), pFRD->m_strWindowCenter, &pFRD->m_strWindowCenter));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("WINDOW_WIDTH"), pFRD->m_strWindowWidth, &pFRD->m_strWindowWidth));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("PIXEL_SPACING_X"), pFRD->m_strPixelSpacingX, &pFRD->m_strPixelSpacingX));
+	pCategoryGeneral->AddChildItem(new CXTPPropertyGridItem(_T("PIXEL_SPACING_Y"), pFRD->m_strPixelSpacingY, &pFRD->m_strPixelSpacingY));
+
+	pCategoryGeneral->Expand();
+
+	HTREEITEM hItem = m_wndProperties.InsertItem(_T("FUTURAY DXD 3"), I_IMAGECALLBACK, I_IMAGECALLBACK, hItemCategory);
+
+	m_wndProperties.SetItemData(hItem, (DWORD_PTR)&m_wndGridFutuRay3);
+	m_wndProperties.SetItemData(hItemCategory, (DWORD_PTR)&m_wndGridFutuRay3);
+	m_wndGridFutuRay3.m_hItem = hItem;
+
+	m_wndGridFutuRay3.SetWindowPos(&m_wndProperties, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_HIDEWINDOW);
+
+}
 BOOL CConfigDetectorDlg::LoadDetectorProfile()
 {
 	tinyxml2::XMLDocument docSystem;

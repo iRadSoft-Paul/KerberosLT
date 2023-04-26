@@ -16,6 +16,7 @@
 #include "DHAD.h"
 #include "StitchingManager.h"
 #include "DRYDXD.h"
+#include "DFutuRayDXD.h"
 CUniDataBox* CUniDataBox::m_pInstance = NULL;
 UINT WINAPI InitializeTimeConsuming(void* pArgument);
 
@@ -59,6 +60,7 @@ CUniDataBox::CUniDataBox()
 	m_bLGDXDStart = FALSE;
 	m_pStMan = NULL;
 	m_pRyManager = NULL;
+	m_pFRDManager = NULL;
 	//m_pEnhanceFilter = NULL;
 }
 
@@ -89,6 +91,7 @@ void CUniDataBox::Initialize()
 	m_pHADManager = new CDHADManager;
 	m_pStMan = new CStitchingManager;
 	m_pRyManager = new CDRYManager;
+	m_pFRDManager = new CDFutuRayManager;
 	//m_pEnhanceFilter = new CIEnhanceFilter;
 
 	m_pExamList->Initialize();
@@ -102,6 +105,7 @@ void CUniDataBox::Initialize()
 	m_pProcedureList->Initialize();
 	m_pGridFilter->Initialize();
 	m_pStMan->Initialize();
+	m_pFRDManager->Initialize();
 	//m_pEnhanceFilter->Initialize();
 
 	UINT dwThreadID = 0;
@@ -243,6 +247,10 @@ void CUniDataBox::Clean()
 	{
 		//m_pHADManager->
 		delete m_pRyManager;
+	}
+	if (m_pFRDManager)
+	{
+		delete m_pFRDManager;
 	}
 	//if (m_pEnhanceFilter)
 	//{

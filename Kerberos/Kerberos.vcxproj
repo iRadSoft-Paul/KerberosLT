@@ -120,8 +120,8 @@
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
-      <AdditionalDependencies>gdiplus.lib;Crypt32.lib;Mpr.lib;WinInet.lib;opencv_world400d.lib;UniCipher.lib;vic64.lib;LGDXD_API.lib;libxl.lib;</AdditionalDependencies>
-      <AdditionalLibraryDirectories>../../../Library\LGDXD\lib_10\x64_Release;../../../Library\OPENCV\x64\vc15\lib;../../../Library\DCMTK_x64\lib;../../../Library\Xtreme ToolkitPro v18.6.0\Lib\vc150x64;../../../Library\VICTOR64;../../../Library\UniCipher_x64;../../../Library\libxl-3.9.2.4\lib64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>gdiplus.lib;Crypt32.lib;Mpr.lib;WinInet.lib;opencv_world400d.lib;UniCipher.lib;vic64.lib;LGDXD_API.lib;libxl.lib;InnoCareAPI64.lib;</AdditionalDependencies>
+      <AdditionalLibraryDirectories>../../../Library\LGDXD\lib_10\x64_Release;../../../Library\OPENCV\x64\vc15\lib;../../../Library\DCMTK_x64\lib;../../../Library\Xtreme ToolkitPro v18.6.0\Lib\vc150x64;../../../Library\VICTOR64;../../../Library\UniCipher_x64;../../../Library\libxl-3.9.2.4\lib64;../../../Library\FRD;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <DelayLoadDLLs>opencv_world400d.dll</DelayLoadDLLs>
     </Link>
     <Midl>
@@ -177,8 +177,8 @@
       <SubSystem>Windows</SubSystem>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
-      <AdditionalLibraryDirectories>../../../Library\LGDXD\lib_10\x64_Release;../../../Library\OPENCV\x64\vc15\lib;../../../Library\DCMTK_x64\lib;../../../Library\Xtreme ToolkitPro v18.6.0\Lib\vc150x64;../../../Library\VICTOR64;../../../Library\UniCipher_x64;../../../Library\libxl-3.9.2.4\lib64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>gdiplus.lib;Crypt32.lib;Mpr.lib;WinInet.lib;opencv_world400.lib;UniCipher.lib;vic64.lib;LGDXD_API.lib;libxl.lib;</AdditionalDependencies>
+      <AdditionalLibraryDirectories>../../../Library\LGDXD\lib_10\x64_Release;../../../Library\OPENCV\x64\vc15\lib;../../../Library\DCMTK_x64\lib;../../../Library\Xtreme ToolkitPro v18.6.0\Lib\vc150x64;../../../Library\VICTOR64;../../../Library\UniCipher_x64;../../../Library\libxl-3.9.2.4\lib64;../../../Library\FRD;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>gdiplus.lib;Crypt32.lib;Mpr.lib;WinInet.lib;opencv_world400.lib;UniCipher.lib;vic64.lib;LGDXD_API.lib;libxl.lib;InnoCareAPI64.lib;</AdditionalDependencies>
       <DelayLoadDLLs>
       </DelayLoadDLLs>
       <UACExecutionLevel>AsInvoker</UACExecutionLevel>
@@ -315,6 +315,8 @@
     <ClInclude Include="IMedianBlur.h" />
     <ClInclude Include="ImportDlg.h" />
     <ClInclude Include="IMSE.h" />
+    <ClInclude Include="innocare_fpd_api.h" />
+    <ClInclude Include="innocare_fpd_api_ext.h" />
     <ClInclude Include="IPixelTune.h" />
     <ClInclude Include="IRescale.h" />
     <ClInclude Include="ISharpening.h" />

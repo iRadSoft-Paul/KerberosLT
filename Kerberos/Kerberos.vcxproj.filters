@@ -708,6 +708,12 @@
     <ClInclude Include="DFutuRayDXD.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
+    <ClInclude Include="innocare_fpd_api.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="innocare_fpd_api_ext.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Kerberos.cpp">

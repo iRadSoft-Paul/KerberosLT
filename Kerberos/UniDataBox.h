@@ -168,6 +168,10 @@ public:
 	CDRYManager* GetRyMan() { return m_pRyManager; };
 	tVADAV_InterfaceRec VADAV_InterfaceRec;
 	tVADAV_InterfaceRec* GetDavInterface() { return &VADAV_InterfaceRec; };
+	// Futuray
+	CDFutuRayManager* m_pFRDManager;
+	CDFutuRayManager* GetFRDMan() { return m_pFRDManager; };
+
 public:
 	CUserProfile* GetUserProfile() {	if(m_pUserProfile != NULL)	return m_pUserProfile; };
 	CSystemProfile* GetSystemProfile() { if (m_pSystemProfile != NULL) return m_pSystemProfile;  };

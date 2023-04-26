@@ -46,6 +46,10 @@ public:
 	void CreateGridRAY2(HTREEITEM hItemCategory);
 	void CreateGridRAY3(HTREEITEM hItemCategory);
 
+	void CreateGridFutuRay1(HTREEITEM hItemCategory);
+	void CreateGridFutuRay2(HTREEITEM hItemCategory);
+	void CreateGridFutuRay3(HTREEITEM hItemCategory);
+
 	BOOL LoadDetectorProfile();
 
 	CPropertyTree m_wndProperties;
@@ -64,6 +68,10 @@ public:
 	CPropertyGridEx m_wndGridRAY1;
 	CPropertyGridEx m_wndGridRAY2;
 	CPropertyGridEx m_wndGridRAY3;
+	
+	CPropertyGridEx m_wndGridFutuRay1;
+	CPropertyGridEx m_wndGridFutuRay2;
+	CPropertyGridEx m_wndGridFutuRay3;
 
 	CDetectorProfile m_DetectorProfile;
 	CDetectorManager* m_pDetectorManager;
