@@ -24,11 +24,16 @@ Global
 		{5FE28766-021C-4A66-9A3C-9255F4FB329C}.Release|x86.ActiveCfg = Release|Win32
 		{5FE28766-021C-4A66-9A3C-9255F4FB329C}.Release|x86.Build.0 = Release|Win32
 		{1F6538CE-376F-45C2-9D35-211B24A3729E}.Debug|x64.ActiveCfg = Debug
+		{1F6538CE-376F-45C2-9D35-211B24A3729E}.Debug|x64.Build.0 = Debug
 		{1F6538CE-376F-45C2-9D35-211B24A3729E}.Debug|x86.ActiveCfg = Debug
 		{1F6538CE-376F-45C2-9D35-211B24A3729E}.Release|x64.ActiveCfg = Release
+		{1F6538CE-376F-45C2-9D35-211B24A3729E}.Release|x64.Build.0 = Release
 		{1F6538CE-376F-45C2-9D35-211B24A3729E}.Release|x86.ActiveCfg = Release
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0DA92145-DE35-4EEF-8C10-FC0F1FF41498}
 	EndGlobalSection
 EndGlobal

@@ -196,7 +196,7 @@ BOOL CDLGDXD::Initialize()
 
 		ERR_CODE = LGDXD_GetDXDStatus();
 
-		if (ERR_CODE != LDRET_STATUS_READY)
+		if (ERR_CODE != LDRET_STATUS_READY && ERR_CODE != 4130) // #519
 		{
 			strLog.Format(L"[Initialize] FAIL TO GET DXD STATUS OK..");
 			UniTrace(strLog);
@@ -207,7 +207,7 @@ BOOL CDLGDXD::Initialize()
 		}
 		else
 		{
-			strLog.Format(L"[Initialize] GET DXD STATUS OK..");
+			strLog.Format(L"[Initialize] GET DXD STATUS OK..(%d)\n", ERR_CODE);
 			UniTrace(strLog);
 		}
 

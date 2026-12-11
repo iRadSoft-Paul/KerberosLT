@@ -639,7 +639,7 @@ BOOL CDFutuRayDXD::Reboot()
 	CString strLog;
 	g_bHasEvenCB = false;
 	g_nEventCbResult = -1;
-	int ret = 0;
+	//int ret = 0;
 	ret = InxSysReboot(m_nConnectID); //(the detector index)
 	ReceiveEvenCB();
 	if (g_nEventCbResult < 0)
@@ -1034,7 +1034,7 @@ UINT WINAPI AcqFRD(void* pArgument)
 	//	strLog.Format(L"[AcqHAD]: STOP ACQUISITION CALLED");
 	//	UniTrace(strLog);
 
-		pHAD->m_nStatus = _DET_CONNECTED_ONLY_;
+	//	pHAD->m_nStatus = _DET_CONNECTED_ONLY_;
 
 
 	if (pArg != NULL)

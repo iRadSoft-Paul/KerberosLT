@@ -8,6 +8,7 @@
 #include "StudyQueueSend.h"
 #include "Dlib_Intf.h"
 #include "VADAVIntf.h"
+#include "DFutuRayDXD.h"
 
 class CUserProfile;
 class CSystemProfile;
@@ -77,6 +78,7 @@ class CIGridUnit;
 class CIGridUnitManager;
 class CDHADManager;
 class CDRYManager;
+class CDFutuRayManager;
 class CUniDataBox
 {
 public:

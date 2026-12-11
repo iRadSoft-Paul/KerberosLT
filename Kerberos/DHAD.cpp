@@ -1623,9 +1623,9 @@ CString CDHADManager::GetCalibPathByMode()
 	{
 		Res += _T("\\");
 	}
-	if (m_CurrentParam->TrgMode == LineTrg)
-		Res.Format(_T("%sCalType-LineTrg\\"), Res);
-	else if (m_CurrentParam->TrgMode == AED)
+	//if (m_CurrentParam->TrgMode == LineTrg)
+	//	Res.Format(_T("%sCalType-LineTrg\\"), Res);
+	//else if (m_CurrentParam->TrgMode == AED)
 		Res.Format(_T("%sCalType-AED\\"), Res);
 
 	strLog.Format(L"[GetCalibPathByMode] %s\n", Res);
