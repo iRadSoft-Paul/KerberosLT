@@ -187,6 +187,13 @@ void CUniButton::OnMouseLeave()
 }
 
 
+void CUniButton::SetIcon(UINT resourceId)
+{
+	m_icon = static_cast<HICON>(::LoadImage(AfxGetResourceHandle(), MAKEINTRESOURCE(resourceId),
+		IMAGE_ICON, IconSize, IconSize, LR_SHARED));
+	Invalidate(FALSE);
+}
+
 void CUniButton::OnPaint()
 {
 	CPaintDC dc(this); // device context for painting
@@ -220,12 +227,23 @@ void CUniButton::OnPaint()
 		dc.SelectObject(poldbrush);
 		dc.SelectObject(poldpen);
 
-		CString strText;
-		//if(m_nCurStep < m_strText.GetCount())
-		strText = m_strText.GetAt(0);
+		const CString& label = m_strText.GetAt(0);
 		dc.SetTextColor(textCol);
 		poldfont = dc.SelectObject(&m_Font);
-		dc.DrawText(strText, rt, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+		UINT textStyle = DT_CENTER | DT_VCENTER | DT_SINGLELINE;
+		const int gap = 5;
+		const int padding = 4;
+		if (m_icon != NULL && rt.Width() > IconSize + gap + 2 * padding && rt.Height() >= IconSize)
+		{
+			const int labelWidth = min(dc.GetTextExtent(label).cx, rt.Width() - IconSize - gap - 2 * padding);
+			const int left = rt.left + (rt.Width() - IconSize - gap - labelWidth) / 2;
+			::DrawIconEx(dc.GetSafeHdc(), left, rt.CenterPoint().y - IconSize / 2,
+				m_icon, IconSize, IconSize, 0, NULL, DI_NORMAL);
+			rt.left = left + IconSize + gap;
+			rt.right = rt.left + labelWidth;
+			textStyle |= DT_END_ELLIPSIS;
+		}
+		dc.DrawText(label, rt, textStyle);
 		dc.SelectObject(poldfont);
 	}
 	else if (m_nMode == 1)

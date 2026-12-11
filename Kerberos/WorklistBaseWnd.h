@@ -12,7 +12,7 @@ using namespace std;
 const int minTabWidth = 170;
 const int minTabHeight = 45;
 const int szMenuWnd = 150;
-const int gapMenuWidth = 20;
+const int gapMenuWidth = 14;
 const int gapMenuHeight = 10;
 
 const int buttonMax = 12;
@@ -123,7 +123,11 @@ public:
 	void InitBtnSetting();
 	void BtnPositioning();
 	void GetImageFromDCM();
+private:
+	CToolTipCtrl m_toolTips;
+
 protected:
+	BOOL PreTranslateMessage(MSG* pMsg) override;
 	DECLARE_MESSAGE_MAP()
 public:
 	afx_msg int OnCreate(LPCREATESTRUCT lpCreateStruct);

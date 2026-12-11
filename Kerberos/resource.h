@@ -117,6 +117,25 @@
 #define IDD_IP_SETTING_RANGE            463
 #define IDD_FORMVIEW_STITCHING_TOOL     464
 #define IDD_STITCHING_PREVIEW_DLG       466
+#define IDI_WORKLIST_TAB_WORKLIST       468
+#define IDI_WORKLIST_TAB_MWL            469
+#define IDI_WORKLIST_TAB_NEW_PATIENT    470
+#define IDI_WORKLIST_TAB_EDIT           471
+#define IDI_WORKLIST_SEARCH             472
+#define IDI_WORKLIST_CLEAR              473
+#define IDI_WORKLIST_VIEWER             474
+#define IDI_WORKLIST_EDIT_INFO          475
+#define IDI_WORKLIST_DICOM_SEND         476
+#define IDI_WORKLIST_IMPORT_EXAM        477
+#define IDI_WORKLIST_DELETE_EXAM        478
+#define IDI_WORKLIST_EXIT               479
+#define IDI_WORKLIST_CREATE_EXAM        480
+#define IDI_WORKLIST_PASTE              481
+#define IDI_WORKLIST_MATCH              482
+#define IDI_WORKLIST_MINIMIZE           483
+#define IDI_WORKLIST_SETTINGS           484
+#define IDI_WORKLIST_CAPTURE            485
+#define IDI_WORKLIST_EMERGENCY          486
 #define IDT_CROP_GROUP                  550
 #define IDT_MARKING_GROUP               551
 #define IDT_CROP_RECT                   560
@@ -879,7 +898,7 @@
 // 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
-#define _APS_NEXT_RESOURCE_VALUE        468
+#define _APS_NEXT_RESOURCE_VALUE        487
 #define _APS_NEXT_COMMAND_VALUE         32813
 #define _APS_NEXT_CONTROL_VALUE         1284
 #define _APS_NEXT_SYMED_VALUE           323

@@ -67,15 +67,17 @@ void CNewPatientViewCmd::OnInitialUpdate()
 	CFormView::OnInitialUpdate();
 
 	// TODO: 여기에 특수화된 코드를 추가 및/또는 기본 클래스를 호출합니다.
-	m_FontBtn.CreateFont(20, 0, 0, 0, FW_EXTRABOLD, FALSE, FALSE, 0, DEFAULT_CHARSET, OUT_DEFAULT_PRECIS,
+	m_FontBtn.CreateFont(16, 0, 0, 0, FW_EXTRABOLD, FALSE, FALSE, 0, DEFAULT_CHARSET, OUT_DEFAULT_PRECIS,
 		CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY, DEFAULT_PITCH, L"Tahoma");
 	
 	m_btnCapture.SetTheme(xtpControlThemeVisualStudio2012Dark);
 	m_btnCapture.SetFont(&m_FontBtn);
+	m_btnCapture.SetWorklistIcon(IDI_WORKLIST_CAPTURE, L"Prepare capture for the new patient");
 	m_btnClear.SetTheme(xtpControlThemeVisualStudio2012Dark);
 	m_btnClear.SetFont(&m_FontBtn);
 	m_btnEmergency.SetTheme(xtpControlThemeVisualStudio2012Dark);
 	m_btnEmergency.SetFont(&m_FontBtn);
+	m_btnEmergency.SetWorklistIcon(IDI_WORKLIST_EMERGENCY, L"Prepare an emergency exam");
 
 	m_bInitialized = TRUE;
 }

@@ -1,4 +1,5 @@
 #pragma once
+#include "WorklistIconButton.h"
 #include "DatePickerCombo.h"
 #include "StaticVisual2012Dark.h"
 
@@ -40,8 +41,8 @@ public:
 	CStringArray m_arrSearchCondition;
 
 	vector<CRect> m_vBtnRect;
-	CRect m_rtBtnDateRange;
-	CRect m_rtBtnStudyStatus;
+
+
 	CUniButton* m_pBtnDateRange;
 	CUniButton* m_pBtnStudyStatus;
 	CUniButtonFactory m_UniBtnFac;
@@ -61,7 +62,7 @@ public:
 	BOOL m_bAutoSearchStarted;
 	BOOL m_bSearching;
 	// Method
-	void CalBtnRect();
+	void LayoutSearchControls();
 	static int CallbackNotify(int nBtnID, void* pBtnPack);
 	void CreateBtn();
 	void ClearBtn();
@@ -111,9 +112,9 @@ public:
 	CUniEdit m_edSearchMWLType2;
 	CDatePickerCombo m_cbSearchMWLDateTo;
 	CDatePickerCombo m_cbSearchMWLDateFrom;
-	CXTPButton m_btnCapture;
-	CXTPButton m_btnSearch;
-	CXTPButton m_btnClear;
+	CWorklistIconButton m_btnCapture;
+	CWorklistIconButton m_btnSearch;
+	CWorklistIconButton m_btnClear;
 	afx_msg void OnBtnSearch();
 	afx_msg void OnBtnCapture();
 	afx_msg void OnBtnClear();

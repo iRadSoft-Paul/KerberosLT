@@ -153,33 +153,8 @@ void CSearchViewEdit::OnSize(UINT nType, int cx, int cy)
 	// 스크롤 크기를 뷰의 크기로 맞추어 줌.
 	SetScaleToFitSize(rcClient.Size());
 
-	CalBtnRect();
-	// TODO: 여기에 메시지 처리기 코드를 추가합니다.
-	if (m_bInitialize == TRUE)
-	{
-		CRect rt;
-		for (int i = 0; i < m_vBtnRect.size(); i++)
-		{
-			rt = m_vBtnRect[i];
-			m_vUniBtn[i]->MoveWindow(&rt);
-			/*
-			if (i == 0)
-			{
-			m_btnView.MoveWindow(&rt);
-			}
-			else if (i == 1)
-			{
-			m_btnCapture.MoveWindow(&rt);
-			}
-			else if (i == 2)
-			{
-			m_btnSearch.MoveWindow(&rt);
-			}*/
-		}
-		m_pBtnCheckSearchDeleted->MoveWindow(m_rtCheckSearchDeleted);
-		//m_pBtnDateRange->MoveWindow(m_rtBtnDateRange);
-		//m_pBtnStudyStatus->MoveWindow(m_rtBtnStudyStatus);
-	}
+	if (m_bInitialize)
+		LayoutSearchControls();
 }
 
 
@@ -257,6 +232,9 @@ void CSearchViewEdit::OnInitialUpdate()
 	m_btnSearch.SetTheme(xtpControlThemeVisualStudio2012Dark);
 	m_btnCapture.SetTheme(xtpControlThemeVisualStudio2012Dark);
 	m_btnClear.SetTheme(xtpControlThemeVisualStudio2012Dark);
+	m_btnSearch.SetWorklistIcon(IDI_WORKLIST_SEARCH, L"Search exams");
+	m_btnClear.SetWorklistIcon(IDI_WORKLIST_CLEAR, L"Reset search filters");
+	m_btnCapture.SetWorklistIcon(IDI_WORKLIST_CAPTURE, L"Open the selected exam in this pane for capture");
 
 	m_pUniAttManager = new CUniAttManager;
 	m_pUniAttManager->Initialize();
@@ -343,6 +321,7 @@ void CSearchViewEdit::OnInitialUpdate()
 	//m_cbSearchCondition1.SetFocus();
 	m_pBtnCheckSearchDeleted->SetFont(&m_FontButton);
 	m_bInitialize = TRUE;
+	LayoutSearchControls();
 
 }
 
@@ -411,24 +390,22 @@ void CSearchViewEdit::ClearBtn()
 	m_vUniBtn.clear();
 }
 
-void CSearchViewEdit::CalBtnRect()
+void CSearchViewEdit::LayoutSearchControls()
 {
-	CRect rt, rtTemp, rtRef;
-	GetClientRect(rt);
-	int nBtnHeight = rt.Height() - (gapBtn * 4);
-	int nBtnWidth = nBtnHeight;
-	nBtnWidth += 10;
-	rtRef = rt;
-	m_vBtnRect.clear();
-	for (int i = 0; i < 3; i++)
-	{
-		rtTemp.SetRect(rtRef.right - (nBtnWidth*(i + 1)) - gapBtn*(i + 1), rtRef.top + gapBtn, rtRef.right - (nBtnWidth*i) - gapBtn*(i + 1), (rtRef.bottom - gapBtn)*2/3);
-		m_vBtnRect.push_back(rtTemp);
-	}
-	rtTemp = m_vBtnRect[2];
-	m_rtCheckSearchDeleted.SetRect(rtTemp.left + 5, rtTemp.bottom + gapBtn, rtTemp.right + 100, rtTemp.bottom + (rtRef.bottom - gapBtn) / 3 - gapBtn);
-	m_rtBtnDateRange.SetRect(1040, rtTemp.top + 5, 1130, rtTemp.bottom - 5);
-	m_rtBtnStudyStatus.SetRect(1135, rtTemp.top + 5, 1225, rtTemp.bottom - 5);
+	CRect area;
+	GetClientRect(area);
+	CRect row(area);
+	row.bottom = area.top + area.Height() * 2 / 3;
+	LayoutWorklistSearchButtons(row, gapBtn, m_vBtnRect);
+
+	for (size_t i = 0; i < m_vBtnRect.size(); ++i)
+		m_vUniBtn[i]->MoveWindow(m_vBtnRect[i]);
+
+	const CRect& search = m_vBtnRect.back();
+	const int checkTop = search.bottom + gapBtn;
+	const int checkHeight = max(0, min(24, area.bottom - gapBtn - checkTop));
+	m_pBtnCheckSearchDeleted->MoveWindow(search.left, checkTop,
+		m_vBtnRect.front().right - search.left, checkHeight);
 }
 
 int CSearchViewEdit::CallbackNotify(int nBtnID, void* pBtnPack)

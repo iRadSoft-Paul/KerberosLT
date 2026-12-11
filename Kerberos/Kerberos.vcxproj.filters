@@ -39,6 +39,9 @@
     <ClInclude Include="WorklistFrame.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
+    <ClInclude Include="WorklistIconButton.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
     <ClInclude Include="WorklistBaseWnd.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
@@ -1542,6 +1545,63 @@
       <Filter>리소스 파일</Filter>
     </Image>
     <Image Include="res\wireless3_bk.bmp">
+      <Filter>리소스 파일</Filter>
+    </Image>
+    <Image Include="res\worklist_worklist.ico">
+      <Filter>리소스 파일</Filter>
+    </Image>
+    <Image Include="res\worklist_mwl.ico">
+      <Filter>리소스 파일</Filter>
+    </Image>
+    <Image Include="res\worklist_new_patient.ico">
+      <Filter>리소스 파일</Filter>
+    </Image>
+    <Image Include="res\worklist_edit.ico">
+      <Filter>리소스 파일</Filter>
+    </Image>
+    <Image Include="res\worklist_search.ico">
+      <Filter>리소스 파일</Filter>
+    </Image>
+    <Image Include="res\worklist_clear_filters.ico">
+      <Filter>리소스 파일</Filter>
+    </Image>
+    <Image Include="res\worklist_viewer.ico">
+      <Filter>리소스 파일</Filter>
+    </Image>
+    <Image Include="res\worklist_edit_info.ico">
+      <Filter>리소스 파일</Filter>
+    </Image>
+    <Image Include="res\worklist_dicom_send.ico">
+      <Filter>리소스 파일</Filter>
+    </Image>
+    <Image Include="res\worklist_import_exam.ico">
+      <Filter>리소스 파일</Filter>
+    </Image>
+    <Image Include="res\worklist_delete_exam.ico">
+      <Filter>리소스 파일</Filter>
+    </Image>
+    <Image Include="res\worklist_exit.ico">
+      <Filter>리소스 파일</Filter>
+    </Image>
+    <Image Include="res\worklist_create_exam.ico">
+      <Filter>리소스 파일</Filter>
+    </Image>
+    <Image Include="res\worklist_paste.ico">
+      <Filter>리소스 파일</Filter>
+    </Image>
+    <Image Include="res\worklist_match.ico">
+      <Filter>리소스 파일</Filter>
+    </Image>
+    <Image Include="res\worklist_minimize.ico">
+      <Filter>리소스 파일</Filter>
+    </Image>
+    <Image Include="res\worklist_settings.ico">
+      <Filter>리소스 파일</Filter>
+    </Image>
+    <Image Include="res\worklist_capture.ico">
+      <Filter>리소스 파일</Filter>
+    </Image>
+    <Image Include="res\worklist_emergency.ico">
       <Filter>리소스 파일</Filter>
     </Image>
     <Image Include="res\plugin_task_bar.bmp">

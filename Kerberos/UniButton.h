@@ -53,6 +53,12 @@ public:
 	void SetFontName(CString strFont) { m_strFontName = strFont; };
 	void SetFontHeight(float fHeight) { m_fFontHeight = fHeight; };
 	void SetCurStep(int nStep);
+	void SetIcon(UINT resourceId);
+
+private:
+	static const int IconSize = 20;
+	HICON m_icon = NULL;
+
 protected:
 	DECLARE_MESSAGE_MAP()
 public:

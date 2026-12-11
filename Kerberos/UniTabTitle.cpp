@@ -20,9 +20,9 @@ CUniTabTitle::CUniTabTitle()
 	m_fFontHeight = 25.0;
 	m_strFontName = L"Tahoma";
 
-	m_bkActColor = DEFAULT_TAB_OUTLINE_COL;
+	m_bkActColor = RGB(21, 76, 116);
 	m_FontCol = DEFAULT_TAB_OUTLINE_COL;
-	m_FontColAct = DEFAULT_BK_COL;
+	m_FontColAct = DEFAULT_WHITE;
 	m_OutCol = DEFAULT_TAB_OUTLINE_COL;
 }
 
@@ -35,6 +35,8 @@ BEGIN_MESSAGE_MAP(CUniTabTitle, CWnd)
 	ON_WM_CREATE()
 	ON_WM_LBUTTONDOWN()
 	ON_WM_PAINT()
+	ON_WM_MOUSEMOVE()
+	ON_WM_MOUSELEAVE()
 	ON_WM_RBUTTONDOWN()
 	ON_WM_SIZE()
 END_MESSAGE_MAP()
@@ -69,6 +71,34 @@ void CUniTabTitle::OnLButtonDown(UINT nFlags, CPoint point)
 }
 
 
+void CUniTabTitle::SetIcon(UINT resourceId)
+{
+	m_icon = static_cast<HICON>(::LoadImage(AfxGetResourceHandle(), MAKEINTRESOURCE(resourceId),
+		IMAGE_ICON, IconSize, IconSize, LR_SHARED));
+	Invalidate(FALSE);
+}
+
+void CUniTabTitle::OnMouseMove(UINT nFlags, CPoint point)
+{
+	if (!m_hover)
+	{
+		TRACKMOUSEEVENT tracking = { sizeof(tracking), TME_LEAVE, GetSafeHwnd(), 0 };
+		if (::TrackMouseEvent(&tracking))
+		{
+			m_hover = true;
+			Invalidate(FALSE);
+		}
+	}
+	CWnd::OnMouseMove(nFlags, point);
+}
+
+void CUniTabTitle::OnMouseLeave()
+{
+	m_hover = false;
+	Invalidate(FALSE);
+	CWnd::OnMouseLeave();
+}
+
 void CUniTabTitle::OnPaint()
 {
 	CPaintDC dc(this); // device context for painting
@@ -76,38 +106,36 @@ void CUniTabTitle::OnPaint()
 					   // 그리기 메시지에 대해서는 CWnd::OnPaint()을(를) 호출하지 마십시오.
 	CRect rt;
 	GetClientRect(rt);
-	CPen pen, *poldpen;
-	CBrush brush, *poldbrush = NULL, brushTitle;
-	CFont* poldfont = NULL;
-	COLORREF textCol;
+	COLORREF background = m_bkColor;
 	if (m_bActive)
-	{
-		brush.CreateSolidBrush(m_bkActColor);
-		pen.CreatePen(PS_SOLID, m_nOutline, m_OutCol);
-		poldbrush = dc.SelectObject(&brush);
-		poldpen = dc.SelectObject(&pen);
-		textCol = m_FontColAct;
-		dc.SetBkColor(m_bkActColor);
-	}
-	else
-	{
-		brush.CreateSolidBrush(m_bkColor);
-		pen.CreatePen(PS_SOLID, m_nOutline, m_OutCol);
-		poldbrush = dc.SelectObject(&brush);
-		poldpen = dc.SelectObject(&pen);
-		textCol = m_FontCol;
-		dc.SetBkColor(m_bkColor);
-	}
-	dc.Rectangle(&rt);
-	dc.SelectObject(poldbrush);
-	dc.SelectObject(poldpen);
+		background = m_bkActColor;
+	else if (m_hover)
+		background = DEFAULT_BK_COL_LIGHT;
 
-	CString strText;
-	strText = m_strText;
-	dc.SetTextColor(textCol);
-	poldfont = dc.SelectObject(&m_Font);
-	dc.DrawText(strText, rt, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
-	dc.SelectObject(poldfont);
+	CPen pen(PS_SOLID, m_nOutline, m_OutCol);
+	CBrush brush(background);
+	CPen* oldPen = dc.SelectObject(&pen);
+	CBrush* oldBrush = dc.SelectObject(&brush);
+	dc.Rectangle(&rt);
+	dc.SelectObject(oldBrush);
+	dc.SelectObject(oldPen);
+
+	dc.SetBkMode(TRANSPARENT);
+	dc.SetTextColor(m_bActive ? m_FontColAct : m_FontCol);
+	CFont* oldFont = dc.SelectObject(&m_Font);
+	const int gap = 8;
+	const int padding = 6;
+	if (m_icon != NULL && rt.Width() > IconSize + gap + 2 * padding && rt.Height() >= IconSize)
+	{
+		const int labelWidth = min(dc.GetTextExtent(m_strText).cx, rt.Width() - IconSize - gap - 2 * padding);
+		const int left = rt.left + (rt.Width() - IconSize - gap - labelWidth) / 2;
+		::DrawIconEx(dc.GetSafeHdc(), left, rt.CenterPoint().y - IconSize / 2,
+			m_icon, IconSize, IconSize, 0, NULL, DI_NORMAL);
+		rt.left = left + IconSize + gap;
+		rt.right = rt.left + labelWidth;
+	}
+	dc.DrawText(m_strText, rt, DT_CENTER | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
+	dc.SelectObject(oldFont);
 }
 
 

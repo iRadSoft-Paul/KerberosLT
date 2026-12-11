@@ -6,7 +6,7 @@ using namespace std;
 const int gap_btn = 10;
 const int num_btn = 3;
 const int height_btn = 50;
-#include <XTToolkitPro.h>   // Codejock Software Components
+#include "WorklistIconButton.h"
 
 // CNewPatientViewCmd Æû ºäÀÔ´Ï´Ù.
 class CNewPatientFrame;
@@ -47,9 +47,9 @@ public:
 	afx_msg HBRUSH OnCtlColor(CDC* pDC, CWnd* pWnd, UINT nCtlColor);
 	afx_msg void OnPaint();
 	afx_msg void OnSize(UINT nType, int cx, int cy);
-	CXTPButton m_btnCapture;
+	CWorklistIconButton m_btnCapture;
 	CXTPButton m_btnClear;
-	CXTPButton m_btnEmergency;
+	CWorklistIconButton m_btnEmergency;
 	afx_msg void OnBtnCapture();
 	afx_msg void OnBtnClear();
 	afx_msg void OnBtnEmergency();

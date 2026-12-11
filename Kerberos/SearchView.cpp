@@ -138,32 +138,8 @@ void CSearchView::OnSize(UINT nType, int cx, int cy)
 	// 스크롤 크기를 뷰의 크기로 맞추어 줌.
 	SetScaleToFitSize(rcClient.Size());
 
-	CalBtnRect();
-	// TODO: 여기에 메시지 처리기 코드를 추가합니다.
-	if (m_bInitialize == TRUE)
-	{
-		CRect rt;
-		for (int i = 0; i < m_vBtnRect.size(); i++)
-		{
-			rt = m_vBtnRect[i];
-			m_vUniBtn[i]->MoveWindow(&rt);
-			/*
-			if (i == 0)
-			{
-				m_btnView.MoveWindow(&rt);
-			}
-			else if (i == 1)
-			{
-				m_btnCapture.MoveWindow(&rt);
-			}
-			else if (i == 2)
-			{
-				m_btnSearch.MoveWindow(&rt);
-			}*/
-		}
-		m_pBtnDateRange->MoveWindow(m_rtBtnDateRange);
-		m_pBtnStudyStatus->MoveWindow(m_rtBtnStudyStatus);
-	}
+	if (m_bInitialize)
+		LayoutSearchControls();
 }
 
 
@@ -219,6 +195,9 @@ void CSearchView::OnInitialUpdate()
 	m_btnSearch.SetTheme(xtpControlThemeVisualStudio2012Dark);
 	m_btnCapture.SetTheme(xtpControlThemeVisualStudio2012Dark);
 	m_btnClear.SetTheme(xtpControlThemeVisualStudio2012Dark);
+	m_btnSearch.SetWorklistIcon(IDI_WORKLIST_SEARCH, L"Search exams");
+	m_btnClear.SetWorklistIcon(IDI_WORKLIST_CLEAR, L"Reset search filters");
+	m_btnCapture.SetWorklistIcon(IDI_WORKLIST_CAPTURE, L"Open the selected exam for capture");
 	
 //	m_btnSearch.SetFont(&m_FontButton);
 //	m_btnCapture.SetFont(&m_FontButton);
@@ -317,6 +296,7 @@ void CSearchView::OnInitialUpdate()
 
 
 	m_bInitialize = TRUE;
+	LayoutSearchControls();
 
 	SetTimer(101, 2000, NULL);
 	
@@ -328,12 +308,12 @@ void CSearchView::CreateBtn()
 
 	m_UniBtnFac.RegisterEventHandler((UniBtnNotify)CSearchView::CallbackNotify);
 	
-	m_pBtnDateRange =	(CUniButton*)m_UniBtnFac.CreateBtn(1, CRect(0, 0, 0, 0), L"1 Day", L"Tahoma", 25.0,
+	m_pBtnDateRange =	(CUniButton*)m_UniBtnFac.CreateBtn(1, CRect(0, 0, 0, 0), L"1 Day", L"Tahoma", 18.0,
 		DEFAULT_WHITE, DEFAULT_WHITE, DEFAULT_BK_COL, DEFAULT_BK_SELECT);
 	m_pBtnDateRange->AddStep(L"3 Days");
 	m_pBtnDateRange->AddStep(L"1 Week");
 
-	m_pBtnStudyStatus = (CUniButton*)m_UniBtnFac.CreateBtn(1, CRect(0, 0, 0, 0), L"MWL", L"Tahoma", 25.0,
+	m_pBtnStudyStatus = (CUniButton*)m_UniBtnFac.CreateBtn(1, CRect(0, 0, 0, 0), L"MWL", L"Tahoma", 18.0,
 		DEFAULT_WHITE, DEFAULT_WHITE, DEFAULT_BK_COL, DEFAULT_BK_SELECT);
 	m_pBtnStudyStatus->AddStep(L"Exam");
 	m_pBtnStudyStatus->AddStep(L"Sent");
@@ -382,22 +362,24 @@ void CSearchView::ClearBtn()
 	m_vUniBtn.clear();
 }
 
-void CSearchView::CalBtnRect()
+void CSearchView::LayoutSearchControls()
 {
-	CRect rt, rtTemp, rtRef;
-	GetClientRect(rt);
-	int nBtnHeight = rt.Height() - (gapBtn * 2);
-	int nBtnWidth = nBtnHeight;
-	nBtnWidth += 10;
-	rtRef = rt;
-	m_vBtnRect.clear();
-	for (int i = 0; i < 3; i++)
-	{
-		rtTemp.SetRect(rtRef.right - (nBtnWidth*(i+1)) - gapBtn*(i+1), rtRef.top + gapBtn, rtRef.right - (nBtnWidth*i) - gapBtn*(i+1), rtRef.bottom - gapBtn);
-		m_vBtnRect.push_back(rtTemp);
-	}
-	m_rtBtnDateRange.SetRect(1100, rtTemp.top + 5, 1190, rtTemp.bottom - 5);
-	m_rtBtnStudyStatus.SetRect(1195, rtTemp.top + 5, 1285, rtTemp.bottom - 5);
+	CRect area;
+	GetClientRect(area);
+	LayoutWorklistSearchButtons(area, gapBtn, m_vBtnRect);
+
+	for (size_t i = 0; i < m_vBtnRect.size(); ++i)
+		m_vUniBtn[i]->MoveWindow(m_vBtnRect[i]);
+
+	CRect dateInput;
+	m_cbDateTo.GetWindowRect(dateInput);
+	ScreenToClient(dateInput);
+	const CRect& search = m_vBtnRect.back();
+	const int presetWidth = max(0, min(90, (search.left - dateInput.right - 3 * gapBtn) / 2));
+	const int statusRight = search.left - gapBtn;
+	const int dateRight = statusRight - presetWidth - gapBtn;
+	m_pBtnStudyStatus->MoveWindow(statusRight - presetWidth, search.top, presetWidth, search.Height());
+	m_pBtnDateRange->MoveWindow(dateRight - presetWidth, search.top, presetWidth, search.Height());
 }
 
 HBRUSH CSearchView::OnCtlColor(CDC* pDC, CWnd* pWnd, UINT nCtlColor)

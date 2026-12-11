@@ -1,4 +1,5 @@
 #pragma once
+#include "WorklistIconButton.h"
 #include "afxwin.h"
 #include "SearchView.h"
 
@@ -28,8 +29,8 @@ public:
 	CStringArray m_arrSearchCondition;
 
 	vector<CRect> m_vBtnRect;
-	CRect m_rtBtnDateRange;
-	CRect m_rtBtnStudyStatus;
+
+
 	CUniButton* m_pBtnDateRange;
 	CUniButton* m_pBtnStudyStatus;
 	CUniButtonFactory m_UniBtnFac;
@@ -47,9 +48,9 @@ public:
 
 	int m_nViewLoc;
 	CButton* m_pBtnCheckSearchDeleted;
-	CRect m_rtCheckSearchDeleted;
+
 	// Method
-	void CalBtnRect();
+	void LayoutSearchControls();
 	static int CallbackNotify(int nBtnID, void* pBtnPack);
 	void CreateBtn();
 	void ClearBtn();
@@ -98,9 +99,9 @@ public:
 	CUniEdit m_edSearchType1;
 	CDatePickerCombo m_cbSearchDateFrom;
 	CDatePickerCombo m_cbSearchDateTo;
-	CXTPButton m_btnSearch;
-	CXTPButton m_btnCapture;
-	CXTPButton m_btnClear;
+	CWorklistIconButton m_btnSearch;
+	CWorklistIconButton m_btnCapture;
+	CWorklistIconButton m_btnClear;
 	CStaticVisual2012Dark m_stDash;
 	afx_msg HBRUSH OnCtlColor(CDC* pDC, CWnd* pWnd, UINT nCtlColor);
 	virtual void OnInitialUpdate();

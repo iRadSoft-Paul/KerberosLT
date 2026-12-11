@@ -64,15 +64,6 @@ CWorklistBaseWnd::CWorklistBaseWnd()
 	m_strFontName = L"Tahoma";
 	m_pWorklistFrame = NULL;
 	
-	for(int i=0; i < buttonNum; i++)
-		m_nBtnUseUniWorklist[buttonNum] = -1;
-	for (int i = 0; i < buttonNumMWL; i++)
-		m_nBtnUseMWL[buttonNumMWL] = -1;
-	for (int i = 0; i < buttonNumNewPatient; i++)
-		m_nBtnUseNewPatient[buttonNumNewPatient] = -1;
-	for (int i = 0; i < buttonNumEdit; i++)
-		m_nBtnUseEdit[buttonNumEdit] = -1;
-
 	m_nWndType = 0;
 	InitBtnSetting();
 }
@@ -119,6 +110,9 @@ int CWorklistBaseWnd::OnCreate(LPCREATESTRUCT lpCreateStruct)
 		CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY, DEFAULT_PITCH, m_strFontName);
 	//int nCount = m_vTabTitle.size();
 
+	if (m_toolTips.Create(this, TTS_NOPREFIX))
+		m_toolTips.SetDelayTime(TTDT_INITIAL, 500);
+
 	CreateTabWnd();
 	CreateButton();
 	m_pWorklistTaskbarWnd = new CWorklistTaskbarWnd;
@@ -128,6 +122,14 @@ int CWorklistBaseWnd::OnCreate(LPCREATESTRUCT lpCreateStruct)
 
 	SetTimer(200, 1000, NULL);
 	return 0;
+}
+
+BOOL CWorklistBaseWnd::PreTranslateMessage(MSG* pMsg)
+{
+	if (m_toolTips.GetSafeHwnd() != NULL)
+		m_toolTips.RelayEvent(pMsg);
+
+	return CWnd::PreTranslateMessage(pMsg);
 }
 
 void CWorklistBaseWnd::InitBtnSetting()
@@ -349,6 +351,8 @@ BOOL CWorklistBaseWnd::CreateTabWnd()
 	{
 		CUniTabTitle* pTabTitle = NULL;
 		CWorklistTabWnd* pTabWnd = NULL;
+		UINT iconId = 0;
+		LPCTSTR tooltip = NULL;
 		switch (i)
 		{
 		case 0:
@@ -357,6 +361,8 @@ BOOL CWorklistBaseWnd::CreateTabWnd()
 			pTabTitle->SetBkColor(DEFAULT_BK_COL);
 			pTabTitle->SetTabBase(this);
 			pTabTitle->m_strText = L"Worklist";
+			iconId = IDI_WORKLIST_TAB_WORKLIST;
+			tooltip = L"Search and open local exams";
 			pTabTitle->SetActive(TRUE);
 			//////////////////////////////////////////////////////////////////////////////////////
 			pTabWnd = m_WorklistTabFac.CreateUniTab(L"UNIWORKLIST", this);
@@ -370,6 +376,8 @@ BOOL CWorklistBaseWnd::CreateTabWnd()
 			pTabTitle->SetBkColor(DEFAULT_BK_COL);
 			pTabTitle->SetTabBase(this);
 			pTabTitle->m_strText = L"MWL";
+			iconId = IDI_WORKLIST_TAB_MWL;
+			tooltip = L"Modality Worklist: view scheduled exam orders";
 			//////////////////////////////////////////////////////////////////////////////////////
 			pTabWnd = m_WorklistTabFac.CreateUniTab(L"MWL", this);
 			if (pTabWnd != NULL)
@@ -382,6 +390,8 @@ BOOL CWorklistBaseWnd::CreateTabWnd()
 			pTabTitle->SetBkColor(DEFAULT_BK_COL);
 			pTabTitle->SetTabBase(this);
 			pTabTitle->m_strText = L"New Patient";
+			iconId = IDI_WORKLIST_TAB_NEW_PATIENT;
+			tooltip = L"Register a new patient";
 			//////////////////////////////////////////////////////////////////////////////////////
 			pTabWnd = m_WorklistTabFac.CreateUniTab(L"NP", this);
 			if (pTabWnd != NULL)
@@ -391,6 +401,8 @@ BOOL CWorklistBaseWnd::CreateTabWnd()
 		case 3:
 			pTabTitle = new CUniTabTitle;
 			pTabTitle->m_strText = L"Edit";
+			iconId = IDI_WORKLIST_TAB_EDIT;
+			tooltip = L"Edit and match exams";
 			pTabTitle->Create(NULL, NULL, WS_CHILD | WS_VISIBLE, CRect(0, 0, 0, 0), this, 1001 + i, NULL);
 			pTabTitle->SetBkColor(DEFAULT_BK_COL);
 			pTabTitle->SetTabBase(this);
@@ -405,6 +417,10 @@ BOOL CWorklistBaseWnd::CreateTabWnd()
 		}
 		if (pTabTitle != NULL)
 		{
+			pTabTitle->SetIcon(iconId);
+			pTabTitle->SetWindowText(pTabTitle->m_strText);
+			if (m_toolTips.GetSafeHwnd() != NULL)
+				m_toolTips.AddTool(pTabTitle, tooltip);
 			m_vTabTitle.push_back(pTabTitle);
 		}
 		
@@ -665,6 +681,8 @@ BOOL CWorklistBaseWnd::ClearTabWnd()
 		for (int i = 0; i < m_vTabTitle.size(); i++)
 		{
 			CUniTabTitle* pTabTitle = m_vTabTitle[i];
+			if (m_toolTips.GetSafeHwnd() != NULL)
+				m_toolTips.DelTool(pTabTitle);
 			pTabTitle->DestroyWindow();
 			delete pTabTitle;
 		}
@@ -791,62 +809,47 @@ void CWorklistBaseWnd::OnClose()
 
 BOOL CWorklistBaseWnd::CreateButton()
 {
+	struct ButtonAppearance
+	{
+		LPCTSTR label;
+		UINT iconId;
+		LPCTSTR tooltip;
+	};
 
-	
+	// The order matches BtnSet and the IDs supplied by CUniButtonFactory.
+	static const ButtonAppearance buttons[] =
+	{
+		{ L"Edit Info", IDI_WORKLIST_EDIT_INFO, L"Edit patient and exam information" },
+		{ L"DICOM Send", IDI_WORKLIST_DICOM_SEND, L"Send selected exams via DICOM" },
+		{ L"Import Exam", IDI_WORKLIST_IMPORT_EXAM, L"Import an exam" },
+		{ L"Delete Exam", IDI_WORKLIST_DELETE_EXAM, L"Delete the selected exam" },
+		{ L"Viewer", IDI_WORKLIST_VIEWER, L"Return to Viewer" },
+		{ L"Exit", IDI_WORKLIST_EXIT, L"Exit the application" },
+		{ L"Create New", IDI_WORKLIST_CREATE_EXAM, L"Create a new exam" },
+		{ L"Copy", 0, NULL },
+		{ L"Paste", IDI_WORKLIST_PASTE, L"Paste into the right exam list" },
+		{ L"Match", IDI_WORKLIST_MATCH, L"Match selected exams" },
+		{ L"Minimize", IDI_WORKLIST_MINIMIZE, L"Minimize the application" },
+		{ L"Config", IDI_WORKLIST_SETTINGS, L"Open application settings" },
+	};
+	static_assert(_countof(buttons) == buttonMax, "Button appearance must match BtnSet.");
+
 	m_UniBtnFac.SetParentWnd(this);
-	CUniButton* pBtn = NULL;
-	m_UniBtnFac.RegisterEventHandler((UniBtnNotify)CWorklistBaseWnd::CallbackNotify);
-	
-	//pBtn = (CUniButton*)m_UniBtnFac.CreateBtn(1, CRect(0, 0, 0, 0), L"Unified", L"Tahoma", 20.0, DEFAULT_TAB_OUTLINE_COL, DEFAULT_TAB_OUTLINE_COL, DEFAULT_BK_COL, DEFAULT_BK_SELECT);
-	//if(pBtn != NULL) 	m_vBtn.push_back(pBtn);
+	m_UniBtnFac.RegisterEventHandler(CWorklistBaseWnd::CallbackNotify);
+	for (const ButtonAppearance& appearance : buttons)
+	{
+		CUniButton* button = static_cast<CUniButton*>(m_UniBtnFac.CreateBtn(0, CRect(0, 0, 0, 0),
+			appearance.label, L"Tahoma", 14.0, DEFAULT_WHITE, DEFAULT_WHITE, DEFAULT_BK_COL, DEFAULT_BK_SELECT));
+		if (button == NULL)
+			continue;
 
-	//pBtn = (CUniButton*)m_UniBtnFac.CreateBtn(1, CRect(0, 0, 0, 0), L"MWL", L"Tahoma", 20.0, DEFAULT_TAB_OUTLINE_COL, DEFAULT_TAB_OUTLINE_COL, DEFAULT_BK_COL, DEFAULT_BK_SELECT);
-	//if (pBtn != NULL) 	m_vBtn.push_back(pBtn);
-
-	//pBtn = (CUniButton*)m_UniBtnFac.CreateBtn(1, CRect(0, 0, 0, 0), L"Exam", L"Tahoma", 20.0, DEFAULT_TAB_OUTLINE_COL, DEFAULT_TAB_OUTLINE_COL, DEFAULT_BK_COL, DEFAULT_BK_SELECT);
-	//if (pBtn != NULL) 	m_vBtn.push_back(pBtn);
-
-	pBtn = (CUniButton*)m_UniBtnFac.CreateBtn(0, CRect(0, 0, 0, 0), L"Edit Info", L"Tahoma", 20.0, DEFAULT_TAB_OUTLINE_COL, DEFAULT_TAB_OUTLINE_COL, DEFAULT_BK_COL, DEFAULT_BK_SELECT);
-	if (pBtn != NULL) 	m_vBtn.push_back(pBtn);
-
-	pBtn = (CUniButton*)m_UniBtnFac.CreateBtn(0, CRect(0, 0, 0, 0), L"DICOM Send", L"Tahoma", 20.0, DEFAULT_TAB_OUTLINE_COL, DEFAULT_TAB_OUTLINE_COL, DEFAULT_BK_COL, DEFAULT_BK_SELECT);
-	if (pBtn != NULL) 	m_vBtn.push_back(pBtn);
-
-	//pBtn = (CUniButton*)m_UniBtnFac.CreateBtn(0, CRect(0, 0, 0, 0), L"DICOM Print", L"Tahoma", 20.0, DEFAULT_TAB_OUTLINE_COL, DEFAULT_TAB_OUTLINE_COL, DEFAULT_BK_COL, DEFAULT_BK_SELECT);
-	//if (pBtn != NULL) 	m_vBtn.push_back(pBtn);
-
-	pBtn = (CUniButton*)m_UniBtnFac.CreateBtn(0, CRect(0, 0, 0, 0), L"Import Exam", L"Tahoma", 20.0, DEFAULT_TAB_OUTLINE_COL, DEFAULT_TAB_OUTLINE_COL, DEFAULT_BK_COL, DEFAULT_BK_SELECT);
-	if (pBtn != NULL) 	m_vBtn.push_back(pBtn);
-
-	pBtn = (CUniButton*)m_UniBtnFac.CreateBtn(0, CRect(0, 0, 0, 0), L"Delete Exam", L"Tahoma", 20.0, DEFAULT_TAB_OUTLINE_COL, DEFAULT_TAB_OUTLINE_COL, DEFAULT_BK_COL, DEFAULT_BK_SELECT);
-	if (pBtn != NULL) 	m_vBtn.push_back(pBtn);
-
-	pBtn = (CUniButton*)m_UniBtnFac.CreateBtn(0, CRect(0, 0, 0, 0), L"Viewer", L"Tahoma", 20.0, DEFAULT_TAB_OUTLINE_COL, DEFAULT_TAB_OUTLINE_COL, DEFAULT_BK_COL, DEFAULT_BK_SELECT);
-	if (pBtn != NULL) 	m_vBtn.push_back(pBtn);
-
-	pBtn = (CUniButton*)m_UniBtnFac.CreateBtn(0, CRect(0, 0, 0, 0), L"Exit", L"Tahoma", 20.0, DEFAULT_TAB_OUTLINE_COL, DEFAULT_TAB_OUTLINE_COL, DEFAULT_BK_COL, DEFAULT_BK_SELECT);
-	if (pBtn != NULL) 	m_vBtn.push_back(pBtn);
-
-	pBtn = (CUniButton*)m_UniBtnFac.CreateBtn(0, CRect(0, 0, 0, 0), L"Create New", L"Tahoma", 20.0, DEFAULT_TAB_OUTLINE_COL, DEFAULT_TAB_OUTLINE_COL, DEFAULT_BK_COL, DEFAULT_BK_SELECT);
-	if (pBtn != NULL) 	m_vBtn.push_back(pBtn);
-
-	pBtn = (CUniButton*)m_UniBtnFac.CreateBtn(0, CRect(0, 0, 0, 0), L"Copy", L"Tahoma", 20.0, DEFAULT_TAB_OUTLINE_COL, DEFAULT_TAB_OUTLINE_COL, DEFAULT_BK_COL, DEFAULT_BK_SELECT);
-	if (pBtn != NULL) 	m_vBtn.push_back(pBtn);
-
-	pBtn = (CUniButton*)m_UniBtnFac.CreateBtn(0, CRect(0, 0, 0, 0), L"Paste", L"Tahoma", 20.0, DEFAULT_TAB_OUTLINE_COL, DEFAULT_TAB_OUTLINE_COL, DEFAULT_BK_COL, DEFAULT_BK_SELECT);
-	if (pBtn != NULL) 	m_vBtn.push_back(pBtn);
-
-	pBtn = (CUniButton*)m_UniBtnFac.CreateBtn(0, CRect(0, 0, 0, 0), L"Match", L"Tahoma", 20.0, DEFAULT_TAB_OUTLINE_COL, DEFAULT_TAB_OUTLINE_COL, DEFAULT_BK_COL, DEFAULT_BK_SELECT);
-	if (pBtn != NULL) 	m_vBtn.push_back(pBtn);
-
-	pBtn = (CUniButton*)m_UniBtnFac.CreateBtn(0, CRect(0, 0, 0, 0), L"Minimize", L"Tahoma", 20.0, DEFAULT_TAB_OUTLINE_COL, DEFAULT_TAB_OUTLINE_COL, DEFAULT_BK_COL, DEFAULT_BK_SELECT);
-	if (pBtn != NULL) 	m_vBtn.push_back(pBtn);
-
-	pBtn = (CUniButton*)m_UniBtnFac.CreateBtn(0, CRect(0, 0, 0, 0), L"Config", L"Tahoma", 20.0, DEFAULT_TAB_OUTLINE_COL, DEFAULT_TAB_OUTLINE_COL, DEFAULT_BK_COL, DEFAULT_BK_SELECT);
-	if (pBtn != NULL) 	m_vBtn.push_back(pBtn);
-	
-	//m_pBtn2->AddStep(L"TEST2");
-	//m_pBtn2->AddStep(L"TEST3");
+		button->SetWindowText(appearance.label);
+		if (appearance.iconId != 0)
+			button->SetIcon(appearance.iconId);
+		if (appearance.tooltip != NULL && m_toolTips.GetSafeHwnd() != NULL)
+			m_toolTips.AddTool(button, appearance.tooltip);
+		m_vBtn.push_back(button);
+	}
 	return TRUE;
 }
 
@@ -859,6 +862,8 @@ BOOL CWorklistBaseWnd::ClearButton()
 			CUniButton* pBtn = m_vBtn[i];
 			if (pBtn != NULL)
 			{
+				if (m_toolTips.GetSafeHwnd() != NULL)
+					m_toolTips.DelTool(pBtn);
 				pBtn->DestroyWindow();
 				delete pBtn;
 			}

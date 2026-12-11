@@ -76,6 +76,26 @@ IDI_PLUG_OUT            ICON                    "res\\plug-red-64.ico"
 
 IDI_PLUG_IN             ICON                    "res\\plug-green-64.ico"
 
+IDI_WORKLIST_TAB_WORKLIST        ICON                    "res\\worklist_worklist.ico"
+IDI_WORKLIST_TAB_MWL             ICON                    "res\\worklist_mwl.ico"
+IDI_WORKLIST_TAB_NEW_PATIENT     ICON                    "res\\worklist_new_patient.ico"
+IDI_WORKLIST_TAB_EDIT            ICON                    "res\\worklist_edit.ico"
+IDI_WORKLIST_SEARCH              ICON                    "res\\worklist_search.ico"
+IDI_WORKLIST_CLEAR               ICON                    "res\\worklist_clear_filters.ico"
+IDI_WORKLIST_VIEWER              ICON                    "res\\worklist_viewer.ico"
+IDI_WORKLIST_EDIT_INFO           ICON                    "res\\worklist_edit_info.ico"
+IDI_WORKLIST_DICOM_SEND          ICON                    "res\\worklist_dicom_send.ico"
+IDI_WORKLIST_IMPORT_EXAM         ICON                    "res\\worklist_import_exam.ico"
+IDI_WORKLIST_DELETE_EXAM         ICON                    "res\\worklist_delete_exam.ico"
+IDI_WORKLIST_EXIT                ICON                    "res\\worklist_exit.ico"
+IDI_WORKLIST_CREATE_EXAM         ICON                    "res\\worklist_create_exam.ico"
+IDI_WORKLIST_PASTE               ICON                    "res\\worklist_paste.ico"
+IDI_WORKLIST_MATCH               ICON                    "res\\worklist_match.ico"
+IDI_WORKLIST_MINIMIZE            ICON                    "res\\worklist_minimize.ico"
+IDI_WORKLIST_SETTINGS            ICON                    "res\\worklist_settings.ico"
+IDI_WORKLIST_CAPTURE             ICON                    "res\\worklist_capture.ico"
+IDI_WORKLIST_EMERGENCY           ICON                    "res\\worklist_emergency.ico"
+
 
 /////////////////////////////////////////////////////////////////////////////
 //
@@ -259,9 +279,9 @@ BEGIN
     EDITTEXT        IDC_ED_SEARCH_TYPE_2,312,8,102,21,ES_AUTOHSCROLL
     COMBOBOX        IDC_CB_SEARCH_DATE_FROM,417,8,94,20,CBS_DROPDOWN | WS_VSCROLL | WS_TABSTOP,WS_EX_CLIENTEDGE | WS_EX_STATICEDGE
     COMBOBOX        IDC_CB_SEARCH_DATE_TO,523,8,94,20,CBS_DROPDOWN | WS_VSCROLL | WS_TABSTOP,WS_EX_CLIENTEDGE | WS_EX_STATICEDGE
-    PUSHBUTTON      "Search",IDC_BTN_SEARCH,735,6,25,20
-    PUSHBUTTON      "Capture",IDC_BTN_CAPTURE,764,6,25,20
-    PUSHBUTTON      "Clear",IDC_BTN_CLEAR_SEARCH,791,6,25,20
+    PUSHBUTTON      "Search",IDC_BTN_SEARCH,639,2,57,28
+    PUSHBUTTON      "Capture",IDC_BTN_CAPTURE,699,2,57,28
+    PUSHBUTTON      "Reset",IDC_BTN_CLEAR_SEARCH,759,2,57,28
     LTEXT           "-",IDC_ST_TO,514,12,8,8
 END
 
@@ -288,9 +308,9 @@ BEGIN
     EDITTEXT        IDC_ED_SEARCH_MWL_TYPE_2,328,8,112,21,ES_AUTOHSCROLL
     COMBOBOX        IDC_CB_SEARCH_MWL_DATE_FROM,441,8,79,20,CBS_DROPDOWN | WS_VSCROLL | WS_TABSTOP,WS_EX_CLIENTEDGE | WS_EX_STATICEDGE
     COMBOBOX        IDC_CB_SEARCH_MWL_DATE_TO,533,8,79,20,CBS_DROPDOWN | WS_VSCROLL | WS_TABSTOP,WS_EX_CLIENTEDGE | WS_EX_STATICEDGE
-    PUSHBUTTON      "Search",IDC_BTN_SEARCH_MWL,831,9,25,20
-    PUSHBUTTON      "Capture",IDC_BTN_CAPTURE_MWL,860,9,25,20
-    PUSHBUTTON      "Clear",IDC_BTN_CLEAR_MWL,890,9,25,20
+    PUSHBUTTON      "Search",IDC_BTN_SEARCH_MWL,742,3,57,28
+    PUSHBUTTON      "Capture",IDC_BTN_CAPTURE_MWL,802,3,57,28
+    PUSHBUTTON      "Reset",IDC_BTN_CLEAR_MWL,862,3,57,28
     LTEXT           "-",IDC_ST_TO_MWL,524,13,8,8
 END
 
@@ -310,9 +330,9 @@ BEGIN
     COMBOBOX        IDC_CB_SEARCH_DATE_FROM,3,25,112,20,CBS_DROPDOWN | WS_VSCROLL | WS_TABSTOP,WS_EX_CLIENTEDGE | WS_EX_STATICEDGE
     COMBOBOX        IDC_CB_SEARCH_DATE_TO,136,25,112,20,CBS_DROPDOWN | WS_VSCROLL | WS_TABSTOP,WS_EX_CLIENTEDGE | WS_EX_STATICEDGE
     LTEXT           "-",IDC_ST_TO,123,28,8,8
-    PUSHBUTTON      "Search",IDC_BTN_SEARCH,368,9,25,20
-    PUSHBUTTON      "Capture",IDC_BTN_CAPTURE,394,9,25,20
-    PUSHBUTTON      "Clear",IDC_BTN_CLEAR,422,9,25,20
+    PUSHBUTTON      "Search",IDC_BTN_SEARCH,268,3,57,28
+    PUSHBUTTON      "Capture",IDC_BTN_CAPTURE,328,3,57,28
+    PUSHBUTTON      "Reset",IDC_BTN_CLEAR,388,3,57,28
 END
 
 IDD_NEWPATIENT_VIEW DIALOGEX 0, 0, 738, 476

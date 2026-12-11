@@ -430,6 +430,7 @@
     <ClInclude Include="vic7defs.h" />
     <ClInclude Include="WorklistBaseWnd.h" />
     <ClInclude Include="WorklistFrame.h" />
+    <ClInclude Include="WorklistIconButton.h" />
     <ClInclude Include="WorklistTabWnd.h" />
     <ClInclude Include="WorklistTaskbarWnd.h" />
     <ClInclude Include="XLAutomation.h" />
@@ -689,7 +690,6 @@
     <None Include="res\zoom.cur" />
   </ItemGroup>
   <ItemGroup>
-    <Image Include="..\..\..\Src\Kerberos\Kerberos\res\plug-green-64.ico" />
     <Image Include="res\battery1_bk.bmp" />
     <Image Include="res\battery2_bk.bmp" />
     <Image Include="res\battery3_bk.bmp" />
@@ -727,6 +727,25 @@
     <Image Include="res\wireless1_bk.bmp" />
     <Image Include="res\wireless2_bk.bmp" />
     <Image Include="res\wireless3_bk.bmp" />
+    <Image Include="res\worklist_worklist.ico" />
+    <Image Include="res\worklist_mwl.ico" />
+    <Image Include="res\worklist_new_patient.ico" />
+    <Image Include="res\worklist_edit.ico" />
+    <Image Include="res\worklist_search.ico" />
+    <Image Include="res\worklist_clear_filters.ico" />
+    <Image Include="res\worklist_viewer.ico" />
+    <Image Include="res\worklist_edit_info.ico" />
+    <Image Include="res\worklist_dicom_send.ico" />
+    <Image Include="res\worklist_import_exam.ico" />
+    <Image Include="res\worklist_delete_exam.ico" />
+    <Image Include="res\worklist_exit.ico" />
+    <Image Include="res\worklist_create_exam.ico" />
+    <Image Include="res\worklist_paste.ico" />
+    <Image Include="res\worklist_match.ico" />
+    <Image Include="res\worklist_minimize.ico" />
+    <Image Include="res\worklist_settings.ico" />
+    <Image Include="res\worklist_capture.ico" />
+    <Image Include="res\worklist_emergency.ico" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
